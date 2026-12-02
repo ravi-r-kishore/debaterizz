@@ -63,7 +63,7 @@ insert into public.dossiers (id, motion_id, status, author_id) values
   ('20000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'draft',    tests.u('a1')),
   ('20000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000001', 'draft',    tests.u('a2')),
   ('20000000-0000-0000-0000-000000000004', '10000000-0000-0000-0000-000000000001', 'submitted', tests.u('c1'));
-insert into public.resources (title, format, status) values ('Fake guide', 'pdf', 'approved'), ('Fake draft guide', 'pdf', 'submitted');
+insert into public.resources (title, format, status) values ('Fake guide', 'guide', 'approved'), ('Fake draft guide', 'guide', 'submitted');
 insert into public.blog_posts (id, title, author_id, status) values
   ('40000000-0000-0000-0000-000000000001', 'Fake public post', tests.u('a1'), 'approved'),
   ('40000000-0000-0000-0000-000000000002', 'Fake draft post',  tests.u('a2'), 'draft');

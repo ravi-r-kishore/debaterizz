@@ -16,6 +16,7 @@ import {
   TermsPage,
 } from '../features/public/pages';
 
+import { ResourcesPage, ShareResourcePage } from '../features/resources/pages';
 import { DossierEditPage, MyDossiersPage } from '../features/dossier/pages';
 import { DossierLibraryPage, DossierReadPage } from '../features/dossier/readerPages';
 import { ProposeMotionPage, TopicPage, TopicsPage } from '../features/topics/pages';
@@ -43,6 +44,8 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="topics" element={<TopicsPage />} />
           <Route path="topics/propose" element={<ProposeMotionPage />} />
           <Route path="topics/:id" element={<TopicPage />} />
+          <Route path="resources" element={<ResourcesPage />} />
+          <Route path="resources/share" element={<ShareResourcePage />} />
           <Route path="dossiers" element={<DossierLibraryPage />} />
           <Route path="dossiers/:id" element={<DossierReadPage />} />
           <Route path="dossiers/mine" element={<MyDossiersPage />} />
