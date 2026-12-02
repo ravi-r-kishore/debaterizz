@@ -1,0 +1,31 @@
+# HUMAN-TODO: things only a person can do
+
+Claude Code can't (and shouldn't) create accounts, hold keys, or write legal text. Tick these off as you go and write the date. Keep keys in `.env.local` (never committed) and in a password manager held by the Adult Operator.
+
+Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult engineer, **Council** = student editors.
+
+| ID | Item | Who | Needed by | Unblocks |
+|---|---|---|---|---|
+| H-1 | Create the GitHub repository (public, owned by the operator or a small organisation). Turn on branch protection for `main` and require the check to pass. Do the first `git push` yourself. | Op / Dev | Before CI | T-004, T-121 |
+| H-2 | Create a free Cloudflare account. Create a Pages project connected to the repo, build command `npm run build`, output `dist`. Set it to deploy only from `main` (free plan has 500 builds a month). | Op | Before first deploy | T-121 |
+| H-3 | Create a free Supabase organisation and **two** projects: `debaterizz-dev` and `debaterizz-prod`. Pick the **Mumbai (ap-south-1)** region if offered. Put the project URL and anon key in `.env.local`. Keep the service-role key out of the repo entirely (only in Supabase function secrets, set by you). | Op / Dev | Before T-020, T-067 | T-020, T-067 |
+| H-4 | Install Docker Desktop (needs virtualisation on in the BIOS; WSL2 on Windows) so the local database runs. If that is impractical, say so in `PROGRESS.md` and use `debaterizz-dev` instead. | Dev | Before T-005 | T-005 |
+| H-5 | **Email sender.** Create a dedicated Gmail account for the portal (for example one named after the project), turn on 2-Step Verification, create an app password, and enter it in Supabase, Authentication, SMTP Settings (host `smtp.gmail.com`, port 587). Raise the email rate limit in Authentication, Rate Limits to about 100 an hour. Run **spike S1**: send 10 test emails to Gmail, Outlook and a school address, and note whether any land in spam. Later, with a domain, switch to Brevo (SPF and DKIM set). | Op | Before email path is used | T-020, T-054 |
+| H-6 | (Optional but recommended) Create a Google OAuth client for parent sign-in. In Google Cloud, set the app to external, request only the basic profile and email scopes, add the Supabase callback URL, and put the client ID and secret into Supabase, Authentication, Providers. | Op / Dev | Before T-020 live test | T-020 |
+| H-7 | Create Cloudflare Turnstile keys (free) for the login captcha. Site key in `.env.local`, secret key in Supabase function secrets. | Dev | Before T-023 live test | T-023 |
+| H-8 | **Legal and policy text.** Write and approve the Code of Conduct, Privacy notice (listing what is counted for Insights), Terms, and the consent wording for each purpose, with the council. A lawyer reviews the consent flow before any family outside a closed invite-only pilot. Put the final text in `docs/legal/` and remove the DRAFT banners. | Op / Council / lawyer | Before first real family | T-031, T-024 |
+| H-9 | **Backups.** Decide where the operator keeps the weekly encrypted export (two places, one offline). Set the keep-alive job (Cloudflare scheduled Worker or GitHub Action; note GitHub pauses scheduled jobs after 60 days with no repository activity). Do a real restore test once. | Op | Before first real family | T-120 |
+| H-10 | Name the Adult Operator and a deputy adult in writing. Both get access to the password manager. | Family | Now | Everything legal |
+| H-11 | **Domain decision.** Not needed to start. Buy one (about ₹800 to ₹1,000 a year) before moving email to Brevo or opening beyond the pilot. | Op | Later | Better email, Phase 2 |
+| H-12 | Tell the school's debate coordinator and get a short written OK. Don't use the school's name or logo without permission. | Kashvi / Op | Before launch | Launch |
+| H-13 | Form the council: at least 3 senior students plus a backup approver. Recruit volunteer mentors and judges. Hold a short training on the review queue, moderation and the report process. | Kashvi | Before launch | Launch |
+| H-14 | **Security review.** An adult engineer reads every file listed in `docs/HUMAN-REVIEW.md`, runs the permission tests, and tries to break access rules by hand, before any real child's data is added. | Dev | Before first real family | Launch |
+| H-15 | Go through the CONFIRM list in PRD section 17 and the sheet rows 94 to 125 note check. Record answers in `docs/DECISIONS.md`. | Kashvi | Before M4 | M4 onward |
+| H-16 | Run spike **S2** (Meet): on a phone and a laptop, run a 36-minute test with 3 people. Check join, muting, admit-only, and the 55-minute warning. | Council | Before first live debate | T-053, T-062 |
+| H-17 | Two dry-run debates with the council, using the live page, before inviting families. | Council | Before launch | Launch |
+| H-18 | **Break-glass kit.** Shared password-manager vault for the Operator and Deputy only. Recovery codes printed and sealed, each held by the other adult. Name the school's safeguarding contact and agree they will be the third contact for urgent cases. Write the escalation chain on one page. | Op and Deputy | Before first real family | T-026a, T-093d |
+| H-19 | **Lawyer questions.** Data-request deadlines, what proof of consent may be kept after erasure, POCSO reporting steps, breach notification to the Data Protection Board, and retention periods (30 days removed accounts, 90 days takedown copies, 12 months audit log). | Op | Before first real family | T-093c, T-093d |
+
+## Notes
+- Closed pilot first: invite-only, parents known to the council. Open to more families only after H-8 and the lawyer's advice on parent verification (see `docs/FEASIBILITY.md` section 5).
+- If an item changes (for example Gmail is blocked), record what you did in `docs/DECISIONS.md`.

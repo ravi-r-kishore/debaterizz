@@ -1,0 +1,130 @@
+# PROGRESS
+
+The only status record for the build. Claude Code updates this file in the **same commit** as each finished task.
+
+## How to read and edit this file
+- `- [ ]` open task. `- [x]` done and committed. `- [!]` blocked.
+- Blocked lines carry a reason, for example `- [!] T-020 BLOCKED-HUMAN H-5: email sender not set up yet`.
+- Task details (what "done" means) are in `docs/BUILD-PLAN.md`, under the same ID.
+- To start a task, add ` (started YYYY-MM-DD)` to its line. Remove it when the task is ticked.
+- Never delete a task line. If a task must be split, add `T-xxxa`, `T-xxxb` lines under it.
+- The resume script counts open `- [ ]` lines to know whether the build is finished.
+
+## Notes (Claude Code appends here: conflicts with the PRD, decisions, surprises)
+- (none yet)
+
+## Tasks
+
+### M0. Foundations
+- [ ] T-001 Scaffold the app
+- [ ] T-002 Design tokens and themes
+- [ ] T-003 Build guards as tests
+- [ ] T-004 ⛔ H-1 GitHub Actions checks and main-only deploy
+- [ ] T-005 ⛔ H-4 Local Supabase setup and scripts
+- [ ] T-006 Typed Supabase client and environment handling
+
+### M1. Database, roles and permissions 🔒
+- [ ] T-010 🔒 Migration: core tables and enums
+- [ ] T-011 🔒 Migration: debate tables and timer state
+- [ ] T-012 🔒 Migration: engagement, reports, audit, metrics tables
+- [ ] T-013 🔒 Row-level security for every table
+- [ ] T-014 🔒 pgTAP permission tests, written **before** policies are finalised
+- [ ] T-015 🔒 Audit trigger
+- [ ] T-016 Seed data
+
+### M2. Accounts, consent and child safety 🔒
+- [ ] T-020 🔒 ⛔ H-3/H-5/H-6 Parent registration (Google and email)
+- [ ] T-021 🔒 Invite codes
+- [ ] T-022 🔒 Edge Function `create-child`
+- [ ] T-023 🔒 ⛔ H-7 Edge Function `child-login` with lockout and captcha
+- [ ] T-024 🔒 Consent records and screens
+- [ ] T-025 🔒 Parent actions
+- [ ] T-026 🔒 Operator "pending families" queue
+- [ ] T-026a 🔒 First-admin bootstrap and Deputy rule
+- [ ] T-027 🔒 Adult Mentor flow
+- [ ] T-028 🔒 Session hardening
+
+### M3. App shell and public pages
+- [ ] T-030 App shell
+- [ ] T-031 ⛔ H-8 Public pages
+- [ ] T-032 Auth screens
+- [ ] T-033 Student dashboard
+- [ ] T-034 Cookie and privacy notice
+
+### M4. Content and review queue
+- [ ] T-040 🔒 Review-queue engine
+- [ ] T-041 Motions and topics
+- [ ] T-042 🔒 Dossier builder core
+- [ ] T-042a Guided editor and Junior template
+- [ ] T-042b Drafts, autosave and versions
+- [ ] T-042c 🔒 Paste and evidence rules
+- [ ] T-042d Submit and My dossiers
+- [ ] T-042e Print, PDF and Dossiers library
+- [ ] T-043 Resource library
+- [ ] T-044 Topic voting for the next debate, and per-topic Agree/Disagree poll (before a...
+- [ ] T-045 Blog
+- [ ] T-046 Council queue page
+- [ ] T-046a 🔒 Council access, consent and onboarding
+- [ ] T-046b Council Today screen and cover
+- [ ] T-046c 🔒 Review extras: comments, fix typos, escalate
+- [ ] T-046d 🔒 Reports, hide and mute
+- [ ] T-046e Council tools and bounded settings
+- [ ] T-047 🔒 Profile photos
+
+### M5. Debates: scheduling, roster, Meet link
+- [ ] T-050 Council schedules a debate
+- [ ] T-051 Sign-up and roster
+- [ ] T-052 Debate list and detail pages
+- [ ] T-053 🔒 Meet link
+- [ ] T-054 ⛔ H-5 Edge Function `send-weekly-invite`
+
+### M6. The live debate page 🔒
+- [ ] T-060 Timer engine as a pure library (`src/lib/wsdc`)
+- [ ] T-061 🔒 Shared timer
+- [ ] T-062 Call clock
+- [ ] T-063 POI and open-floor queue
+- [ ] T-064 🔒 Side panel
+- [ ] T-065 Audience poll before and after, batched live counts, shift bar shown only aft...
+- [ ] T-066 Assemble the debate page to PRD 12.6
+- [ ] T-067 ⛔ H-3 Load test
+
+### M7. Judging, results and recap
+- [ ] T-070 🔒 Judge scoring
+- [ ] T-071 Audience ratings
+- [ ] T-072 🔒 Results and recap
+- [ ] T-073 "My feedback" page
+
+### M8. Engagement
+- [ ] T-080 XP engine
+- [ ] T-081 Weekly streak with the flame icon, a one-tap "exam week" freeze, and no loss...
+- [ ] T-082 Nightly job (Edge Function on a schedule)
+
+### M9. Parent rights, safety and operator tools 🔒
+- [ ] T-090 🔒 Parent dashboard
+- [ ] T-091 🔒 Report button on every user-written item
+- [ ] T-092 🔒 Retention jobs
+- [ ] T-093 Operator tools base: audit log, mentors, council appointments
+- [ ] T-093a Operator Today screen and health strip
+- [ ] T-093b 🔒 Accounts: lock, remove, delete, two-adult rule
+- [ ] T-093c 🔒 Data requests and erasure
+- [ ] T-093d 🔒 Serious concerns, incidents, maintenance switch
+- [ ] T-093e Hidden by council and takedowns
+- [ ] T-093f 🔒 Settings and versioned legal text
+
+### M10. Insights and settings
+- [ ] T-100 🔒 `metrics_daily` nightly job and the Insights page (PRD 13.1)
+- [ ] T-101 Council settings page
+
+### M11. Hardening
+- [ ] T-110 🔒 Security headers in `public/_headers`
+- [ ] T-111 PWA
+- [ ] T-112 Accessibility pass
+- [ ] T-113 Performance pass
+- [ ] T-114 Playwright end-to-end suite for 8 journeys
+
+### M12. Operations and launch
+- [ ] T-120 🔒 ⛔ H-9 Keep-alive and backup
+- [ ] T-121 ⛔ H-1/H-7 Deployment docs
+- [ ] T-122 Student contributor docs
+- [ ] T-123 Acceptance traceability
+- [ ] T-124 Final review

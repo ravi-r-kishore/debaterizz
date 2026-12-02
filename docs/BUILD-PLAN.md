@@ -1,0 +1,225 @@
+# DebateRizz build plan (for Claude Code)
+
+Read `CLAUDE.md` first, then this file. The product requirements are in `docs/PRD.md`. The reasons behind the design are in `docs/FEASIBILITY.md`. The council's screens and tools are in `docs/COUNCIL-CONSOLE.md`, and the Operator and Deputy's in `docs/OPERATOR-CONSOLE.md`. Where this plan and the PRD disagree, **the PRD wins**; record the conflict in `PROGRESS.md` under "Notes".
+
+Scope: PRD **Phase 1 (pilot MVP)** only. Phase 2 and 3 items are out of scope. Each task below is sized to finish in one working session. IDs are stable. Status lives in `PROGRESS.md`, not here.
+
+---
+
+## 1. Stack (fixed; don't swap without a PROGRESS note)
+
+| Layer | Choice |
+|---|---|
+| Language | TypeScript, `strict: true`, no `any` without a comment explaining why |
+| Web app | React 18, Vite, React Router, TanStack Query, Zod for input validation |
+| Styling | Tailwind CSS with the design tokens as CSS variables (PRD section 12.3). Radix UI primitives for dialogs, menus, tabs, tooltips |
+| Backend | Supabase: Postgres, Auth, Realtime (private channels), Storage, Edge Functions (Deno) |
+| Database code | Plain SQL migrations in `supabase/migrations`. No ORM. Keep it portable |
+| Tests | Vitest (unit), pgTAP via `supabase test db` (permissions), Playwright (browser journeys), axe (accessibility) |
+| Hosting target | Cloudflare Pages (static). Supabase hosted project in Mumbai (`ap-south-1`) created by a human |
+| Package manager | npm. Node 22 LTS |
+| Forbidden | Paid services, ad or analytics scripts, third-party fonts or CDN scripts, browser `localStorage` for anything but the Supabase session, real child data anywhere in development |
+
+## 2. Repository layout
+
+```
+04-App/
+├─ CLAUDE.md                  rules for Claude Code
+├─ PROGRESS.md                task ledger (the only status record)
+├─ HUMAN-TODO.md              things only a person can do
+├─ README.md                  how to start and resume
+├─ docs/                      PRD, FEASIBILITY, BUILD-PLAN, DECISIONS, FEATURE-DECISIONS, legal/, runbooks/
+├─ src/
+│  ├─ app/                    router, layout, providers
+│  ├─ components/             shared UI (DebateCard, TimerCard, ReviewCard, ...)
+│  ├─ features/               one folder per feature: auth, consent, topics, dossiers, debates, live, scoring, xp, parent, council, operator, insights
+│  ├─ lib/                    supabase client, timer engine, wsdc presets, sanitize, format
+│  └─ styles/                 tokens.css, tailwind config
+├─ supabase/
+│  ├─ migrations/             numbered SQL files
+│  ├─ functions/              Edge Functions
+│  ├─ tests/                  pgTAP tests
+│  └─ seed.sql                fake data only
+├─ e2e/                       Playwright tests
+├─ tools/                     autobuild.mjs, backup.mjs, check scripts
+└─ public/                    icons, manifest, _headers
+```
+
+## 3. Rules that apply to every task
+
+1. **Order:** do tasks in ID order inside a milestone, and milestones in order, unless a task is `[!]` blocked. Skip blocked tasks and take the next open one.
+2. **Done means:** the "Done when" line is true **and** `npm run check` passes **and** the change is committed **and** the task is ticked in `PROGRESS.md` in the same commit.
+3. **Security tasks (marked 🔒)** need tests written first. Don't tick them until the tests exist and pass. Add a line to `docs/HUMAN-REVIEW.md` listing the files a person must read.
+4. **Human gates (marked ⛔ H-n):** do every part of the task that doesn't need the human item (code, tests against local services, docs, a dev-mode stub). Tick it with a note such as `(live step pending H-5)` and add the live step to `HUMAN-TODO.md`. Only mark `[!] BLOCKED-HUMAN H-n` when nothing useful can be done without the item, then move on to the next open task. Never invent keys, accounts or legal text.
+5. **Content from the PRD:** copy numbers and wording from the PRD (timing presets, thresholds, roles, copy). If the PRD says CONFIRM, build it as a setting with the PRD's default, so it's easy to change.
+6. **Child data:** development uses only the fake seed data. Passwords in seeds are throwaway and documented as such.
+7. **Small commits:** `T-0xx: short summary`. One task, one commit, unless a task needs a separate fix commit.
+
+---
+
+## 4. Milestones and tasks
+
+Legend: size S (under an hour), M (one session), L (split it if it runs long). 🔒 security-critical. ⛔ needs a human gate.
+
+### M0. Foundations
+
+| ID | Task | Done when | Size |
+|---|---|---|---|
+| T-001 | Scaffold the app: Vite, React, TypeScript strict, Tailwind, ESLint (with `jsx-a11y`), Prettier, Vitest, folder layout from section 2. Add scripts `dev`, `build`, `lint`, `typecheck`, `test`, `check` (runs lint, typecheck, test, build, and the guards from T-003). | `npm run check` passes on the empty app | M |
+| T-002 | Design tokens and themes: all colours from PRD 12.3 as CSS variables, light and dark, Inter variable font self-hosted (Latin subset, weights 400 to 700), type scale, spacing, radius, shadows. Add a `/design` route (dev only) showing every token and component in light and dark. | A script computes contrast for every text and background pair and fails below 4.5 (3 for large text and icons). All pairs pass | M |
+| T-003 | Build guards as tests: no `<script src>` or font link to another origin in built HTML; JS under 250 KB and CSS under 40 KB compressed; every `<img>` has `alt`; one `h1` per route. Wire into `npm run check`. | Each guard has a passing test and a failing example proving it works | M |
+| T-004 | GitHub Actions: run `npm run check` on pull requests. Deploy workflow runs only on pushes to `main`. ⛔ H-1 | Workflow files exist and pass a dry run locally with `act` or are linted | S |
+| T-005 | Local Supabase: `supabase init`, `config.toml` (email confirm on, signups on, JWT expiry 3600 s, refresh rotation on), scripts `db:start`, `db:reset`, `db:test`, `db:types`. Document the Docker-free fallback (hosted dev project) in `docs/runbooks/dev-setup.md`. ⛔ H-4 | `supabase start` and `supabase db reset` work, or the fallback is documented and `BLOCKED-HUMAN H-4` is recorded | M |
+| T-006 | Typed Supabase client and environment handling: `src/lib/supabase.ts`, `.env.example`, a check that fails the build if a service-role key appears in `src/`. | Test proves the service key can't be imported by browser code | S |
+
+### M1. Database, roles and permissions 🔒
+
+| ID | Task | Done when | Size |
+|---|---|---|---|
+| T-010 🔒 | Migration: enums and core tables: `profiles`, `families`, `invites`, `consents`, `motions`, `dossiers`, `resources`, `blog_posts`, `settings`. Fields from PRD 10.2. `profiles.role` in (student, parent, mentor, council, operator). `profiles.status` in (pending, active, suspended). | Migration applies cleanly on a fresh database | M |
+| T-011 🔒 | Migration: debate tables: `debates`, `debate_roles`, `signups`, `polls`, `ratings`, `scores`, `results`, `chat_messages`, `links`, `poi_queue`, plus timer state columns on `debates`. | Applies cleanly | M |
+| T-012 🔒 | Migration: `xp_events`, `badges`, `user_badges`, `topic_votes`, `reports`, `audit_log`, `metrics_daily`, `contact_messages`. | Applies cleanly | S |
+| T-013 🔒 | Row-level security for every table. Helper functions `is_student()`, `is_parent_of(child)`, `is_mentor()`, `is_council()`, `is_operator()`, `is_rostered(debate)`, `is_adult()`. Policies follow the PRD 2.3 matrix. Default deny. Council can't read parent email or phone. | Every table has RLS enabled; a test lists all tables and fails if any lacks it | L |
+| T-014 🔒 | pgTAP permission tests, written **before** policies are finalised: for each role (anon, student, other student, parent, other parent, mentor, council, operator) and each table, assert what can be read, inserted, updated and deleted. Include: author can't approve own item; scores hidden until the result is published; Meet link only for rostered users; students never see parent contact data; students can't read other students' scores. | `supabase test db` passes, with at least 80 assertions | L |
+| T-015 🔒 | Audit trigger: every insert, update and delete by council or operator on moderated tables writes to `audit_log`. `audit_log` allows insert only, never update or delete. Don't store personal data in it. | Tests prove tamper-proof and complete | M |
+| T-016 | Seed data: fake people for every role (names like "Test Student 1"), 6 motions, 2 dossiers, 1 scheduled and 1 past debate. Clearly fake. | `supabase db reset` loads it and the permission tests still pass | S |
+
+### M2. Accounts, consent and child safety 🔒
+
+| ID | Task | Done when | Size |
+|---|---|---|---|
+| T-020 🔒 ⛔ H-3 | Parent registration: Google sign-in and email plus password. Email path needs the email service. Create a `families` row and a `parents` profile. Show the adult-and-guardian declaration and store it with a timestamp. | A parent can register in local dev. Email path is feature-flagged until H-5 is done | L |
+| T-021 🔒 | Invite codes: council issues single-use codes (expiry in 14 days). Parent sign-up requires a valid code. Codes are random, 10 characters, and rate-limited on redeem. | Tests: reuse fails, expired fails, brute force is limited | M |
+| T-022 🔒 | Edge Function `create-child`: parent adds a child (display name, grade 6 to 12, school as text, username, password). Creates an auth user with an internal made-up address that is never shown or used for mail. Profile starts as `pending`. No child email stored. | Function tests pass. Parent can't create a child under another family. Spike S3 result recorded in `docs/spikes/S3.md` | L |
+| T-023 🔒 ⛔ H-7 | Edge Function `child-login`: username and password sign-in. Lock the account for 15 minutes after 6 failures. Require the Turnstile check after 3. Return a normal session. Never reveal whether a username exists. | Tests cover lockout, captcha requirement, and identical error text for unknown user and wrong password | L |
+| T-024 🔒 | Consent records and screens: per-purpose switches (account, chat in debates, leaderboard, photo default off, email reminders). Each is saved with parent id, time and wording version. A child becomes `active` only when the account consent exists. Revoking it deactivates the child. | Tests prove: no consent means no login; revoke means logged out within one refresh | L |
+| T-025 🔒 | Parent actions: reset child password (function), edit display name, change consent switches. Every action is audited. | Tests pass. A parent can't touch another family's child | M |
+| T-026 🔒 | Operator "pending families" queue: shows new families with declaration time; approve, flag or request more info. Council and operator accounts require an authenticator app (TOTP). | Tests: council without TOTP is blocked from admin routes | M |
+| T-026a 🔒 | First-admin bootstrap: `tools/bootstrap-admin.mjs` creates the Operator then the Deputy with separate admin accounts, refuses to run if an Operator exists, forces authenticator enrolment and recovery codes. No family can be approved until a Deputy exists; banner until then. Handing over (add new, then remove old, never fewer than two). OPERATOR-CONSOLE O-01 to O-05. | Tests: second run refused; approve blocked without a Deputy; an admin account has no parent powers | M |
+| T-027 🔒 | Adult Mentor flow: register with an institutional email, verify it, apply; council recommends; operator approves. Mentors see only assigned debates and can't message anyone. | Tests pass for access limits | M |
+| T-028 🔒 | Session hardening: 1-hour access token, refresh rotation, "log out everywhere" button, idle timeout of 60 minutes for adult admin roles. | Tests pass. Logout invalidates the refresh token | S |
+
+### M3. App shell and public pages
+
+| ID | Task | Done when | Size |
+|---|---|---|---|
+| T-030 | App shell: router, providers, sticky top bar (becomes a slide-out menu under 1024 px), bottom tab bar for logged-in phones (Home, Debates, Topics, Me; Queue for council), footer, theme toggle, toast system, empty and error states, skip-to-content link. | Playwright check at 375, 768 and 1280 px: no horizontal scroll, nav never wraps | M |
+| T-031 | Public pages: Home (visible `h1`, three doors: parent create account / have invite code / log in; rotating word; how it works; upcoming debate preview cards; count-up numbers from a public totals function), About, How it works, Contact form (saved to `contact_messages`, rate-limited), Help (Childline 1098 and "report a concern"), Terms, Privacy, Code of Conduct. Legal pages render Markdown from `docs/legal/` and show "Last updated". ⛔ H-8 | Pages exist. Legal text is placeholder with a visible "DRAFT, needs review" banner until H-8 is done | L |
+| T-032 | Auth screens: log in (tabs for Student, Parent, Mentor and council), sign up with invite code, forgot password (parents and adults only), show/hide password, instant field errors, loading states. | Keyboard-only run works; error text is tied to fields | M |
+| T-033 | Student dashboard: next debate card, XP and streak panel (real data comes later), "things to do" list. | Renders with seed data, no unread-count badges | S |
+| T-034 | Cookie and privacy notice: states that only essential storage is used, with a link to Privacy. | Test: no non-essential cookie is set | S |
+
+### M4. Content and review queue
+
+| ID | Task | Done when | Size |
+|---|---|---|---|
+| T-040 🔒 | Review-queue engine: submit, `PENDING_REVIEW`, `APPROVED`, `CHANGES_REQUESTED`, `REJECTED`, reason text, audit. Reusable `ReviewCard`. Database rule blocks approving your own item. | Tests: self-approval fails for every content type | L |
+| T-041 | Motions and topics: propose a motion, topic list (category pills, search, 12 per page, server paging), topic page (breadcrumb, context, "Open all points", For and Against with counterpoints and source chips; two columns on desktop, two tabs on phones). | Playwright covers list, search, open-all, tabs | L |
+| T-042 🔒 | Dossier builder core: sectioned dossier (motion and side, definitions, case for, case against, evidence list with https links, likely POIs, weighing) stored as Markdown. Sanitized rendering. States `DRAFT`, `PENDING_REVIEW`, and so on. "Faculty Verified" badge settable only by a mentor or council. See PRD 5.3. | XSS test strings are rendered inert; drafts are private to the author | L |
+| T-042a | Guided editor: step-by-step on phones, outline on desktop; simple toolbar (bold, italic, lists, link) with no Markdown shown; Junior template with prompts, sentence starters and "See an example"; progress bar and word guide; 4,000-word and 20-link limits. | Keyboard-only run; screen-reader labels; axe passes | L |
+| T-042b | Drafts and versions: autosave to the server every few seconds with a browser backup and a "Saved" note; offline-safe; up to 10 drafts; `dossier_versions` history; "Use as a starting point". | Test: close the tab and go offline mid-edit, nothing is lost | M |
+| T-042c 🔒 | Paste and evidence rules: paste from Google Docs or Word keeps headings, lists, bold and links, strips everything else including images; "Paste a whole document" splits by headings; evidence chips with https-only and blocked-domain checks; no server fetch of links. | Fixtures from Docs and Word; XSS and `javascript:` links rejected | M |
+| T-042d | Submit and My dossiers: submit checklist, status tracker (Draft, In review with queue position, Changes requested, Approved, Rejected), version note on edit-after-approval (old version stays live until the new one is approved). | Playwright: write, submit, request changes, resubmit, approve | M |
+| T-042e | Reader tools: print-friendly layout and Save as PDF, Dossiers library page with filters (motion, level, side, verified), "report a broken link". | Print stylesheet check; filters work by keyboard | S |
+| T-043 | Resource library: chip filters (format, level, topic), sortable table (cards on phones), server paging, submission through the queue. | Playwright covers filters and keyboard use | M |
+| T-044 | Topic voting for the next debate, and per-topic Agree/Disagree poll (before and after). One vote per student per topic. | Tests: duplicate vote is rejected | M |
+| T-045 | Blog: council writes, one-click approve, public pages with SEO meta and structured data. No student names or photos on public pages. | Test scans public pages for student names | M |
+| T-046 | Council queue page: oldest first with age chips, claim (30 minutes), preview, **Approve** (2-minute undo), **Request changes**, **Reject**, **Escalate**, per-type checklists, keyboard keys, works well on a phone. Specification: `docs/COUNCIL-CONSOLE.md` section 3. | One person can clear 10 items in under 5 minutes in a Playwright run | M |
+| T-046a 🔒 | Council access and onboarding: council flag set only by operator, parent "council service" consent required, authenticator app and recovery codes, first-login checklist and handbook page, view toggle, step-up code for sensitive actions, **Practice queue** of made-up items. COUNCIL-CONSOLE C-01 to C-07, C-102. | Tests: flag refused without consent; no council area without TOTP; practice items never appear live | L |
+| T-046b | Council Today screen and cover: cards for queue, reports, debates, codes; "away until"; in-app notices only (children have no email); overdue items over 5 days escalate to operator and deputy by email. C-10 to C-13, C-29. | Test with a mocked clock for the 5-day escalation | M |
+| T-046c 🔒 | Review extras: section comments for dossiers and the author's view of them, "Fix typos" council edit (new version, undoable by author), escalation to operator with locked item. C-24 to C-27. | Tests: council edit is marked and reversible; escalated item can't be approved by council | M |
+| T-046d 🔒 | Reports, hide and mute: reports inbox, dismiss, **hide** (soft, author and staff still see it), **mute** (rest of the debate, 24 hours at most), required reasons, escalate with the always-escalate list, case notes, operator "Hidden by council" review list, reporter thank-you. C-60 to C-67. | Tests: council can hide and mute; council is denied suspend, remove, delete, password reset and parent contact reads; expiry of mutes works | L |
+| T-046e | Council tools: bounded settings (slow mode, word filter adds, blocked-domain adds, XP values within limits), student directory without identifying details, recommend a mentor or council member, "Ask the operator" form, weekly summary email to the operator, year-end removal of the flag. C-30 to C-36, C-80 to C-82, C-101, C-103. | Tests: removals need operator; directory shows no real names or contacts | M |
+| T-047 🔒 | Profile photos: allowed only if the parent photo consent is on; resize on upload to a small square, JPEG or WebP only, size limit; council approves before it shows; default avatars otherwise; never shown on leaderboards or in chat. | Tests: no consent means upload blocked; unapproved photo not visible to others | M |
+
+### M5. Debates: scheduling, roster, Meet link
+
+| ID | Task | Done when | Size |
+|---|---|---|---|
+| T-050 | Council schedules a debate: motion, preset (Standard, Short), date and time in IST, number of judges, edit and cancel. | Validation tests; times shown correctly for IST | M |
+| T-051 | Sign-up and roster: students apply as speaker (with preferred side) or watcher; mentors as judges; council assigns 6 speakers (Prop 1 to 3, Opp 1 to 3) and up to 2 moderators, 1 to 3 judges. Rules enforced in the database. | Tests: no double roles; cap of 8 active roles | L |
+| T-052 | Debate list and detail pages: filter chips Upcoming/Live/Past, status chip, seats left, roster display. | Playwright covers filters | M |
+| T-053 🔒 | Meet link: moderator pastes a link (must be `https://meet.google.com/...`), stored, returned **only** to rostered users, shown as an "Open Meet" button with the join-muted reminder banner. | Tests: a non-rostered student can't fetch the link by any route | M |
+| T-054 ⛔ H-5 | Edge Function `send-weekly-invite`: sends role assignments and the weekly invite in batches (stay under the daily limit), copies the parent for children under 13, has an unsubscribe record. In dev, writes to a log instead of sending. | Dev mode logs mails; batch logic tested | M |
+
+### M6. The live debate page 🔒
+
+| ID | Task | Done when | Size |
+|---|---|---|---|
+| T-060 | Timer engine as a pure library (`src/lib/wsdc`): presets (Standard 5 and 3 minutes, Short 4 and 2), speech order, reply order (Opposition first), protected time, state machine, no UI. | Unit tests cover every transition, pause, resume, and overrun | M |
+| T-061 🔒 | Shared timer: server holds the state. Moderator controls call a database function that checks the role. Browsers count locally from the server start time and correct for clock offset. A private realtime channel per debate with access rules on `realtime.messages`. Reconnect restores state. | Two browsers stay within 1 second. A non-moderator's control attempt fails | L |
+| T-062 | Call clock: moderator starts it when the Meet call begins. Warnings at 50 and 55 minutes, and a plain restart guide. | Unit and browser tests with a mocked clock | S |
+| T-063 | POI and open-floor queue: request, accept or decline, order, rate limit per user, keyboard shortcut P. Realtime. | Tests: limits hold; speaker-only accept | M |
+| T-064 🔒 | Side panel: chat (slow mode, word filter from `settings`, per-user rate limit, length cap, moderator delete and mute, pause feed), source link chips (https only, blocked-domain list), and a poll tab. | Tests: blocked message disappears for watchers within 2 seconds; unsafe link rejected | L |
+| T-065 | Audience poll before and after, batched live counts, shift bar shown only after voting closes. | Tests: one vote each; counts batched | M |
+| T-066 | Assemble the debate page to PRD 12.6: layout for phone and desktop, dark by default, timer announcements through `aria-live` every minute and at 30 and 10 seconds, keyboard help dialog. | axe passes. Keyboard-only run works. Reduced motion respected | L |
+| T-067 | Load test: a script opens 70 simulated viewers and 8 active users for a 10-minute simulated debate and counts connections and messages. Write the result to `docs/spikes/S4.md` and compare with limits. ⛔ H-3 | Report exists; fails the task if connections reach 150 or messages exceed 200,000 per hour-long debate | M |
+
+### M7. Judging, results and recap
+
+| ID | Task | Done when | Size |
+|---|---|---|---|
+| T-070 🔒 | Judge scoring: style, content, strategy (1 to 5 each, mapped to 40/40/20), required written feedback, winner pick, several judges averaged. Hidden from everyone but judges and council until published. | Tests for hiding and averaging | L |
+| T-071 | Audience ratings: arguments, delivery, persuasiveness (1 to 5). Show an average only when 3 or more people rated. No free-text. | Test for the 3-rater rule | M |
+| T-072 🔒 | Results and recap: chair or council writes a human recap, it goes through the review queue, and publishing reveals scores to speakers and triggers XP. | Tests for the reveal and XP trigger | M |
+| T-073 | "My feedback" page: a speaker sees only their own scores and judge notes. | Test: can't see another speaker's | S |
+
+### M8. Engagement
+
+| ID | Task | Done when | Size |
+|---|---|---|---|
+| T-080 | XP engine: values in `settings`, idempotent events (same action never awards twice), badge gallery with earned and locked tiles, Weekly Champion and Audience Favourite. | Idempotency tests | M |
+| T-081 | Weekly streak with the flame icon, a one-tap "exam week" freeze, and no loss messaging. Leaderboards: Global and This week, display names only, no photos, parent opt-out. | Tests for freeze and opt-out | M |
+| T-082 | Nightly job (Edge Function on a schedule): weekly champion, badge awards, streak rollover. | Job is idempotent and tested | S |
+
+### M9. Parent rights, safety and operator tools 🔒
+
+| ID | Task | Done when | Size |
+|---|---|---|---|
+| T-090 🔒 | Parent dashboard: children, consent switches with one-line explanations, XP history only (no activity trail), **export** (a zip of the child's rows as JSON and Markdown), **delete** with a confirm step. | Test: deleting removes the child's rows everywhere, leaves the audit entry without personal data | L |
+| T-091 🔒 | Report button on every user-written item. Report inbox for council and operator with status and notes. Items reported twice are hidden pending review. | Tests for routing and hiding | M |
+| T-092 🔒 | Retention jobs: chat deleted after 90 days; accounts inactive 12 months get a warning, then are deleted. Values come from `settings`. | Tests with a mocked date | M |
+| T-093 | Operator tools base: audit log viewer (filters, search, CSV export, lookup reasons, monthly review tick), mentor approvals, council appointments and removal with term dates and consent check. O-40, O-41, O-90 to O-93. | Only operator and deputy roles can open them; log can't be edited | M |
+| T-093a | Operator Today screen: cards, health strip with free-plan gauges and backup and keep-alive heartbeats, away mode, weekly summary email, admin access log form, key rotation checklist. O-10, O-11, O-20 to O-23, O-100, O-101. | Mocked-data render; gauges turn amber at 70% and red at 90% | M |
+| T-093b 🔒 | Accounts: lookup (reason required), account page, lock and unlock with template email to the parent, remove from a debate, remove account (30 days) and delete now, appeals notes, parent lost-email recovery. **Second adult confirms** removals, deletions and email changes. O-30 to O-39. | Tests: no reason means refusal; same adult can't confirm; operator can't change a child's password or consent | L |
+| T-093c 🔒 | Data requests: request log, identity checks, access export for non-dashboard cases, correction, withdraw consent (lock then 30-day deletion), erasure with anonymised content and a minimal consent tombstone, due dates and reminders, complaints. O-50 to O-58. | Test after erasure: profile, family link and chat gone; tombstone only | L |
+| T-093d 🔒 | Serious concerns: escalations list with levels, restricted incident record with content copy and timeline, contact sheet, urgent alerts to both adults, maintenance switch, breach templates. O-70 to O-76. | Tests: council can't open incidents; maintenance switch ends sessions | M |
+| T-093e | Hidden by council list (confirm, restore, escalate), permanent takedown with 90-day restricted copy and second adult, outside complaints form on Contact page, reports over 48 hours list. O-60 to O-63. | Tests: hide is reversible; takedown needs a second adult | M |
+| T-093f 🔒 | Settings and legal text: settings editor with ranges and history, versioned legal documents with diff, two-adult publish, re-consent flag and 14-day grace, filter removals. O-80 to O-83. | Tests: one adult can't publish; re-consent flag locks child accounts after grace | M |
+
+### M10. Insights and settings
+
+| ID | Task | Done when | Size |
+|---|---|---|---|
+| T-100 🔒 | `metrics_daily` nightly job and the Insights page (PRD 13.1): the metric groups, totals only, hide any count under 5, no names. Weekly summary email to the operator. | Test fails if any metric query can return rows with a user id | L |
+| T-101 | Council settings page: XP values, protected-time defaults, word filter, blocked domains, retention periods. Every change audited. | Tests for permission and audit | M |
+
+### M11. Hardening
+
+| ID | Task | Done when | Size |
+|---|---|---|---|
+| T-110 🔒 | Security headers in `public/_headers`: strict content security policy (no inline scripts, `frame-ancestors 'none'`), Referrer-Policy, Permissions-Policy, X-Content-Type-Options. DOMPurify on all rendered user text. `npm audit` clean for high severity. Secret scan in `check`. | A test fetches built output and checks the headers and the CSP | M |
+| T-111 | PWA: manifest (name DebateRizz, standalone, orientation any, icons 192 and 512 maskable), service worker caching the app shell only, never private data. | Lighthouse PWA install check passes | M |
+| T-112 | Accessibility pass: axe on every route in light and dark, keyboard journeys for the debate page, reduced-motion tests, Lighthouse accessibility score of 90 or more. | All pass in CI | M |
+| T-113 | Performance pass: route code splitting, font subset, image rules, budgets enforced. | Budgets from T-003 still pass; Lighthouse performance 85 or more on mobile settings | M |
+| T-114 | Playwright end-to-end suite for 8 journeys: parent sign-up to consent to child login; invite code lifecycle; propose and approve a motion; schedule a debate and set roster; a three-browser live debate; judge scoring and publish; report and takedown; parent export and delete. | All 8 pass on a fresh database | L |
+
+### M12. Operations and launch
+
+| ID | Task | Done when | Size |
+|---|---|---|---|
+| T-120 🔒 ⛔ H-9 | Keep-alive and backup: a scheduled Cloudflare Worker (or GitHub Action) pings the project weekly; `tools/backup.mjs` makes an encrypted export; a `restore` doc and a restore test on a fresh local database. | Restore test passes | M |
+| T-121 | Deployment docs: Cloudflare Pages settings, environment variables, how a human applies migrations to the live project, redirect URLs, email service setup, region check. ⛔ H-1 to H-7 | `docs/runbooks/deploy.md` complete and checked line by line against the real steps | M |
+| T-122 | Student contributor docs: `CONTRIBUTING.md`, architecture overview, glossary, and runbooks for incidents, data breach, data requests, takedowns, break-glass log, restore, and "council on holiday". | Docs reviewed for plain language | M |
+| T-123 | Acceptance traceability: a table mapping each PRD section 14 criterion to a test, and a list of anything untested. | Table complete; gaps listed in `PROGRESS.md` | S |
+| T-124 | Final review: run everything, write `docs/RELEASE-NOTES.md`, list unresolved CONFIRM items and open human gates. | Notes written; `PROGRESS.md` shows only human gates open | S |
+
+---
+
+## 5. Definition of done for the whole build
+
+- All tasks `[x]`, or `[!]` only for human gates listed in `HUMAN-TODO.md`.
+- `npm run check`, `supabase test db`, and `npx playwright test` all pass on a fresh clone and a fresh database.
+- `docs/HUMAN-REVIEW.md` lists every security-critical file for a person to read before any real child's data is added.
+- No placeholder legal text is presented as final.
+- The PRD section 14 traceability table has no unexplained gaps.

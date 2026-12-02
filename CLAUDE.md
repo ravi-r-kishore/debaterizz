@@ -1,0 +1,58 @@
+# CLAUDE.md: DebateRizz
+
+DebateRizz is a free, student-run WSDC debating portal for school students in Grades 6 to 12 (all under 18). Child safety and Indian privacy law (DPDP Act 2023) come before every other goal. Running cost must stay at zero.
+
+## Start of every session (do this first, every time)
+1. Run `git status`. If there are uncommitted changes from an interrupted session, read the diff, then either finish that task properly or revert it. Don't leave half-done work.
+2. Read `PROGRESS.md`. Take the first open `- [ ]` task that isn't blocked.
+3. Read that task's row in `docs/BUILD-PLAN.md`, and the PRD sections it points to (`docs/PRD.md`). Don't rely on memory of earlier sessions: the files are the memory.
+
+## How to work
+- **One task at a time.** Finish it, check it, commit it, tick it, then take the next. Do up to 3 tasks in a session, or stop earlier if the work is getting long. A fresh session is cheap; a half-finished task is not.
+- **Checkpoint often.** Commit working states. If you are about to start something large (a migration set, a big component), commit first.
+- **Done means:** the task's "Done when" is true, `npm run check` passes, security-critical tasks (🔒) have tests that were written first, the work is committed with the message `T-0xx: short summary`, and the task is ticked in `PROGRESS.md` in the same commit.
+- **Tests are the gate.** Don't tick a task on the strength of "it should work". Run it.
+- **If a check keeps failing** after two honest attempts, stop trying new ideas. Write what you tried and the error under "Notes" in `PROGRESS.md`, mark the task `[!] BLOCKED-AGENT: reason`, commit, and move to the next task.
+- **Context hygiene.** Re-read files instead of trusting recall. Keep tool output short (use `| tail -40`, `--silent`, test reporters that only print failures).
+- The PRD wins over the plan. If they conflict, follow the PRD and note it in `PROGRESS.md`.
+- Anything marked CONFIRM in the PRD becomes a **setting** with the PRD's default, so it can be changed without code changes.
+
+## Hard rules (never break these)
+1. **No real child data.** Development and tests use only fake seed data. Never create accounts, send email, or call any service with real people's details.
+2. **No secrets in the repo.** Never read, print or edit `.env` or `.env.*` files (except `.env.example`). Never put a service-role key, SMTP password or API key in code, tests, docs or commit messages. The browser bundle must never contain a service-role key; a build test enforces this.
+3. **Don't touch anything live.** Don't run `supabase link`, `supabase db push`, `supabase functions deploy`, `supabase secrets`, or any command with `--linked`. Don't `git push`. A human does those.
+4. **No paid services, no trackers.** No ads, analytics, tag managers, social buttons, third-party fonts, CDN scripts, or session recording. Self-host everything. Aggregate counts come from our own database only (PRD 13.1).
+5. **No private messages between users, ever.** No follow or friend features. No unmoderated public text.
+6. **Child accounts have no email.** Children log in with a username and password through the server function. Parents hold the email.
+7. **Safe defaults.** Row-level security on every table, default deny. Photos, chat and leaderboard visibility are off until the parent turns them on.
+8. **Never invent legal text, keys, accounts or approvals.** Legal pages stay as clearly marked drafts until a human completes `HUMAN-TODO.md` item H-8.
+9. **Don't weaken a check to make it pass.** Don't delete tests, loosen policies, lower budgets or skip lint rules. If a check is wrong, say so in `PROGRESS.md` and ask a human.
+10. **Never use** `--dangerously-skip-permissions`, `rm -rf` outside `node_modules`, `.git` rewriting, or destructive database commands outside the local development database.
+
+## Security-critical work (marked 🔒 in the plan)
+- Write the tests first, run them, see them fail for the right reason, then write the code.
+- Add each security-critical file you touch to `docs/HUMAN-REVIEW.md` (one line each: path and what to check). A person must read these before any real child's data is added.
+
+## Human gates
+Some steps need a person: creating accounts, keys, domains, legal text, restore tests on real services. These are listed in `HUMAN-TODO.md` as H-1 to H-15. Do all the parts you can without them (code, local tests, dev-mode stubs, docs). Tick the task with a note like `(live step pending H-5)` and put the live step in `HUMAN-TODO.md`. Only mark a task `[!] BLOCKED-HUMAN H-n` if nothing useful can be done without the item.
+
+## Commands
+```
+npm run dev            start the app
+npm run check          lint + typecheck + unit tests + build + guards (must pass before every commit)
+npm run db:start       start local Supabase (needs Docker)  |  npm run db:reset  reload migrations and seed
+npm run db:test        run pgTAP permission tests
+npm run e2e            Playwright journeys
+```
+
+## Style
+- TypeScript strict. Small files. One feature per folder under `src/features/`.
+- Plain, friendly UI text for ages 11 to 18. Sentence case. No shaming copy ("You lost your streak").
+- Follow `docs/PRD.md` section 12 for every colour, size and motion rule. Use the tokens, never hard-coded colours.
+- Every user-visible string is a plain string in one place per feature, so Hindi or Telugu can be added later.
+
+## Where things are
+`docs/PRD.md` requirements, `docs/BUILD-PLAN.md` tasks, `docs/FEASIBILITY.md` why and risks, `docs/COUNCIL-CONSOLE.md` the council's screens and powers, `docs/OPERATOR-CONSOLE.md` the Operator and Deputy's tools and procedures, `docs/FEATURE-DECISIONS.md` the 125 sheet rows, `docs/DECISIONS.md` the owner's answers, `PROGRESS.md` status, `HUMAN-TODO.md` human steps.
+
+## Finishing
+When no open tasks remain, run everything once more (`npm run check`, `npm run db:test`, `npm run e2e`), complete `docs/RELEASE-NOTES.md`, and stop. Say clearly which items are waiting on a human.
