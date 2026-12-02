@@ -18,7 +18,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 ### M0. Foundations
 - [x] T-001 Scaffold the app
 - [x] T-002 Design tokens and themes
-- [ ] T-003 Build guards as tests
+- [x] T-003 Build guards as tests
 - [ ] T-004 ⛔ H-1 GitHub Actions checks and main-only deploy
 - [ ] T-005 ⛔ H-4 Local Supabase setup and scripts
 - [ ] T-006 Typed Supabase client and environment handling

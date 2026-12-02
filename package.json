@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --silent",
     "format": "prettier --write .",
-    "guards": "echo guards: none yet (added in T-003)",
+    "guards": "node tools/run-guards.mjs",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run guards"
   },
   "dependencies": {
