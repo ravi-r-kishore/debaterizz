@@ -19,7 +19,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-001 Scaffold the app
 - [x] T-002 Design tokens and themes
 - [x] T-003 Build guards as tests
-- [ ] T-004 ⛔ H-1 GitHub Actions checks and main-only deploy
+- [x] T-004 ⛔ H-1 GitHub Actions checks and main-only deploy (live step pending H-1: repo, branch protection, Cloudflare secrets)
 - [ ] T-005 ⛔ H-4 Local Supabase setup and scripts
 - [ ] T-006 Typed Supabase client and environment handling
 

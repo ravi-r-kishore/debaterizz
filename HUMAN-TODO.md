@@ -2,6 +2,8 @@
 
 Claude Code can't (and shouldn't) create accounts, hold keys, or write legal text. Tick these off as you go and write the date. Keep keys in `.env.local` (never committed) and in a password manager held by the Adult Operator.
 
+**H-1 follow-up (from T-004):** after creating the repo, add repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, create the Cloudflare Pages project `debaterizz`, and require the `check` workflow in branch protection. Until the secrets exist, the deploy workflow runs the check and skips the deploy step. The workflows have not run on GitHub yet; they are only tested as text.
+
 Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult engineer, **Council** = student editors.
 
 | ID | Item | Who | Needed by | Unblocks |
