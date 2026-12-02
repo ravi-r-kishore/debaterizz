@@ -59,3 +59,31 @@
     }
   }
 }
+
+/* Print and Save as PDF (T-042e): page chrome is hidden, links show their address on paper. */
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: Canvas;
+    color: CanvasText;
+    font-size: 12pt;
+  }
+  .dossier-print a[href^='https://']::after {
+    content: ' (' attr(href) ')';
+    font-size: 10pt;
+    word-break: break-all;
+  }
+  .dossier-print h2,
+  .dossier-print h3 {
+    break-after: avoid;
+  }
+  .dossier-print li,
+  .dossier-print p {
+    break-inside: avoid;
+  }
+}

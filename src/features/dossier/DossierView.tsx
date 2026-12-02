@@ -11,7 +11,7 @@ export interface DossierViewProps {
 /** Read-only dossier page. The body is always rendered through the safe renderer. */
 export function DossierView({ motion, body, authorName, facultyVerified }: DossierViewProps) {
   return (
-    <article className="space-y-4">
+    <article className="dossier-print space-y-4">
       <h1>{motion}</h1>
       <p className="flex flex-wrap items-center gap-2 text-muted">
         {authorName ? <span>{s.by(authorName)}</span> : null}
