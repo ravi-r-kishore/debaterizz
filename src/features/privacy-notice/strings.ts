@@ -1,0 +1,6 @@
+export const noticeStrings = {
+  region: 'Privacy notice',
+  body: 'DebateRizz only uses storage that the site needs to work: to keep you logged in and to remember your theme. We do not use ads, analytics or trackers.',
+  privacyLink: 'Read our Privacy notice',
+  dismiss: 'Got it',
+};

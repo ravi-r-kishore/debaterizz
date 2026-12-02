@@ -5,6 +5,7 @@ import { shellStrings as s } from './strings';
 import { applyTheme, initialTheme, type Theme } from './theme';
 import { ToastProvider } from './Toast';
 import { strings } from '../../app/strings';
+import { PrivacyNotice } from '../privacy-notice/PrivacyNotice';
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `inline-flex min-h-11 items-center whitespace-nowrap rounded-input px-3 font-semibold ${
@@ -119,6 +120,7 @@ export function AppShell({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           ))}
         </nav>
       ) : null}
+      <PrivacyNotice />
     </ToastProvider>
   );
 }
