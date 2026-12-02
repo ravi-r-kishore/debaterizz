@@ -35,3 +35,7 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 - Allow Docker for autobuild sessions (or run npm run db:start yourself) so T-013/T-014 pgTAP can run. See PROGRESS.md notes 2026-12-02.
 
 - Live check for T-022/T-023 (needs Deno via the Supabase CLI): run `npx supabase functions serve` locally, create a child with a fake parent token, log in as the child, and confirm Auth accepts the `.invalid` address (see docs/spikes/S3.md). Then deploy both functions (human step) with secrets ALLOWED_ORIGIN and TURNSTILE_SECRET_KEY.
+
+## From T-026a (first-admin bootstrap)
+- Before the first real family: an adult runs `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node tools/bootstrap-admin.mjs` once against the live project, using two admin emails (not parent accounts). Print the recovery codes, seal them, give each envelope to the other adult (H-18). Then each adult enrols an authenticator app. Not run by the build.
+- Console screens for the "no Deputy" banner (`admin_needs_deputy()`) and the hand-over buttons (`add_admin_seat`, `remove_admin_seat`) come with the operator console tasks (T-093 onward). The database side is done. Using a recovery code to log in is not built yet (needs a server function).

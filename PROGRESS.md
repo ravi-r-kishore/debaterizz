@@ -13,6 +13,8 @@ The only status record for the build. Claude Code updates this file in the **sam
 ## Notes (Claude Code appends here: conflicts with the PRD, decisions, surprises)
 - T-002: added `--on-solid` (text on Prop/Opp/success/danger fills) and `--on-amber` (text on warning/xp fills) tokens, since PRD 12.3 gives no on-colour for them and light text on dark-theme amber fails contrast. Light-theme amber is never used as text. `/design` is dev only (not in the production bundle).
 
+- T-026a: SECURITY FIX. The role helpers (is_operator, is_council, ...) returned NULL for pending or suspended users, and plpgsql `if not NULL` does not raise, so pending_families, decide_family and issue_invite let such users through. Migration 23 makes the helpers return false. Also fixed invalid-hex test ids in family_queue.test.sql, and the admin seat tables are named staff_* because the "no dm/message tables" test matches "admin". The consent and parent_actions pgTAP files, previously never run, now pass after db:reset.
+
 ## Tasks
 
 ### M0. Foundations
@@ -40,7 +42,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-024 🔒 Consent records and screens (live step pending H-4: supabase/tests/consent.test.sql written but not run, Docker unavailable; DB functions save_consent and revoke_consent, child-login now refuses inactive children, client wrapper in src/features/consent. The parent-facing consent screen comes with the parent area (T-025/T-032). Tests written first, then code)
 - [x] T-025 🔒 Parent actions (live step pending H-4: supabase/tests/parent_actions.test.sql written but not run, Docker unavailable; reset-child-password function not served here (no Deno), logic unit-tested; rename and consent changes are DB functions, all audited; parent screens come with T-032. Tests written first, then code)
 - [x] T-026 🔒 Operator "pending families" queue (live step pending H-4: supabase/tests/family_queue.test.sql written but not run, Docker unavailable. DB side: pending_families and decide_family, operator plus aal2 only, audited; client route guard in src/features/admin-access. Not done here: the console screen, the "ask for more" template email and parent email display (need a server function and H-5), and the Deputy rule, which T-026a must add to decide_family before any real approval. Tests written first, then code)
-- [ ] T-026a 🔒 First-admin bootstrap and Deputy rule
+- [x] T-026a 🔒 First-admin bootstrap and Deputy rule (live step pending H-18: tools/bootstrap-admin.mjs not run against a real project. DB side applied and pgTAP-tested locally, all 336 checks pass. Not done here: the console banner screen and hand-over buttons (T-093), and using a recovery code to log in. Tests written first, then code. Also fixed a real hole found by the tests, see Notes)
 - [ ] T-027 🔒 Adult Mentor flow
 - [ ] T-028 🔒 Session hardening
 

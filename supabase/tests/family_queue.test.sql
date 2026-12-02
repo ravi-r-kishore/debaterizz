@@ -33,29 +33,34 @@ delete from auth.users;
 
 insert into auth.users (id, instance_id, aud, role)
 select tests.u(x), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'
-from unnest(array['a1','d1','b1','b2','c1','c2','s1','m1']) as x;
+from unnest(array['a1','a2','d1','b1','b2','c1','c2','e1','e2']) as x;
 insert into public.profiles (id, role, status, display_name, grade, school_text) values
   (tests.u('a1'), 'operator', 'active', 'Operator', null, null),
+  (tests.u('a2'), 'operator', 'active', 'Deputy', null, null),
   (tests.u('d1'), 'council', 'active', 'Council One', 11, null),
   (tests.u('b1'), 'parent', 'pending', 'Parent One', null, null),
   (tests.u('b2'), 'parent', 'pending', 'Parent Two', null, null),
   (tests.u('c1'), 'student', 'active', 'Kid One', 7, 'Fake School'),
   (tests.u('c2'), 'student', 'pending', 'Kid Two', 10, 'Fake School'),
-  (tests.u('s1'), 'student', 'active', 'Student', 9, null),
-  (tests.u('m1'), 'mentor', 'active', 'Mentor', null, null);
+  (tests.u('e1'), 'student', 'active', 'Student', 9, null),
+  (tests.u('e2'), 'mentor', 'active', 'Mentor', null, null);
 insert into public.families (parent_id, child_id) values
   (tests.u('b1'), tests.u('c1')), (tests.u('b2'), tests.u('c2'));
 insert into public.parent_declarations (parent_id, declaration_version, declared_at) values
   (tests.u('b1'), 'v0', now() - interval '2 days'), (tests.u('b2'), 'v0', now() - interval '1 day');
+
+-- both admin seats exist (T-026a: no approvals without a Deputy)
+select is(public.bootstrap_admin(tests.u('a1'), 'operator'), 'ok', 'operator seat created');
+select is(public.bootstrap_admin(tests.u('a2'), 'deputy'), 'ok', 'deputy seat created');
 
 -- who may open the queue
 select tests.as_anon();
 select throws_ok($$select * from public.pending_families()$$, '42501', null, 'anon refused');
 select tests.as_user('b1', 'aal2');
 select throws_ok($$select * from public.pending_families()$$, '42501', null, 'parent refused');
-select tests.as_user('s1', 'aal2');
+select tests.as_user('e1', 'aal2');
 select throws_ok($$select * from public.pending_families()$$, '42501', null, 'student refused');
-select tests.as_user('m1', 'aal2');
+select tests.as_user('e2', 'aal2');
 select throws_ok($$select * from public.pending_families()$$, '42501', null, 'mentor refused');
 select tests.as_user('d1', 'aal2');
 select throws_ok($$select * from public.pending_families()$$, '42501', null, 'council refused even with an authenticator app');
