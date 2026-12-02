@@ -1,0 +1,100 @@
+import { useEffect, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { ErrorState } from '../shell/States';
+import { QueueView } from './QueueView';
+import { claimItem, loadPreview, loadQueue, releaseItem, undoApproval, UNDO_SECONDS } from './queue';
+import { queueStrings as q } from './queueStrings';
+import { decideReview, type ReviewDecision, type ReviewItemType } from './review';
+import { reviewStrings as rs } from './strings';
+
+// The server decides who may see this; a non-council viewer just gets the error state.
+export function QueuePage() {
+  const client = useQueryClient();
+  const [type, setType] = useState<ReviewItemType | null>(null);
+  const [search, setSearch] = useState('');
+  const [selected, setSelected] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const [undoItem, setUndoItem] = useState<string | null>(null);
+
+  const list = useQuery({ queryKey: ['review-queue', type, search], queryFn: () => loadQueue(type, search), retry: false });
+  const preview = useQuery({
+    queryKey: ['review-preview', selected],
+    queryFn: () => loadPreview(selected!),
+    enabled: selected !== null,
+    retry: false,
+  });
+
+  // The undo button disappears when the 2-minute window ends.
+  useEffect(() => {
+    if (!undoItem) return;
+    const t = setTimeout(() => {
+      setUndoItem(null);
+      setMessage(null);
+    }, UNDO_SECONDS * 1000);
+    return () => clearTimeout(t);
+  }, [undoItem]);
+
+  const refresh = () => client.invalidateQueries({ queryKey: ['review-queue'] });
+
+  const onClaim = async (id: string) => {
+    try {
+      await claimItem(id);
+      setMessage(null);
+    } catch {
+      setMessage(q.claimFailed);
+    }
+    await refresh();
+  };
+
+  const onDecide = async (id: string, decision: ReviewDecision, reason: string) => {
+    try {
+      await decideReview(id, decision, reason);
+    } catch {
+      setMessage(q.decideFailed);
+      await refresh();
+      return;
+    }
+    setSelected(null);
+    if (decision === 'approve') {
+      setUndoItem(id);
+      setMessage(q.approvedToast);
+    } else {
+      setUndoItem(null);
+      setMessage(rs.stateLabels[decision === 'reject' ? 'rejected' : 'changes_requested']);
+    }
+    await refresh();
+  };
+
+  const onUndo = async (id: string) => {
+    try {
+      await undoApproval(id);
+      setMessage(q.undone);
+    } catch {
+      setMessage(q.undoGone);
+    }
+    setUndoItem(null);
+    await refresh();
+  };
+
+  if (list.isError) return <ErrorState onRetry={() => void list.refetch()} />;
+  return (
+    <QueueView
+      rows={list.data ?? []}
+      selectedId={selected}
+      preview={selected ? (preview.data ?? null) : null}
+      type={type}
+      search={search}
+      message={message}
+      undoItem={undoItem}
+      onFilter={(t, s) => {
+        setType(t);
+        setSearch(s);
+      }}
+      onSelect={setSelected}
+      onClaim={(id) => void onClaim(id)}
+      onRelease={(id) => void releaseItem(id).then(refresh)}
+      onDecide={onDecide}
+      onUndo={onUndo}
+    />
+  );
+}

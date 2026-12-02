@@ -9,10 +9,11 @@ export type ReviewCardProps = {
   preview: ReactNode;
   // True when the signed-in reviewer wrote the item. The database refuses it too.
   isOwnItem?: boolean;
+  cannedReasons?: readonly string[];
   onDecide: (decision: ReviewDecision, reason: string) => void | Promise<void>;
 };
 
-export function ReviewCard({ type, title, sentLabel, preview, isOwnItem = false, onDecide }: ReviewCardProps) {
+export function ReviewCard({ type, title, sentLabel, preview, isOwnItem = false, cannedReasons, onDecide }: ReviewCardProps) {
   const [reason, setReason] = useState('');
   const [problem, setProblem] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -48,7 +49,24 @@ export function ReviewCard({ type, title, sentLabel, preview, isOwnItem = false,
         <label htmlFor={reasonId} className="block font-semibold">
           {s.reasonLabel}
         </label>
+        {cannedReasons && cannedReasons.length > 0 ? (
+          <select
+            aria-label={s.cannedLabel}
+            value=""
+            disabled={isOwnItem}
+            onChange={(e) => e.target.value && setReason(e.target.value)}
+            className="mb-1 min-h-11 w-full rounded-input border border-border bg-surface px-3"
+          >
+            <option value="">{s.cannedNone}</option>
+            {cannedReasons.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        ) : null}
         <input
+          data-reason-input
           id={reasonId}
           type="text"
           value={reason}

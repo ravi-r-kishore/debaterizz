@@ -16,6 +16,7 @@ import {
   TermsPage,
 } from '../features/public/pages';
 
+import { QueuePage } from '../features/review/QueuePage';
 import { BlogPage, BlogPostPage, WriteBlogPage } from '../features/blog/pages';
 import { ResourcesPage, ShareResourcePage } from '../features/resources/pages';
 import { DossierEditPage, MyDossiersPage } from '../features/dossier/pages';
@@ -54,7 +55,8 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="dossiers/:id" element={<DossierReadPage />} />
           <Route path="dossiers/mine" element={<MyDossiersPage />} />
           <Route path="dossiers/:id/edit" element={<DossierEditPage />} />
-          {['debates', 'queue'].map((p) => (
+          <Route path="queue" element={<QueuePage />} />
+          {['debates'].map((p) => (
             <Route key={p} path={p} element={<ComingSoonPage />} />
           ))}
           <Route path="*" element={<NotFoundPage />} />

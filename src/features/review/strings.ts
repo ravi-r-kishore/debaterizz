@@ -14,6 +14,8 @@ export const reviewStrings = {
   approve: 'Approve',
   requestChanges: 'Request changes',
   reject: 'Reject',
+  cannedLabel: 'Quick reasons',
+  cannedNone: 'Pick a quick reason or write your own',
   ownItem: 'This is your own item. Another council member has to review it.',
   stateLabels: {
     pending_review: 'In review',
