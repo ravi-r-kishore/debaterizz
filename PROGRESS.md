@@ -27,8 +27,8 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-010 🔒 Migration: core tables and enums (live step pending H-4: not applied to a real database here, Docker not usable; checked by static test)
 - [x] T-011 🔒 Migration: debate tables and timer state (live step pending H-4: not applied to a real database, checked by static test)
 - [x] T-012 🔒 Migration: engagement, reports, audit, metrics tables (live step pending H-4: not applied to a real database, checked by static test)
-- [ ] T-013 🔒 Row-level security for every table
-- [ ] T-014 🔒 pgTAP permission tests, written **before** policies are finalised
+- [!] T-013 BLOCKED-AGENT: Docker not permitted, pgTAP cannot run. 🔒 Row-level security for every table
+- [!] T-014 BLOCKED-AGENT: needs Docker, same as T-013. 🔒 pgTAP permission tests, written **before** policies are finalised
 - [ ] T-015 🔒 Audit trigger
 - [ ] T-016 Seed data
 
@@ -128,3 +128,5 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [ ] T-122 Student contributor docs
 - [ ] T-123 Acceptance traceability
 - [ ] T-124 Final review
+
+- 2026-12-02: T-013/T-014 (RLS and pgTAP) need local Supabase via Docker. The session denied Docker, so SQL could not be tested; I did not write RLS unverified. A person must allow Docker (or run npm run db:start), then unblock. T-015, T-016 and later DB tasks likely share this dependency.
