@@ -16,6 +16,7 @@ const paths = [
   '/privacy',
   '/code-of-conduct',
   '/signup',
+  '/forgot-password',
   '/',
   '/debates',
   '/topics',

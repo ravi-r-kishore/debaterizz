@@ -1,0 +1,294 @@
+import { useState, type FormEvent, type KeyboardEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { getSupabase } from '../../lib/supabase';
+import { registerParent, emailSignupEnabled } from '../register-parent/registerParent';
+import { strings as registerStrings } from '../register-parent/strings';
+import { Field } from './Field';
+import {
+  adultLogin,
+  requestPasswordReset,
+  studentLogin,
+  validateEmailLogin,
+  validateSignup,
+  validateStudentLogin,
+  type FieldErrors,
+} from './authApi';
+import { authStrings as s } from './strings';
+
+type Tab = 'student' | 'parent' | 'adult';
+const tabs: Tab[] = ['student', 'parent', 'adult'];
+
+export function LoginPage() {
+  const nav = useNavigate();
+  const [tab, setTab] = useState<Tab>('student');
+  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [errors, setErrors] = useState<FieldErrors<'username' | 'email' | 'password'>>({});
+  const [formError, setFormError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [captcha, setCaptcha] = useState(false);
+
+  function onTabKey(e: KeyboardEvent, i: number) {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = tabs[(i + step + tabs.length) % tabs.length]!;
+    setTab(next);
+    setErrors({});
+    setFormError(null);
+    document.getElementById(`tab-${next}`)?.focus();
+  }
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    const found =
+      tab === 'student'
+        ? validateStudentLogin({ username, password })
+        : validateEmailLogin({ email, password });
+    setErrors(found);
+    setFormError(null);
+    if (Object.keys(found).length) return;
+    setBusy(true);
+    const db = getSupabase();
+    try {
+      const r =
+        tab === 'student'
+          ? await studentLogin(db, { username, password })
+          : await adultLogin(db, { email, password });
+      if (r.ok) {
+        nav('/');
+        return;
+      }
+      setFormError(r.error ?? s.loginFailed);
+      setCaptcha(r.captchaRequired === true);
+    } catch {
+      setFormError(s.loginFailed);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="space-y-4">
+      <h1>{s.loginTitle}</h1>
+      <div role="tablist" aria-label={s.tabsLabel} className="flex gap-2">
+        {tabs.map((t, i) => (
+          <button
+            key={t}
+            id={`tab-${t}`}
+            role="tab"
+            type="button"
+            aria-selected={tab === t}
+            aria-controls="login-panel"
+            tabIndex={tab === t ? 0 : -1}
+            onClick={() => {
+              setTab(t);
+              setErrors({});
+              setFormError(null);
+            }}
+            onKeyDown={(e) => onTabKey(e, i)}
+          >
+            {s.tabs[t]}
+          </button>
+        ))}
+      </div>
+      <form
+        id="login-panel"
+        role="tabpanel"
+        aria-labelledby={`tab-${tab}`}
+        onSubmit={onSubmit}
+        noValidate
+        className="space-y-4"
+      >
+        {tab === 'student' ? (
+          <>
+            <p className="text-muted">{s.studentHelp}</p>
+            <Field
+              id="username"
+              label={s.username}
+              value={username}
+              onChange={setUsername}
+              error={errors.username}
+              autoComplete="username"
+            />
+          </>
+        ) : (
+          <Field
+            id="email"
+            label={s.email}
+            type="email"
+            value={email}
+            onChange={setEmail}
+            error={errors.email}
+            autoComplete="email"
+          />
+        )}
+        <Field
+          id="password"
+          label={s.password}
+          type="password"
+          value={password}
+          onChange={setPassword}
+          error={errors.password}
+          autoComplete="current-password"
+        />
+        {captcha ? <p role="status">{s.captchaNeeded}</p> : null}
+        {formError ? (
+          <p role="alert" className="text-danger">
+            {formError}
+          </p>
+        ) : null}
+        <button type="submit" disabled={busy}>
+          {busy ? s.submitting : s.submit}
+        </button>
+      </form>
+      {tab !== 'student' ? <Link to="/forgot-password">{s.forgot}</Link> : null}
+      <p>
+        <Link to="/signup">{s.noAccount}</Link>
+      </p>
+    </div>
+  );
+}
+
+export function ForgotPasswordPage() {
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState<string>();
+  const [sent, setSent] = useState(false);
+  const enabled = emailSignupEnabled(import.meta.env as Record<string, unknown>);
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    const found = validateEmailLogin({ email, password: 'x' });
+    setError(found.email);
+    if (found.email) return;
+    try {
+      await requestPasswordReset(getSupabase(), email, `${window.location.origin}/login`);
+    } catch {
+      // The answer is the same either way, so nothing is revealed.
+    }
+    setSent(true);
+  }
+
+  return (
+    <div className="space-y-4">
+      <h1>{s.forgotTitle}</h1>
+      <p className="text-muted">{s.forgotIntro}</p>
+      {!enabled ? <p role="status">{s.forgotUnavailable}</p> : null}
+      {sent ? (
+        <p role="status">{s.forgotSent}</p>
+      ) : (
+        <form onSubmit={onSubmit} noValidate className="space-y-4">
+          <Field
+            id="email"
+            label={s.email}
+            type="email"
+            value={email}
+            onChange={setEmail}
+            error={error}
+            autoComplete="email"
+          />
+          <button type="submit" disabled={!enabled}>
+            {s.forgotSend}
+          </button>
+        </form>
+      )}
+    </div>
+  );
+}
+
+export function SignupPage() {
+  const [code, setCode] = useState('');
+  const [name, setName] = useState('');
+  const [declared, setDeclared] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors<'code' | 'name' | 'declared'>>({});
+  const [message, setMessage] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const emailOn = emailSignupEnabled(import.meta.env as Record<string, unknown>);
+
+  async function google() {
+    await getSupabase().auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: `${window.location.origin}/signup` },
+    });
+  }
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    const found = validateSignup({ code, name, declared });
+    setErrors(found);
+    setMessage(null);
+    if (Object.keys(found).length) return;
+    setBusy(true);
+    const result = await registerParent(getSupabase(), {
+      displayName: name.trim(),
+      declared,
+      code: code.trim(),
+    });
+    setBusy(false);
+    setMessage(registerStrings.results[result]);
+    setDone(result === 'ok' || result === 'already_registered');
+  }
+
+  return (
+    <div className="space-y-4">
+      <h1>{s.signupTitle}</h1>
+      <p className="text-muted">{s.signupIntro}</p>
+      <div className="flex flex-wrap gap-3">
+        <button type="button" onClick={() => void google()}>
+          {s.continueGoogle}
+        </button>
+        {!emailOn ? <p className="text-muted">{registerStrings.emailDisabled}</p> : null}
+      </div>
+      <form onSubmit={onSubmit} noValidate className="space-y-4">
+        <Field
+          id="code"
+          label={registerStrings.inviteLabel}
+          hint={registerStrings.inviteHelp}
+          value={code}
+          onChange={setCode}
+          error={errors.code}
+          autoComplete="off"
+        />
+        <Field
+          id="name"
+          label={registerStrings.nameLabel}
+          value={name}
+          onChange={setName}
+          error={errors.name}
+          autoComplete="name"
+        />
+        <div className="space-y-1">
+          <p className="text-muted">{registerStrings.declarationDraftNote}</p>
+          <label className="flex items-start gap-2">
+            <input
+              type="checkbox"
+              checked={declared}
+              aria-invalid={errors.declared ? true : undefined}
+              aria-describedby={errors.declared ? 'declared-error' : undefined}
+              onChange={(e) => setDeclared(e.target.checked)}
+            />
+            {registerStrings.declaration}
+          </label>
+          {errors.declared ? (
+            <p id="declared-error" role="alert" className="text-danger">
+              {errors.declared}
+            </p>
+          ) : null}
+        </div>
+        {message ? (
+          <p role={done ? 'status' : 'alert'} className={done ? undefined : 'text-danger'}>
+            {message}
+          </p>
+        ) : null}
+        <button type="submit" disabled={busy || done}>
+          {busy ? s.registering : registerStrings.submit}
+        </button>
+      </form>
+      <p>
+        <Link to="/login">{s.loginTitle}</Link>
+      </p>
+    </div>
+  );
+}

@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AppShell } from '../features/shell/AppShell';
 import { ComingSoonPage, NotFoundPage } from '../features/shell/pages';
 import type { ShellRole } from '../features/shell/nav';
+import { ForgotPasswordPage, LoginPage, SignupPage } from '../features/auth/pages';
 import {
   AboutPage,
   ConductPage,
@@ -30,7 +31,10 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="terms" element={<TermsPage />} />
           <Route path="privacy" element={<PrivacyPage />} />
           <Route path="code-of-conduct" element={<ConductPage />} />
-          {['debates', 'topics', 'me', 'queue', 'login', 'signup'].map((p) => (
+          <Route path="login" element={<LoginPage />} />
+          <Route path="signup" element={<SignupPage />} />
+          <Route path="forgot-password" element={<ForgotPasswordPage />} />
+          {['debates', 'topics', 'me', 'queue'].map((p) => (
             <Route key={p} path={p} element={<ComingSoonPage />} />
           ))}
           <Route path="*" element={<NotFoundPage />} />
