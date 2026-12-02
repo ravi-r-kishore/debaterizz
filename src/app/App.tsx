@@ -16,6 +16,7 @@ import {
   TermsPage,
 } from '../features/public/pages';
 
+import { BlogPage, BlogPostPage, WriteBlogPage } from '../features/blog/pages';
 import { ResourcesPage, ShareResourcePage } from '../features/resources/pages';
 import { DossierEditPage, MyDossiersPage } from '../features/dossier/pages';
 import { DossierLibraryPage, DossierReadPage } from '../features/dossier/readerPages';
@@ -41,6 +42,9 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="signup" element={<SignupPage />} />
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
           <Route path="me" element={<DashboardPage />} />
+          <Route path="blog" element={<BlogPage />} />
+          <Route path="blog/write" element={<WriteBlogPage />} />
+          <Route path="blog/:id" element={<BlogPostPage />} />
           <Route path="topics" element={<TopicsPage />} />
           <Route path="topics/propose" element={<ProposeMotionPage />} />
           <Route path="topics/:id" element={<TopicPage />} />

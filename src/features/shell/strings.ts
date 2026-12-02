@@ -12,6 +12,7 @@ export const shellStrings = {
   footerLinks: [
     { to: '/about', label: 'About' },
     { to: '/how-it-works', label: 'How it works' },
+    { to: '/blog', label: 'Blog' },
     { to: '/help', label: 'Help' },
     { to: '/contact', label: 'Contact' },
     { to: '/terms', label: 'Terms' },
