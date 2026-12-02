@@ -30,7 +30,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [!] T-013 BLOCKED-AGENT: Docker not permitted, pgTAP cannot run. 🔒 Row-level security for every table
 - [!] T-014 BLOCKED-AGENT: needs Docker, same as T-013. 🔒 pgTAP permission tests, written **before** policies are finalised
 - [x] T-015 🔒 Audit trigger (live step pending H-4: static test passes; pgTAP file supabase/tests/audit_log.test.sql written but not run, Docker unavailable)
-- [ ] T-016 Seed data
+- [x] T-016 Seed data (live step pending H-4: `db reset` not run here, Docker unavailable; checked by static test)
 
 ### M2. Accounts, consent and child safety 🔒
 - [ ] T-020 🔒 ⛔ H-3/H-5/H-6 Parent registration (Google and email)
