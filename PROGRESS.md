@@ -33,7 +33,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-016 Seed data (live step pending H-4: `db reset` not run here, Docker unavailable; checked by static test)
 
 ### M2. Accounts, consent and child safety 🔒
-- [ ] T-020 🔒 ⛔ H-3/H-5/H-6 Parent registration (Google and email)
+- [x] T-020 🔒 ⛔ H-3/H-5/H-6 Parent registration (Google and email) (live step pending H-3/H-5/H-6: DB function register_parent + pgTAP and client wrapper done locally; sign-up screen comes with T-032; email path flag VITE_EMAIL_SIGNUP_ENABLED=false until H-5; no families row at registration, it is created per child in T-022; declaration text is a marked draft until H-8)
 - [x] T-021 🔒 Invite codes (DB side done: issue_invite/redeem_invite, pgTAP tested; sign-up wiring comes with T-020)
 - [ ] T-022 🔒 Edge Function `create-child`
 - [ ] T-023 🔒 ⛔ H-7 Edge Function `child-login` with lockout and captcha

@@ -9,4 +9,6 @@ Claude Code adds one line per security-critical file: `path: what to check`. An 
 - [ ] supabase/tests/rls.test.sql: assertions match intended access for each role (151 TAP checks in the db:test run).
 - [ ] supabase/migrations/20260101000016_invites.sql: issue_invite is council-only; 10-char codes from a 32-letter set via gen_random_bytes; redeem_invite is single-use with expiry; 5 wrong guesses per user or 100 site-wide per 15 minutes lock it; invite_attempts has no client access. redeem needs a profile row (used_by FK), so T-020 must create it first.
 - [ ] supabase/tests/invites.test.sql: reuse, expiry, brute-force lockout, role limits.
+- [ ] supabase/migrations/20260101000017_parent_registration.sql: register_parent is security definer with empty search_path; refuses anon and existing non-parent roles; declaration stored only after a valid invite; parent_declarations is read-own only with no client writes. A failed code leaves a pending parent profile with no declaration.
+- [ ] supabase/tests/parent_registration.test.sql: wrong/used code, repeat, role limits, declaration privacy.
 - [ ] supabase/migrations/20260101000015_audit_trigger.sql: trigger logs only council/operator actors, stores table:id only (no row data); audit_log update/delete/truncate blocked; security definer function has fixed search_path. Not yet run against a real database.
