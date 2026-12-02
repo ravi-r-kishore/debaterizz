@@ -1,0 +1,135 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { safeSourceUrl, type TopicDetail, type TopicPoint } from './topics';
+import { topicStrings as s } from './strings';
+
+function PointItem({ p, open, onToggle }: { p: TopicPoint; open: boolean; onToggle: () => void }) {
+  const url = safeSourceUrl(p.sourceUrl);
+  const label = p.sourceLabel || s.sourceFallback;
+  return (
+    <li className="rounded-panel border border-border bg-surface p-3">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={onToggle}
+        className="w-full text-left font-semibold"
+      >
+        {p.point}
+      </button>
+      {open ? (
+        <div className="mt-2 space-y-2">
+          {p.counterpoint ? (
+            <p>
+              <strong>{s.counterpoint}: </strong>
+              {p.counterpoint}
+            </p>
+          ) : null}
+          {p.sourceLabel || url ? (
+            <p>
+              {url ? (
+                <a href={url} target="_blank" rel="noopener noreferrer nofollow">
+                  {s.source(label)}
+                </a>
+              ) : (
+                <span className="text-muted">{s.source(label)}</span>
+              )}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+    </li>
+  );
+}
+
+/** Topic page (PRD 12.6): breadcrumb, context, open all, For and Against. Tabs on phones, columns from md up. */
+export function TopicDetailView({ topic }: { topic: TopicDetail }) {
+  const [open, setOpen] = useState<Set<string>>(new Set());
+  const [tab, setTab] = useState<'prop' | 'opp'>('prop');
+  const allOpen = topic.points.length > 0 && open.size === topic.points.length;
+  const toggle = (id: string) =>
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+
+  const column = (side: 'prop' | 'opp', title: string) => {
+    const pts = topic.points.filter((p) => p.side === side);
+    return (
+      <section
+        id={`panel-${side}`}
+        role="tabpanel"
+        aria-labelledby={`tab-${side}`}
+        aria-label={title}
+        className={`${tab === side ? 'block' : 'hidden'} space-y-3 md:block`}
+      >
+        <h2 className="hidden md:block">{title}</h2>
+        {pts.length === 0 ? (
+          <p className="text-muted">{s.noPoints}</p>
+        ) : (
+          <ul className="space-y-3">
+            {pts.map((p) => (
+              <PointItem key={p.id} p={p} open={open.has(p.id)} onToggle={() => toggle(p.id)} />
+            ))}
+          </ul>
+        )}
+      </section>
+    );
+  };
+
+  return (
+    <div className="space-y-6">
+      <nav aria-label={s.breadcrumbLabel}>
+        <ol className="flex gap-2 text-muted">
+          <li>
+            <Link to="/topics">{s.breadcrumbTopics}</Link>
+          </li>
+          {topic.category ? <li aria-hidden="true">/ {topic.category}</li> : null}
+        </ol>
+      </nav>
+      <h1>{topic.text}</h1>
+      <section aria-labelledby="topic-context" className="space-y-2">
+        <h2 id="topic-context">{s.context}</h2>
+        {topic.context ? (
+          topic.context.split(/\n{2,}/).map((para, i) => <p key={i}>{para}</p>)
+        ) : (
+          <p className="text-muted">{s.noContext}</p>
+        )}
+      </section>
+      <div>
+        <button
+          type="button"
+          disabled={topic.points.length === 0}
+          onClick={() => setOpen(allOpen ? new Set() : new Set(topic.points.map((p) => p.id)))}
+        >
+          {allOpen ? s.closeAll : s.openAll}
+        </button>
+      </div>
+      <div role="tablist" aria-label={s.sideTabs} className="flex gap-2 md:hidden">
+        {(
+          [
+            ['prop', s.pointsFor],
+            ['opp', s.pointsAgainst],
+          ] as const
+        ).map(([side, label]) => (
+          <button
+            key={side}
+            id={`tab-${side}`}
+            role="tab"
+            type="button"
+            aria-selected={tab === side}
+            aria-controls={`panel-${side}`}
+            onClick={() => setTab(side)}
+            className="min-h-11 flex-1 rounded-full border border-border aria-selected:bg-brand aria-selected:text-on-brand"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="grid gap-6 md:grid-cols-2">
+        {column('prop', s.pointsFor)}
+        {column('opp', s.pointsAgainst)}
+      </div>
+    </div>
+  );
+}

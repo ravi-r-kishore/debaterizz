@@ -16,6 +16,8 @@ import {
   TermsPage,
 } from '../features/public/pages';
 
+import { ProposeMotionPage, TopicPage, TopicsPage } from '../features/topics/pages';
+
 const queryClient = new QueryClient();
 
 /** Routes only, so tests can wrap them in a MemoryRouter. Carries its own query provider. */
@@ -36,7 +38,10 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="signup" element={<SignupPage />} />
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
           <Route path="me" element={<DashboardPage />} />
-          {['debates', 'topics', 'queue'].map((p) => (
+          <Route path="topics" element={<TopicsPage />} />
+          <Route path="topics/propose" element={<ProposeMotionPage />} />
+          <Route path="topics/:id" element={<TopicPage />} />
+          {['debates', 'queue'].map((p) => (
             <Route key={p} path={p} element={<ComingSoonPage />} />
           ))}
           <Route path="*" element={<NotFoundPage />} />
