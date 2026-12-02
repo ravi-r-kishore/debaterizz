@@ -1,5 +1,9 @@
 export const councilStrings = {
   stripCouncil: 'Council view',
+  navToday: 'Today',
+  navQueue: 'Queue',
+  navDecisions: 'My decisions',
+  navHandbook: 'Handbook',
   toStudent: 'Switch to student view',
   needsAuthenticatorTitle: 'Sign in with your authenticator app',
   needsAuthenticatorBody:

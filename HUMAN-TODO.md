@@ -43,3 +43,4 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 ## From T-046a (council access)
 - Authenticator-app enrolment for council members (Supabase MFA TOTP) and the 10 recovery codes screen are not built yet; the database already refuses council actions without aal2. Before the council starts (H-13): enrol each member in a live project, and add the "council service" tick to the parent consent screen wording once H-8 legal text is done.
 - The Operator sets the council flag by calling set_council_member from the console (screen comes with T-093); until then it is a SQL call by the Operator.
+- Overdue-item escalation (T-046b): the database writes in-app notices; nothing yet calls flag_overdue_reviews on a schedule, and the email to the Operator and Deputy waits for H-5. Add a daily scheduled call (service role) when the live project exists, and a notices screen for the Operator (T-093).

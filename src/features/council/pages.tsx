@@ -3,6 +3,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ErrorState } from '../shell/States';
 import { loadAccess, loadPractice, markStep, type OnboardingStep } from './access';
 import { councilStrings } from './strings';
+import { DecisionsView, TodayView } from './TodayView';
+import { loadDecisions, loadToday, setAway } from './today';
 import { CouncilGateView, HandbookView, PracticeView, StartView } from './CouncilViews';
 
 export function useCouncilAccess() {
@@ -67,6 +69,41 @@ export function CouncilPracticePage() {
           <PracticeView items={items.data ?? []} finished={access.data?.steps.quiz === true} onFinish={() => run('quiz')} />
         )
       }
+    </CouncilGate>
+  );
+}
+
+export function CouncilTodayPage() {
+  const client = useQueryClient();
+  const [error, setError] = useState(false);
+  const q = useQuery({ queryKey: ['council-today'], queryFn: loadToday, retry: false });
+  const onAway = async (until: string | null) => {
+    try {
+      await setAway(until);
+      setError(false);
+    } catch {
+      setError(true);
+    }
+    await client.invalidateQueries({ queryKey: ['council-today'] });
+  };
+  return (
+    <CouncilGate>
+      {() =>
+        q.isError ? (
+          <ErrorState onRetry={() => void q.refetch()} />
+        ) : q.data ? (
+          <TodayView data={q.data} onAway={onAway} error={error} />
+        ) : null
+      }
+    </CouncilGate>
+  );
+}
+
+export function CouncilDecisionsPage() {
+  const q = useQuery({ queryKey: ['council-decisions'], queryFn: loadDecisions, retry: false });
+  return (
+    <CouncilGate>
+      {() => (q.isError ? <ErrorState onRetry={() => void q.refetch()} /> : <DecisionsView items={q.data ?? []} />)}
     </CouncilGate>
   );
 }
