@@ -15,14 +15,20 @@ export type ChildLoginDeps = {
   verifyCaptcha(token: string): Promise<boolean>;
   /** Returns the session on success, null on any failure (unknown user and wrong password alike). */
   signIn(email: string, password: string): Promise<unknown | null>;
+  /** True only when the signed-in child's profile is active (the parent's account consent is in force). */
+  isActive(session: unknown): Promise<boolean>;
+  /** Ends a session that must not be handed out. */
+  endSession(session: unknown): Promise<void>;
 };
 
 export type ChildLoginResult =
   | { status: 200; session: unknown }
   | { status: 401; error: string; captchaRequired?: true }
+  | { status: 403; error: string }
   | { status: 429; error: string };
 
 const WRONG = 'Wrong username or password.';
+const NOT_ACTIVE = 'Your account is not switched on yet. Ask your parent to finish the consent step.';
 
 export async function childLogin(deps: ChildLoginDeps, raw: unknown): Promise<ChildLoginResult> {
   const r = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
@@ -51,5 +57,10 @@ export async function childLogin(deps: ChildLoginDeps, raw: unknown): Promise<Ch
     return failures + 1 >= CAPTCHA_AFTER ? { status: 401, error: WRONG, captchaRequired: true } : { status: 401, error: WRONG };
   }
   await deps.clearFailures(username);
+  // The password was right, so it is safe to say why the child cannot come in.
+  if (!(await deps.isActive(session))) {
+    await deps.endSession(session);
+    return { status: 403, error: NOT_ACTIVE };
+  }
   return { status: 200, session };
 }

@@ -8,12 +8,26 @@ function deps(over: Partial<ChildLoginDeps> = {}): ChildLoginDeps {
     clearFailures: vi.fn().mockResolvedValue(undefined),
     verifyCaptcha: vi.fn().mockResolvedValue(true),
     signIn: vi.fn().mockResolvedValue({ session: 'S' }),
+    isActive: vi.fn().mockResolvedValue(true),
+    endSession: vi.fn().mockResolvedValue(undefined),
     ...over,
   };
 }
 const body = { username: 'Test_Kid9', password: 'longenough1' };
 
 describe('childLogin', () => {
+  it('refuses a child whose parent has not consented, and ends the session it just made', async () => {
+    const d = deps({ isActive: vi.fn().mockResolvedValue(false) });
+    const r = await childLogin(d, body);
+    expect(r.status).toBe(403);
+    expect(JSON.stringify(r)).not.toContain('"session"');
+    expect(d.endSession).toHaveBeenCalledWith({ session: 'S' });
+  });
+  it('does not check consent when the password is wrong', async () => {
+    const d = deps({ signIn: vi.fn().mockResolvedValue(null) });
+    await childLogin(d, body);
+    expect(d.isActive).not.toHaveBeenCalled();
+  });
   it('signs in with the internal address and clears old failures', async () => {
     const d = deps();
     expect(await childLogin(d, body)).toEqual({ status: 200, session: { session: 'S' } });

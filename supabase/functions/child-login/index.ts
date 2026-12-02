@@ -52,6 +52,16 @@ Deno.serve(async (req) => {
       const { data, error } = await anon.auth.signInWithPassword({ email, password });
       return error || !data.session ? null : data.session;
     },
+    async isActive(session) {
+      const id = (session as { user?: { id?: string } }).user?.id;
+      if (!id) return false;
+      const { data } = await admin.from('profiles').select('status').eq('id', id).maybeSingle();
+      return data?.status === 'active';
+    },
+    async endSession(session) {
+      const token = (session as { access_token?: string }).access_token;
+      if (token) await admin.auth.admin.signOut(token);
+    },
   };
 
   const result = await childLogin(deps, body);
