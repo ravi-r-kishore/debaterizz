@@ -210,6 +210,7 @@ async function main() {
     } else if (isWin) {
       const ps = "Add-Type -Name P -Namespace W -MemberDefinition '[DllImport(\"kernel32.dll\")] public static extern uint SetThreadExecutionState(uint f);'; [W.P]::SetThreadExecutionState([uint32]2147483649) | Out-Null; while($true){Start-Sleep 60}";
       const k = spawn('powershell', ['-NoProfile', '-Command', ps], { stdio: 'ignore' });
+      k.unref();
       process.on('exit', () => { try { k.kill(); } catch { /* ignore */ } });
     }
   } catch (e) { log(`Could not keep the computer awake automatically: ${e.message}`); }
@@ -287,5 +288,6 @@ async function main() {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
-  main().catch((e) => { console.error(e); process.exit(1); });
+  // Exit explicitly: the keep-awake helper process would otherwise keep Node alive after the last round.
+  main().then(() => process.exit(0)).catch((e) => { console.error(e); process.exit(1); });
 }
