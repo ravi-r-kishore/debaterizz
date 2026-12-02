@@ -54,7 +54,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-034 Cookie and privacy notice (an information-only notice in the app shell: only essential storage, links to /privacy, dismissal remembered in localStorage. Tests: no cookie is set and the only storage key written is the dismissal flag. Not done: no real-browser check of cookies; the Privacy page text stays a draft until H-8)
 
 ### M4. Content and review queue
-- [ ] T-040 🔒 Review-queue engine
+- [x] T-040 🔒 Review-queue engine (migration 26 applied and pgTAP-tested locally, 420 checks pass. review_items table, submit_for_review and review_decide for motion, dossier, resource, blog_post, photo, recap; self-decision refused for every type and decision; reasons, history per round and audit rows tested. Client: review.ts helpers and a reusable ReviewCard with unit tests. Tests written first. Not done: the council queue screen that lists items and the author's status view (T-046a, T-042b); escalate-to-Operator (needs the escalations table, council console task); students cannot yet create resources (resources insert is council-only, so the resource route is council-submitted until the resource-library task); "changes requested" returns content to draft rather than a new enum value)
 - [ ] T-041 Motions and topics
 - [ ] T-042 🔒 Dossier builder core
 - [ ] T-042a Guided editor and Junior template
