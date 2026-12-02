@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { RichTextBox } from './RichTextBox';
+import { EvidenceBuilder } from './EvidenceBuilder';
+import { PasteDocument } from './PasteDocument';
+import { pasteStrings } from './pasteStrings';
 import { editorStrings as s } from './editorStrings';
 import {
   MAX_LINKS,
@@ -26,6 +29,8 @@ export interface DossierDraft {
 export interface DossierEditorProps {
   value: DossierDraft;
   onChange: (next: DossierDraft) => void;
+  /** Blocked website names from the council's list (the database checks them too). */
+  blocked?: readonly string[];
 }
 
 const PROBLEM_TEXT = {
@@ -39,8 +44,19 @@ const PROBLEM_TEXT = {
  * Guided dossier editor (PRD 5.3). One step at a time on a phone; on a wide screen every section
  * shows on one page with the outline on the left. The parent owns the draft (saving is T-042b).
  */
-export function DossierEditor({ value, onChange }: DossierEditorProps) {
+export function DossierEditor({ value, onChange, blocked = [] }: DossierEditorProps) {
   const [step, setStep] = useState(0);
+  const [pasting, setPasting] = useState(false);
+  // Bumped after a whole-document paste so every box reloads the new text.
+  const [loadKey, setLoadKey] = useState(0);
+
+  function addParts(parts: { key: SectionKey; md: string }[]) {
+    const sections = { ...value.sections };
+    for (const p of parts) sections[p.key] = [sections[p.key].trim(), p.md].filter(Boolean).join('\n\n');
+    onChange({ ...value, sections });
+    setLoadKey((k) => k + 1);
+    setPasting(false);
+  }
   const [open, setOpen] = useState<SectionKey | null>(null);
   const body = toMarkdown(value.sections);
   const words = countWords(body);
@@ -93,6 +109,18 @@ export function DossierEditor({ value, onChange }: DossierEditorProps) {
           </p>
         </div>
 
+        <div>
+          <button
+            type="button"
+            aria-expanded={pasting}
+            onClick={() => setPasting(!pasting)}
+            className="min-h-11 rounded-md border border-border px-3 font-semibold"
+          >
+            {pasteStrings.pasteWhole}
+          </button>
+        </div>
+        {pasting ? <PasteDocument blocked={blocked} onAdd={addParts} onClose={() => setPasting(false)} /> : null}
+
         {problems.length > 0 ? (
           <ul role="alert" className="list-disc pl-6 text-danger">
             {problems.map((p) => (
@@ -122,13 +150,23 @@ export function DossierEditor({ value, onChange }: DossierEditorProps) {
                 <MotionFields value={value} onChange={onChange} hintId={hintId} />
               ) : (
                 <>
-                  <RichTextBox
-                    id={`dossier-${sec.key}-box`}
-                    label={sec.title}
-                    describedBy={hintId}
-                    initial={value.sections[sec.key]}
-                    onChange={(t) => setSection(sec.key, t)}
-                  />
+                  {sec.key === 'evidence' ? (
+                    <EvidenceBuilder
+                      value={value.sections.evidence}
+                      onChange={(t) => setSection('evidence', t)}
+                      blocked={blocked}
+                    />
+                  ) : (
+                    <RichTextBox
+                      key={`${sec.key}-${loadKey}`}
+                      id={`dossier-${sec.key}-box`}
+                      label={sec.title}
+                      describedBy={hintId}
+                      initial={value.sections[sec.key]}
+                      onChange={(t) => setSection(sec.key, t)}
+                      blocked={blocked}
+                    />
+                  )}
                   {sec.key === 'case_for' || sec.key === 'case_against' ? (
                     <p className="text-muted">{s.wordGuide}</p>
                   ) : null}

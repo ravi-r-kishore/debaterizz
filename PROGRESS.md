@@ -59,7 +59,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-042 🔒 Dossier builder core (tests first: pgTAP failed on the missing function, then migration 28. Database: body limits (40,000 chars, 20 links, https-only), 10-draft cap, set_faculty_verified for mentor or council only (never the author, approved only, audited); drafts private through the existing read policy. Client in src/features/dossier: section model to and from Markdown, word and link counts, a safe renderer that builds React elements only (11 XSS strings rendered inert), read-only DossierView with the Faculty Verified badge. Not done here, by plan: the editor (T-042a), autosave (T-042b), paste rules (T-042c), submit and My dossiers (T-042d), the dossier page route and print (T-042e); no route is added yet, so nothing is reachable in the app)
 - [x] T-042a Guided editor and Junior template (jsdom tests cover labels, keyboard steps, limits; axe and Playwright keyboard run pending: no axe or e2e tooling installed yet)
 - [x] T-042b Drafts, autosave and versions (logic, hook and DB done and tested; the editor is mounted on a page in T-042d)
-- [ ] T-042c 🔒 Paste and evidence rules
+- [x] T-042c 🔒 Paste and evidence rules (fixtures are hand-written to match Docs and Word clipboard HTML; a human should paste one real file of each, see HUMAN-REVIEW. The blocked list starts empty for the council to fill)
 - [ ] T-042d Submit and My dossiers
 - [ ] T-042e Print, PDF and Dossiers library
 - [ ] T-043 Resource library

@@ -67,7 +67,9 @@ describe('DossierEditor', () => {
     render(<Harness />);
     expect(screen.getByRole('navigation', { name: 'Dossier outline' })).toBeTruthy();
     expect(screen.getByRole('progressbar', { name: 'Dossier progress' })).toBeTruthy();
-    for (const name of ['Definitions', 'Case for', 'Case against', 'Evidence', 'Likely POIs', 'Weighing']) {
+    // Evidence is a structured list (title, link, what it shows), not a free text box.
+    expect(screen.getByLabelText('Title of the source')).toBeTruthy();
+    for (const name of ['Definitions', 'Case for', 'Case against', 'Likely POIs', 'Weighing']) {
       expect(screen.getByRole('textbox', { name })).toBeTruthy();
     }
     expect(screen.getByLabelText('Motion')).toBeTruthy();

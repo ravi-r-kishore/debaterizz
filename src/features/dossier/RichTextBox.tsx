@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { domToMd, isHttpsUrl, mdToDom } from './richtext';
+import { domToMd, mdToDom } from './richtext';
+import { urlProblem, type UrlProblem } from './evidence';
 import { editorStrings as s } from './editorStrings';
+import { cleanPastedHtml } from './paste';
+import { pasteStrings } from './pasteStrings';
 
 export interface RichTextBoxProps {
   id: string;
@@ -9,6 +12,8 @@ export interface RichTextBoxProps {
   /** Markdown the box starts with. Later changes to this prop are not pushed in (the box owns the text). */
   initial: string;
   onChange: (markdown: string) => void;
+  /** Blocked website names; pasted links to them lose the link and keep the words. */
+  blocked?: readonly string[];
 }
 
 type Cmd = 'bold' | 'italic' | 'insertUnorderedList' | 'insertOrderedList';
@@ -18,12 +23,13 @@ type Cmd = 'bold' | 'italic' | 'insertUnorderedList' | 'insertOrderedList';
  * never sees Markdown; the value goes out as Markdown. Pasted content is rebuilt from the text and the
  * few supported tags only (see richtext.ts), so nothing else can get in.
  */
-export function RichTextBox({ id, label, describedBy, initial, onChange }: RichTextBoxProps) {
+export function RichTextBox({ id, label, describedBy, initial, onChange, blocked = [] }: RichTextBoxProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const [imagesRemoved, setImagesRemoved] = useState(false);
   const saved = useRef<Range | null>(null);
   const [linkOpen, setLinkOpen] = useState(false);
   const [url, setUrl] = useState('https://');
-  const [urlBad, setUrlBad] = useState(false);
+  const [urlBad, setUrlBad] = useState<UrlProblem | null>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -46,13 +52,14 @@ export function RichTextBox({ id, label, describedBy, initial, onChange }: RichT
     const sel = window.getSelection();
     saved.current = sel && sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
     setUrl('https://');
-    setUrlBad(false);
+    setUrlBad(null);
     setLinkOpen(true);
   }
 
   function applyLink() {
-    if (!isHttpsUrl(url.trim())) {
-      setUrlBad(true);
+    const problem = urlProblem(url, blocked);
+    if (problem) {
+      setUrlBad(problem);
       return;
     }
     ref.current?.focus();
@@ -73,8 +80,9 @@ export function RichTextBox({ id, label, describedBy, initial, onChange }: RichT
     const text = e.clipboardData.getData('text/plain');
     let md = text;
     if (html) {
-      const doc = new DOMParser().parseFromString(html, 'text/html');
-      md = domToMd(doc.body) || text;
+      const clean = cleanPastedHtml(html, blocked);
+      md = clean.md || text;
+      setImagesRemoved(clean.imagesRemoved);
     }
     const frag = mdToDom(md, document);
     const sel = window.getSelection();
@@ -120,8 +128,8 @@ export function RichTextBox({ id, label, describedBy, initial, onChange }: RichT
               type="url"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              aria-invalid={urlBad}
-              aria-describedby={urlBad ? `${id}-url-error` : undefined}
+              aria-invalid={urlBad !== null}
+              aria-describedby={urlBad ?`${id}-url-error` : undefined}
               className="min-h-11 rounded-md border border-border px-3"
             />
           </div>
@@ -133,7 +141,7 @@ export function RichTextBox({ id, label, describedBy, initial, onChange }: RichT
           </button>
           {urlBad ? (
             <p id={`${id}-url-error`} role="alert" className="w-full text-danger">
-              {s.linkBad}
+              {urlBad === 'not_https' || urlBad === 'empty' ? s.linkBad : pasteStrings.urlProblem[urlBad]}
             </p>
           ) : null}
         </div>
@@ -152,6 +160,7 @@ export function RichTextBox({ id, label, describedBy, initial, onChange }: RichT
         onPaste={onPaste}
         className="min-h-32 rounded-md border border-border p-3 focus-visible:outline focus-visible:outline-2"
       />
+      {imagesRemoved ? <p role="status">{pasteStrings.imagesRemoved}</p> : null}
     </div>
   );
 }
