@@ -31,7 +31,10 @@ export function ErrorState({ onRetry }: { onRetry?: () => void }) {
 
 export function HomeLink() {
   return (
-    <Link to="/" className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand underline">
+    <Link
+      to="/"
+      className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand underline"
+    >
       {s.goHome}
     </Link>
   );

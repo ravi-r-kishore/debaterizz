@@ -7,7 +7,23 @@ import { countH1, findImgsWithoutAlt } from '../../tools/guards-lib.mjs';
 
 // Add every production route path here as routes are built.
 // (The dev-only /design gallery is left out: it is not in the production bundle.)
-const paths = ['/', '/debates', '/topics', '/me', '/queue', '/login', '/no-such-page'];
+const paths = [
+  '/about',
+  '/how-it-works',
+  '/contact',
+  '/help',
+  '/terms',
+  '/privacy',
+  '/code-of-conduct',
+  '/signup',
+  '/',
+  '/debates',
+  '/topics',
+  '/me',
+  '/queue',
+  '/login',
+  '/no-such-page',
+];
 
 describe.each(paths)('route %s', (path) => {
   const html = renderToStaticMarkup(

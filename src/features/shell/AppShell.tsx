@@ -85,14 +85,27 @@ export function AppShell({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           </nav>
         ) : null}
       </header>
-      <main id="main" tabIndex={-1} className="mx-auto min-h-[60vh] max-w-page px-4 py-6 pb-24 lg:pb-6">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto min-h-[60vh] max-w-page px-4 py-6 pb-24 lg:pb-6"
+      >
         <Outlet />
       </main>
       <footer
         aria-label={s.footerLabel}
         className="border-t border-border bg-surface px-4 py-6 pb-24 text-muted lg:pb-6"
       >
-        <div className="mx-auto max-w-page">{s.footerNote}</div>
+        <div className="mx-auto max-w-page space-y-2">
+          <p>{s.footerNote}</p>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1">
+            {s.footerLinks.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </footer>
       {tabs.length > 0 ? (
         <nav

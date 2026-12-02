@@ -1,0 +1,70 @@
+export const publicStrings = {
+  home: {
+    heading: 'DebateRizz',
+    sub: 'Free debating practice for students in Grades 6 to 12.',
+    rotating: ['argue', 'listen', 'think', 'speak up'],
+    rotatingLead: 'Come and',
+    doorsLabel: 'Get started',
+    doorParent: 'Parent: create an account',
+    doorInvite: 'I have an invite code',
+    doorLogin: 'Log in',
+    howTitle: 'How it works',
+    how: [
+      'A parent creates an account and adds their child.',
+      'The council checks and approves each family.',
+      'Students join a weekly debate and get kind, useful feedback.',
+    ],
+    upcomingTitle: 'Upcoming debates',
+    upcomingEmpty: 'No debates are announced yet. Check back soon.',
+    totalsLabel: 'So far',
+    debatesHeld: 'debates held',
+    dossiersPublished: 'dossiers shared',
+  },
+  about: {
+    title: 'About DebateRizz',
+    body: [
+      'DebateRizz is a free debating portal run by students, for students.',
+      'It follows the WSDC style of debating. It has no ads and no trackers, and it costs nothing to use.',
+      'Child safety comes first. Parents hold the email and control every setting.',
+    ],
+  },
+  howItWorks: {
+    title: 'How it works',
+    steps: [
+      'A parent creates an account, then adds their child. Children log in with a username and a password.',
+      'The council approves each family before anything else happens.',
+      'Students build a short dossier, sign up for a weekly debate, and speak on a shared timer.',
+      'Judges and the audience give feedback. Students see only their own feedback.',
+    ],
+  },
+  contact: {
+    title: 'Contact us',
+    intro: 'This form is for parents and adults. Please do not include a child’s personal details.',
+    name: 'Your name',
+    replyTo: 'Your email',
+    message: 'Your message',
+    send: 'Send message',
+    sending: 'Sending…',
+    sent: 'Thank you. We have your message.',
+    nameRequired: 'Please enter your name.',
+    emailInvalid: 'Please enter a valid email address.',
+    messageRequired: 'Please write a message.',
+    messageTooLong: 'Please keep your message under 2000 characters.',
+    tooMany: 'We have had a lot of messages just now. Please try again in an hour.',
+    failed: 'We could not send that. Please try again.',
+  },
+  help: {
+    title: 'Help',
+    childline:
+      'If you or a friend need to talk to someone, call Childline on 1098. It is free, and it is open all day and night.',
+    reportTitle: 'Report a concern',
+    reportBody:
+      'If something on DebateRizz worries you, tell us using the contact form. A trusted adult can help you write it.',
+    contactLink: 'Go to the contact form',
+  },
+  legal: {
+    draftBanner: 'DRAFT, needs review. This text is a placeholder and is not final.',
+    lastUpdated: 'Last updated',
+    draftDate: 'not yet approved',
+  },
+} as const;

@@ -48,7 +48,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 
 ### M3. App shell and public pages
 - [x] T-030 App shell (live step pending: the Playwright check at 375/768/1280 px (no horizontal scroll, nav never wraps) was not run, Playwright is not installed here, it belongs to T-114. Done and unit-tested: router, query provider, sticky top bar with slide-out menu under 1024 px, bottom tab bar for logged-in users, footer, theme toggle (remembered in localStorage), toast system, empty/error/not-found states, skip link. The shell takes a `viewer` role prop, defaulting to visitor; real session wiring comes with T-032. Nav targets other than home show a "coming soon" page until their tasks land. Static host needs an SPA fallback to index.html for deep links)
-- [ ] T-031 ⛔ H-8 Public pages
+- [x] T-031 ⛔ H-8 Public pages (live step pending H-8: Terms, Privacy and Code of Conduct are placeholder drafts in docs/legal/ with a visible DRAFT banner. Done: Home with three doors, how it works, totals from the new public_totals() function; About, How it works, Help (Childline 1098), Contact form saved to contact_messages with a DB rate limit of 20 an hour (migration 25, pgTAP-tested, 385 checks pass); footer links. Not done: the home page "upcoming debates" cards show an empty state until T-050/T-052; the rotating word is static and numbers do not count up (no animation yet); the /signup and /login targets are "coming soon" until T-032; no per-sender rate limit, only a global cap, since anon senders have no identity)
 - [ ] T-032 Auth screens
 - [ ] T-033 Student dashboard
 - [ ] T-034 Cookie and privacy notice

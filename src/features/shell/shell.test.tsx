@@ -41,7 +41,8 @@ describe('app shell', () => {
   it('shows the footer and a log in link for visitors', () => {
     renderAt('/');
     expect(screen.getByRole('contentinfo')).toBeTruthy();
-    expect(screen.getByText('Log in')).toBeTruthy();
+    // The header and the home page both offer a Log in link.
+    expect(screen.getAllByText('Log in').length).toBeGreaterThan(0);
   });
   it('toggles the dark theme class and remembers it', () => {
     renderAt('/');
