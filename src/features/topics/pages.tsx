@@ -1,4 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { TopicPoll, TopicVote } from './TopicVoting';
+import { castPoll, loadPoll, loadVoteInfo, setTopicVote } from './voting';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ErrorState } from '../shell/States';
 import { ProposeMotion } from './ProposeMotion';
@@ -55,7 +57,40 @@ export function TopicPage() {
       </div>
     );
   }
-  return <TopicDetailView topic={q.data} />;
+  return (
+    <TopicDetailView topic={q.data}>
+      <TopicEngagement id={id} />
+    </TopicDetailView>
+  );
+}
+
+/** Vote and poll widgets. They only appear for students: the server refuses everyone else, so a failed load hides them. */
+function TopicEngagement({ id }: { id: string }) {
+  const qc = useQueryClient();
+  const vote = useQuery({ queryKey: ['topic-vote', id], queryFn: () => loadVoteInfo(id), retry: false });
+  const poll = useQuery({ queryKey: ['topic-poll', id], queryFn: () => loadPoll(id), retry: false });
+  return (
+    <>
+      {vote.data ? (
+        <TopicVote
+          info={vote.data}
+          onChange={async (on) => {
+            await setTopicVote(id, on);
+            await qc.invalidateQueries({ queryKey: ['topic-vote', id] });
+          }}
+        />
+      ) : null}
+      {poll.data ? (
+        <TopicPoll
+          poll={poll.data}
+          onVote={async (phase, side) => {
+            await castPoll(id, phase, side);
+            await qc.invalidateQueries({ queryKey: ['topic-poll', id] });
+          }}
+        />
+      ) : null}
+    </>
+  );
 }
 
 export function ProposeMotionPage() {

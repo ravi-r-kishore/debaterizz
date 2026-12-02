@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { safeSourceUrl, type TopicDetail, type TopicPoint } from './topics';
 import { topicStrings as s } from './strings';
@@ -42,7 +42,7 @@ function PointItem({ p, open, onToggle }: { p: TopicPoint; open: boolean; onTogg
 }
 
 /** Topic page (PRD 12.6): breadcrumb, context, open all, For and Against. Tabs on phones, columns from md up. */
-export function TopicDetailView({ topic }: { topic: TopicDetail }) {
+export function TopicDetailView({ topic, children }: { topic: TopicDetail; children?: ReactNode }) {
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [tab, setTab] = useState<'prop' | 'opp'>('prop');
   const allOpen = topic.points.length > 0 && open.size === topic.points.length;
@@ -88,6 +88,7 @@ export function TopicDetailView({ topic }: { topic: TopicDetail }) {
         </ol>
       </nav>
       <h1>{topic.text}</h1>
+      {children}
       <section aria-labelledby="topic-context" className="space-y-2">
         <h2 id="topic-context">{s.context}</h2>
         {topic.context ? (
