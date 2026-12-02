@@ -47,7 +47,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-028 🔒 Session hardening (live step pending H-4: config.toml already has jwt_expiry 3600 and refresh rotation, now pinned by a test; the same values must be set in the live project. Client helpers in src/features/session: logOutEverywhere (global sign-out revokes all refresh tokens), 60-minute idle watcher for council/operator. Not done here: the button and wiring into the app shell (T-030/T-032); "logout invalidates the refresh token" is Supabase behaviour and needs a live check. Tests written first, then code)
 
 ### M3. App shell and public pages
-- [ ] T-030 App shell
+- [x] T-030 App shell (live step pending: the Playwright check at 375/768/1280 px (no horizontal scroll, nav never wraps) was not run, Playwright is not installed here, it belongs to T-114. Done and unit-tested: router, query provider, sticky top bar with slide-out menu under 1024 px, bottom tab bar for logged-in users, footer, theme toggle (remembered in localStorage), toast system, empty/error/not-found states, skip link. The shell takes a `viewer` role prop, defaulting to visitor; real session wiring comes with T-032. Nav targets other than home show a "coming soon" page until their tasks land. Static host needs an SPA fallback to index.html for deep links)
 - [ ] T-031 ⛔ H-8 Public pages
 - [ ] T-032 Auth screens
 - [ ] T-033 Student dashboard

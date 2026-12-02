@@ -1,15 +1,20 @@
 import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { App } from './App';
+import { AppRoutes } from './App';
 // @ts-expect-error plain .mjs helper without types
 import { countH1, findImgsWithoutAlt } from '../../tools/guards-lib.mjs';
 
-// Add every production route's page component here as routes are built.
+// Add every production route path here as routes are built.
 // (The dev-only /design gallery is left out: it is not in the production bundle.)
-const routes: Record<string, () => JSX.Element> = { '/': App };
+const paths = ['/', '/debates', '/topics', '/me', '/queue', '/login', '/no-such-page'];
 
-describe.each(Object.entries(routes))('route %s', (_path, Page) => {
-  const html = renderToStaticMarkup(<Page />);
+describe.each(paths)('route %s', (path) => {
+  const html = renderToStaticMarkup(
+    <MemoryRouter initialEntries={[path]}>
+      <AppRoutes viewer="council" />
+    </MemoryRouter>,
+  );
   it('has exactly one h1', () => {
     expect(countH1(html)).toBe(1);
   });

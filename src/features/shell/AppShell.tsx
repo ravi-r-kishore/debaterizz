@@ -1,0 +1,111 @@
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { menuItems, tabItems, type ShellRole } from './nav';
+import { shellStrings as s } from './strings';
+import { applyTheme, initialTheme, type Theme } from './theme';
+import { ToastProvider } from './Toast';
+import { strings } from '../../app/strings';
+
+const linkClass = ({ isActive }: { isActive: boolean }) =>
+  `inline-flex min-h-11 items-center whitespace-nowrap rounded-input px-3 font-semibold ${
+    isActive ? 'bg-surface-2 text-brand' : 'text-text'
+  }`;
+
+export function AppShell({ viewer = 'visitor' }: { viewer?: ShellRole }) {
+  const [theme, setTheme] = useState<Theme>(initialTheme);
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const { pathname } = useLocation();
+
+  useEffect(() => applyTheme(theme), [theme]);
+
+  // The menu closes by itself when the page changes.
+  const menuOpen = openAt === pathname;
+  const items = menuItems(viewer);
+  const tabs = tabItems(viewer);
+  const toggle = () => setTheme(theme === 'dark' ? 'light' : 'dark');
+
+  return (
+    <ToastProvider>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-input focus:bg-surface focus:p-3"
+      >
+        {s.skipToContent}
+      </a>
+      <header className="sticky top-0 z-40 border-b border-border bg-surface">
+        <div className="mx-auto flex max-w-page items-center justify-between gap-2 px-4 py-2">
+          <Link to="/" className="inline-flex min-h-11 items-center text-lg font-bold text-brand">
+            {strings.appName}
+          </Link>
+          <nav aria-label={s.mainNav} className="hidden items-center gap-1 lg:flex">
+            {items.map((i) => (
+              <NavLink key={i.to} to={i.to} end={i.to === '/'} className={linkClass}>
+                {i.label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggle}
+              className="min-h-11 rounded-full border border-border px-4 font-semibold"
+            >
+              {theme === 'dark' ? s.themeToLight : s.themeToDark}
+            </button>
+            {viewer === 'visitor' ? (
+              <Link
+                to="/login"
+                className="inline-flex min-h-11 items-center rounded-full bg-brand px-4 font-semibold text-on-brand"
+              >
+                {s.logIn}
+              </Link>
+            ) : null}
+            <button
+              type="button"
+              aria-expanded={menuOpen}
+              aria-controls="slide-menu"
+              onClick={() => setOpenAt(menuOpen ? null : pathname)}
+              className="min-h-11 rounded-full border border-border px-4 font-semibold lg:hidden"
+            >
+              {menuOpen ? s.closeMenu : s.openMenu}
+            </button>
+          </div>
+        </div>
+        {menuOpen ? (
+          <nav
+            id="slide-menu"
+            aria-label={s.mainNav}
+            className="flex flex-col gap-1 border-t border-border bg-surface p-4 lg:hidden"
+          >
+            {items.map((i) => (
+              <NavLink key={i.to} to={i.to} end={i.to === '/'} className={linkClass}>
+                {i.label}
+              </NavLink>
+            ))}
+          </nav>
+        ) : null}
+      </header>
+      <main id="main" tabIndex={-1} className="mx-auto min-h-[60vh] max-w-page px-4 py-6 pb-24 lg:pb-6">
+        <Outlet />
+      </main>
+      <footer
+        aria-label={s.footerLabel}
+        className="border-t border-border bg-surface px-4 py-6 pb-24 text-muted lg:pb-6"
+      >
+        <div className="mx-auto max-w-page">{s.footerNote}</div>
+      </footer>
+      {tabs.length > 0 ? (
+        <nav
+          aria-label={s.tabBar}
+          className="fixed inset-x-0 bottom-0 z-40 flex justify-around border-t border-border bg-surface lg:hidden"
+        >
+          {tabs.map((i) => (
+            <NavLink key={i.to} to={i.to} end={i.to === '/'} className={linkClass}>
+              {i.label}
+            </NavLink>
+          ))}
+        </nav>
+      ) : null}
+    </ToastProvider>
+  );
+}
