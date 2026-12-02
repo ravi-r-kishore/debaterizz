@@ -26,7 +26,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 ### M1. Database, roles and permissions 🔒
 - [x] T-010 🔒 Migration: core tables and enums (live step pending H-4: not applied to a real database here, Docker not usable; checked by static test)
 - [x] T-011 🔒 Migration: debate tables and timer state (live step pending H-4: not applied to a real database, checked by static test)
-- [ ] T-012 🔒 Migration: engagement, reports, audit, metrics tables
+- [x] T-012 🔒 Migration: engagement, reports, audit, metrics tables (live step pending H-4: not applied to a real database, checked by static test)
 - [ ] T-013 🔒 Row-level security for every table
 - [ ] T-014 🔒 pgTAP permission tests, written **before** policies are finalised
 - [ ] T-015 🔒 Audit trigger

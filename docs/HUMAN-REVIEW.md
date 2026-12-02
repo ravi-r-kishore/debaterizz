@@ -4,3 +4,4 @@ Claude Code adds one line per security-critical file: `path: what to check`. An 
 
 - [ ] supabase/migrations/20260101000010_core_tables.sql: RLS on every table with no policies yet (default deny); no email on profiles; consent_scope defaults all off.
 - [ ] supabase/migrations/20260101000011_debate_tables.sql: RLS on every table, no policies yet; no private-message table; one poll vote per user per phase; one score per judge per speaker.
+- [ ] supabase/migrations/20260101000012_engagement_tables.sql: RLS on every table, no policies yet; metrics_daily has no user column; no follow/friend/message tables.
