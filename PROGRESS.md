@@ -16,7 +16,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 ## Tasks
 
 ### M0. Foundations
-- [ ] T-001 Scaffold the app
+- [x] T-001 Scaffold the app
 - [ ] T-002 Design tokens and themes
 - [ ] T-003 Build guards as tests
 - [ ] T-004 ⛔ H-1 GitHub Actions checks and main-only deploy

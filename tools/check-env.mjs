@@ -28,11 +28,6 @@ function line(state, name, detail = '') {
   if (state === 'warn') warnings++;
 }
 
-function major(text) {
-  const m = String(text).match(/(\d+)\.(\d+)/);
-  return m ? Number(m[1]) : NaN;
-}
-
 console.log('DebateRizz build check\n');
 
 // Node
