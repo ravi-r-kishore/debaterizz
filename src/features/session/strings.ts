@@ -1,0 +1,6 @@
+export const strings = {
+  logOutEverywhere: 'Log out everywhere',
+  logOutEverywhereHelp: 'Signs you out on every phone and computer. Use it if you shared a device.',
+  loggedOutEverywhere: 'You are logged out everywhere.',
+  idleSignedOut: 'You were signed out because you were away for a while. Please log in again.',
+};
