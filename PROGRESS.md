@@ -11,13 +11,13 @@ The only status record for the build. Claude Code updates this file in the **sam
 - The resume script counts open `- [ ]` lines to know whether the build is finished.
 
 ## Notes (Claude Code appends here: conflicts with the PRD, decisions, surprises)
-- (none yet)
+- T-002: added `--on-solid` (text on Prop/Opp/success/danger fills) and `--on-amber` (text on warning/xp fills) tokens, since PRD 12.3 gives no on-colour for them and light text on dark-theme amber fails contrast. Light-theme amber is never used as text. `/design` is dev only (not in the production bundle).
 
 ## Tasks
 
 ### M0. Foundations
 - [x] T-001 Scaffold the app
-- [ ] T-002 Design tokens and themes
+- [x] T-002 Design tokens and themes
 - [ ] T-003 Build guards as tests
 - [ ] T-004 ⛔ H-1 GitHub Actions checks and main-only deploy
 - [ ] T-005 ⛔ H-4 Local Supabase setup and scripts

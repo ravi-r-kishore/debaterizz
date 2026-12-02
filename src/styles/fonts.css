@@ -1,0 +1,8 @@
+/* Inter variable, Latin subset, self-hosted (PRD 12.4). Preloaded in index.html. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
