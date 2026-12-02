@@ -14,6 +14,10 @@
     "test": "vitest run --silent",
     "format": "prettier --write .",
     "guards": "node tools/run-guards.mjs",
+    "db:start": "npx supabase start",
+    "db:reset": "npx supabase db reset",
+    "db:test": "npx supabase test db",
+    "db:types": "npx supabase gen types typescript --local > src/lib/database.types.ts",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run guards"
   },
   "dependencies": {
