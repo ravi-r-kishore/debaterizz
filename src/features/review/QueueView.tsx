@@ -13,6 +13,8 @@ export interface QueueViewProps {
   type: ReviewItemType | null;
   search: string;
   message: string | null;
+  // First-login steps not done yet: look but do not decide.
+  readOnly?: boolean;
   // Set after an approval: the item to take back, until the 2-minute window ends.
   undoItem: string | null;
   onFilter: (type: ReviewItemType | null, search: string) => void;
@@ -55,7 +57,7 @@ export function QueueView(p: QueueViewProps) {
         if (next) cur.onSelect(next.id);
       } else if (key === 'a' && idx >= 0) {
         const row = cur.rows[idx]!;
-        if (!row.isOwn && !row.claimedByOther) void cur.onDecide(row.id, 'approve', '');
+        if (!row.isOwn && !row.claimedByOther && !cur.readOnly) void cur.onDecide(row.id, 'approve', '');
       } else if (key === 'r' && idx >= 0) {
         e.preventDefault();
         document.querySelector<HTMLInputElement>('[data-reason-input]')?.focus();
@@ -176,7 +178,7 @@ export function QueueView(p: QueueViewProps) {
                 </p>
               ) : selected.claimedByOther ? (
                 <p role="note">{q.claimedByOther}</p>
-              ) : selected.isOwn ? null : (
+              ) : selected.isOwn || p.readOnly ? null : (
                 <button
                   type="button"
                   onClick={() => p.onClaim(selected.id)}
@@ -190,7 +192,7 @@ export function QueueView(p: QueueViewProps) {
                 type={selected.type}
                 title={selected.title}
                 sentLabel={rs.waitingSince(q.ageLabelFor(ageLabel(selected.ageHours)).toLowerCase())}
-                isOwnItem={selected.isOwn || selected.claimedByOther}
+                isOwnItem={selected.isOwn || selected.claimedByOther || p.readOnly === true}
                 cannedReasons={q.canned}
                 preview={<PreviewBody preview={p.preview} />}
                 onDecide={(d, reason) => p.onDecide(selected.id, d, reason)}

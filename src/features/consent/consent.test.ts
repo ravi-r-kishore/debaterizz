@@ -3,7 +3,7 @@ import { defaultScope, purposes, revokeConsent, saveConsent } from './consent';
 
 describe('consent client', () => {
   it('starts with only the account switch on', () => {
-    expect(purposes).toEqual(['account', 'chat', 'leaderboard', 'photo', 'email_reminders']);
+    expect(purposes).toEqual(['account', 'chat', 'leaderboard', 'photo', 'email_reminders', 'council']);
     expect(Object.entries(defaultScope).filter(([, on]) => on).map(([k]) => k)).toEqual(['account']);
   });
   it('sends the wording version and the scope', async () => {

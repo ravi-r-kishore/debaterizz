@@ -7,9 +7,12 @@ create schema tests;
 grant usage on schema tests to public;
 create function tests.u(t text) returns uuid language sql immutable as
   $$ select ('00000000-0000-0000-0000-0000000000' || t)::uuid $$;
-create function tests.as_user(t text, aal text default 'aal1') returns void language plpgsql as $$
+create function tests.as_user(t text, aal text default 'aal2') returns void language plpgsql as $$
 begin
   execute 'reset role';
+  -- council members act only with the authenticator app and the first-login steps done (T-046a)
+  insert into public.council_onboarding select id, now(), now(), now(), now() from public.profiles
+    where id = tests.u(t) and role = 'council' on conflict do nothing;
   perform set_config('request.jwt.claims', json_build_object('sub', tests.u(t), 'role', 'authenticated', 'aal', aal)::text, true);
   perform set_config('request.jwt.claim.sub', tests.u(t)::text, true);
   execute 'set local role authenticated';

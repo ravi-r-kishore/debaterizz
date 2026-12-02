@@ -39,3 +39,7 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 ## From T-026a (first-admin bootstrap)
 - Before the first real family: an adult runs `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node tools/bootstrap-admin.mjs` once against the live project, using two admin emails (not parent accounts). Print the recovery codes, seal them, give each envelope to the other adult (H-18). Then each adult enrols an authenticator app. Not run by the build.
 - Console screens for the "no Deputy" banner (`admin_needs_deputy()`) and the hand-over buttons (`add_admin_seat`, `remove_admin_seat`) come with the operator console tasks (T-093 onward). The database side is done. Using a recovery code to log in is not built yet (needs a server function).
+
+## From T-046a (council access)
+- Authenticator-app enrolment for council members (Supabase MFA TOTP) and the 10 recovery codes screen are not built yet; the database already refuses council actions without aal2. Before the council starts (H-13): enrol each member in a live project, and add the "council service" tick to the parent consent screen wording once H-8 legal text is done.
+- The Operator sets the council flag by calling set_council_member from the console (screen comes with T-093); until then it is a SQL call by the Operator.

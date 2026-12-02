@@ -12,6 +12,10 @@ export const strings = {
     leaderboard: { label: 'Leaderboards', help: 'Shows your child’s display name on leaderboards. Off unless you turn it on.' },
     photo: { label: 'Profile photo', help: 'Lets your child add a photo, which a council member checks first. Off unless you turn it on.' },
     email_reminders: { label: 'Email reminders', help: 'Sends you reminders about debates. Off unless you turn it on.' },
+    council: {
+      label: 'Council service',
+      help: 'Lets your child be asked to join the student council, which checks other students’ posts. The Operator decides, and only if this is on. Off unless you turn it on. You can turn it off at any time.',
+    },
   },
   save: 'Save consent',
   revoke: 'Withdraw consent',

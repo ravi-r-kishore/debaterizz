@@ -16,6 +16,7 @@ import {
   TermsPage,
 } from '../features/public/pages';
 
+import { CouncilGate, CouncilHandbookPage, CouncilPracticePage, CouncilStartPage } from '../features/council/pages';
 import { QueuePage } from '../features/review/QueuePage';
 import { BlogPage, BlogPostPage, WriteBlogPage } from '../features/blog/pages';
 import { ResourcesPage, ShareResourcePage } from '../features/resources/pages';
@@ -55,7 +56,10 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="dossiers/:id" element={<DossierReadPage />} />
           <Route path="dossiers/mine" element={<MyDossiersPage />} />
           <Route path="dossiers/:id/edit" element={<DossierEditPage />} />
-          <Route path="queue" element={<QueuePage />} />
+          <Route path="queue" element={<CouncilGate>{(canAct) => <QueuePage readOnly={!canAct} />}</CouncilGate>} />
+          <Route path="council/start" element={<CouncilStartPage />} />
+          <Route path="council/handbook" element={<CouncilHandbookPage />} />
+          <Route path="council/practice" element={<CouncilPracticePage />} />
           {['debates'].map((p) => (
             <Route key={p} path={p} element={<ComingSoonPage />} />
           ))}

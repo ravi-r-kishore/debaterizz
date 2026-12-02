@@ -14,6 +14,7 @@ export const defaultScope: ConsentScope = {
   leaderboard: false,
   photo: false,
   email_reminders: false,
+  council: false,
 };
 
 const known = new Set<string>(Object.keys(strings.results));

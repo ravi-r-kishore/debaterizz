@@ -8,7 +8,7 @@ import { decideReview, type ReviewDecision, type ReviewItemType } from './review
 import { reviewStrings as rs } from './strings';
 
 // The server decides who may see this; a non-council viewer just gets the error state.
-export function QueuePage() {
+export function QueuePage({ readOnly = false }: { readOnly?: boolean }) {
   const client = useQueryClient();
   const [type, setType] = useState<ReviewItemType | null>(null);
   const [search, setSearch] = useState('');
@@ -85,6 +85,7 @@ export function QueuePage() {
       type={type}
       search={search}
       message={message}
+      readOnly={readOnly}
       undoItem={undoItem}
       onFilter={(t, s) => {
         setType(t);

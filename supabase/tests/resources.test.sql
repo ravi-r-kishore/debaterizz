@@ -11,7 +11,10 @@ create function tests.u(t text) returns uuid language sql immutable as
 create function tests.as_user(t text) returns void language plpgsql as $$
 begin
   execute 'reset role';
-  perform set_config('request.jwt.claims', json_build_object('sub', tests.u(t), 'role', 'authenticated', 'aal', 'aal1')::text, true);
+  -- council members act only with the authenticator app and the first-login steps done (T-046a)
+  insert into public.council_onboarding select id, now(), now(), now(), now() from public.profiles
+    where id = tests.u(t) and role = 'council' on conflict do nothing;
+  perform set_config('request.jwt.claims', json_build_object('sub', tests.u(t), 'role', 'authenticated', 'aal', 'aal2')::text, true);
   perform set_config('request.jwt.claim.sub', tests.u(t)::text, true);
   execute 'set local role authenticated';
 end $$;

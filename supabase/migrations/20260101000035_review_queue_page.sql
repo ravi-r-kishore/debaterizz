@@ -4,6 +4,8 @@
 --   review_claim / review_release  "I'm reviewing this", a 30-minute lock that lapses by itself
 --   review_undo(item)           the approver takes an approval back within 2 minutes
 -- review_decide now refuses when someone else holds a live claim.
+-- Guards use council_can_view / council_can_act, defined in migration 36 (authenticator app and
+-- first-login steps). plpgsql binds them at run time, so the order of the two files is safe.
 -- No author names are returned: reviewers judge the content, and "is_own" is all they need.
 
 alter table public.review_items
@@ -31,7 +33,7 @@ declare
   uid uuid := auth.uid();
   v_search text := nullif(btrim(coalesce(p_search, '')), '');
 begin
-  if uid is null or not public.me_active() or not public.is_council() then
+  if uid is null or not public.council_can_view() then
     raise exception 'only the council can see the queue' using errcode = '42501';
   end if;
   if p_type is not null and p_type not in ('motion', 'dossier', 'resource', 'blog_post', 'photo', 'recap') then
@@ -62,7 +64,7 @@ declare
   uid uuid := auth.uid();
   r public.review_items;
 begin
-  if uid is null or not public.me_active() or not public.is_council() then
+  if uid is null or not public.council_can_view() then
     raise exception 'only the council can preview' using errcode = '42501';
   end if;
   select * into r from public.review_items where review_items.id = p_item;
@@ -97,7 +99,7 @@ declare
   r public.review_items;
   v_until timestamptz := now() + interval '30 minutes';
 begin
-  if uid is null or not public.me_active() or not public.is_council() then
+  if uid is null or not public.council_can_act() then
     raise exception 'only the council can claim' using errcode = '42501';
   end if;
   select * into r from public.review_items where id = p_item for update;
@@ -120,7 +122,7 @@ end $$;
 create function public.review_release(p_item uuid) returns void
 language plpgsql security definer set search_path = '' as $$
 begin
-  if auth.uid() is null or not public.me_active() or not public.is_council() then
+  if auth.uid() is null or not public.council_can_act() then
     raise exception 'only the council can release' using errcode = '42501';
   end if;
   update public.review_items set claimed_by = null, claimed_until = null
@@ -136,7 +138,7 @@ declare
   v_reason text := nullif(btrim(coalesce(p_reason, '')), '');
   v_state text;
 begin
-  if uid is null or not public.me_active() or not public.is_council() then
+  if uid is null or not public.council_can_act() then
     raise exception 'only the council can decide' using errcode = '42501';
   end if;
   if p_decision is null or p_decision not in ('approve', 'request_changes', 'reject') then
@@ -196,7 +198,7 @@ declare
   uid uuid := auth.uid();
   r public.review_items;
 begin
-  if uid is null or not public.me_active() or not public.is_council() then
+  if uid is null or not public.council_can_act() then
     raise exception 'only the council can undo' using errcode = '42501';
   end if;
   select * into r from public.review_items where id = p_item for update;
