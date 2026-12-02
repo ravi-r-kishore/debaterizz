@@ -11,4 +11,8 @@ Claude Code adds one line per security-critical file: `path: what to check`. An 
 - [ ] supabase/tests/invites.test.sql: reuse, expiry, brute-force lockout, role limits.
 - [ ] supabase/migrations/20260101000017_parent_registration.sql: register_parent is security definer with empty search_path; refuses anon and existing non-parent roles; declaration stored only after a valid invite; parent_declarations is read-own only with no client writes. A failed code leaves a pending parent profile with no declaration.
 - [ ] supabase/tests/parent_registration.test.sql: wrong/used code, repeat, role limits, declaration privacy.
+- [ ] supabase/migrations/20260101000018_create_child_records.sql: executable by service_role only; refuses a parent without a stored declaration; child profile is pending; no email column anywhere.
+- [ ] supabase/functions/_shared/createChild.ts: caller id only from the verified token (body ids ignored); input limits; child cap; auth user removed if profile insert fails; internal address uses a .invalid domain.
+- [ ] supabase/functions/create-child/index.ts: service-role key read only from function env; JWT verified with auth.getUser; CORS origin from ALLOWED_ORIGIN; not yet run.
+- [ ] supabase/tests/create_child.test.sql: clients cannot call the function; service role can.
 - [ ] supabase/migrations/20260101000015_audit_trigger.sql: trigger logs only council/operator actors, stores table:id only (no row data); audit_log update/delete/truncate blocked; security definer function has fixed search_path. Not yet run against a real database.

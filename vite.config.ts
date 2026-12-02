@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  test: { environment: 'jsdom', include: ['src/**/*.test.{ts,tsx}', 'tools/**/*.test.mjs'] },
+  test: { environment: 'jsdom', include: ['src/**/*.test.{ts,tsx}', 'supabase/functions/**/*.test.ts','tools/**/*.test.mjs'] },
 });

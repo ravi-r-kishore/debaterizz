@@ -35,7 +35,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 ### M2. Accounts, consent and child safety 🔒
 - [x] T-020 🔒 ⛔ H-3/H-5/H-6 Parent registration (Google and email) (live step pending H-3/H-5/H-6: DB function register_parent + pgTAP and client wrapper done locally; sign-up screen comes with T-032; email path flag VITE_EMAIL_SIGNUP_ENABLED=false until H-5; no families row at registration, it is created per child in T-022; declaration text is a marked draft until H-8)
 - [x] T-021 🔒 Invite codes (DB side done: issue_invite/redeem_invite, pgTAP tested; sign-up wiring comes with T-020)
-- [ ] T-022 🔒 Edge Function `create-child`
+- [x] T-022 🔒 Edge Function `create-child` (live step pending: Deno is not installed here, so supabase/functions/create-child/index.ts was not served; logic is unit-tested in _shared/createChild.test.ts and DB side by pgTAP; spike S3 partly answered in docs/spikes/S3.md)
 - [ ] T-023 🔒 ⛔ H-7 Edge Function `child-login` with lockout and captcha
 - [ ] T-024 🔒 Consent records and screens
 - [ ] T-025 🔒 Parent actions
