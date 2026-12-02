@@ -33,3 +33,5 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 - If an item changes (for example Gmail is blocked), record what you did in `docs/DECISIONS.md`.
 
 - Allow Docker for autobuild sessions (or run npm run db:start yourself) so T-013/T-014 pgTAP can run. See PROGRESS.md notes 2026-12-02.
+
+- Live check for T-022/T-023 (needs Deno via the Supabase CLI): run `npx supabase functions serve` locally, create a child with a fake parent token, log in as the child, and confirm Auth accepts the `.invalid` address (see docs/spikes/S3.md). Then deploy both functions (human step) with secrets ALLOWED_ORIGIN and TURNSTILE_SECRET_KEY.

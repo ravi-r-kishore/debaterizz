@@ -15,4 +15,8 @@ Claude Code adds one line per security-critical file: `path: what to check`. An 
 - [ ] supabase/functions/_shared/createChild.ts: caller id only from the verified token (body ids ignored); input limits; child cap; auth user removed if profile insert fails; internal address uses a .invalid domain.
 - [ ] supabase/functions/create-child/index.ts: service-role key read only from function env; JWT verified with auth.getUser; CORS origin from ALLOWED_ORIGIN; not yet run.
 - [ ] supabase/tests/create_child.test.sql: clients cannot call the function; service role can.
+- [ ] supabase/migrations/20260101000019_child_login_failures.sql: failure log has no client access; functions service_role only; stores username text and time only (no IP); counts the last 15 minutes.
+- [ ] supabase/functions/_shared/childLogin.ts: 3 failures need the captcha, 6 lock for 15 minutes; failures counted per typed username so unknown and real users look identical; same error text for both.
+- [ ] supabase/functions/child-login/index.ts: captcha fails closed without a secret; secrets only from function env; not yet run.
+- [ ] supabase/tests/child_login.test.sql: log is service-role only; counts per username; old failures expire.
 - [ ] supabase/migrations/20260101000015_audit_trigger.sql: trigger logs only council/operator actors, stores table:id only (no row data); audit_log update/delete/truncate blocked; security definer function has fixed search_path. Not yet run against a real database.

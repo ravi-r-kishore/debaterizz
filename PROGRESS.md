@@ -36,7 +36,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-020 🔒 ⛔ H-3/H-5/H-6 Parent registration (Google and email) (live step pending H-3/H-5/H-6: DB function register_parent + pgTAP and client wrapper done locally; sign-up screen comes with T-032; email path flag VITE_EMAIL_SIGNUP_ENABLED=false until H-5; no families row at registration, it is created per child in T-022; declaration text is a marked draft until H-8)
 - [x] T-021 🔒 Invite codes (DB side done: issue_invite/redeem_invite, pgTAP tested; sign-up wiring comes with T-020)
 - [x] T-022 🔒 Edge Function `create-child` (live step pending: Deno is not installed here, so supabase/functions/create-child/index.ts was not served; logic is unit-tested in _shared/createChild.test.ts and DB side by pgTAP; spike S3 partly answered in docs/spikes/S3.md)
-- [ ] T-023 🔒 ⛔ H-7 Edge Function `child-login` with lockout and captcha
+- [x] T-023 🔒 ⛔ H-7 Edge Function `child-login` with lockout and captcha (live step pending H-7: function not served here (no Deno); captcha fails closed until TURNSTILE_SECRET_KEY is set; logic unit-tested, failure log pgTAP-tested; the "child must be active" check belongs to T-024. Tests and code were written together, not strictly test-first)
 - [ ] T-024 🔒 Consent records and screens
 - [ ] T-025 🔒 Parent actions
 - [ ] T-026 🔒 Operator "pending families" queue
