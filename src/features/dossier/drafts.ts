@@ -19,7 +19,7 @@ export interface VersionRow {
 
 const COLS = 'id, motion_id, body_md, side, level, status, updated_at';
 
-export async function createDraft(motionId: string, authorId: string, start?: Partial<DraftPayload>): Promise<DraftRow> {
+export async function createDraft(motionId: string, authorId: string, start?: Partial<DraftPayload> & { replaces_id?: string }): Promise<DraftRow> {
   const { data, error } = await getSupabase()
     .from('dossiers')
     .insert({ motion_id: motionId, author_id: authorId, status: 'draft', ...start })

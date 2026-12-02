@@ -16,6 +16,7 @@ import {
   TermsPage,
 } from '../features/public/pages';
 
+import { DossierEditPage, MyDossiersPage } from '../features/dossier/pages';
 import { ProposeMotionPage, TopicPage, TopicsPage } from '../features/topics/pages';
 
 const queryClient = new QueryClient();
@@ -41,6 +42,8 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="topics" element={<TopicsPage />} />
           <Route path="topics/propose" element={<ProposeMotionPage />} />
           <Route path="topics/:id" element={<TopicPage />} />
+          <Route path="dossiers/mine" element={<MyDossiersPage />} />
+          <Route path="dossiers/:id/edit" element={<DossierEditPage />} />
           {['debates', 'queue'].map((p) => (
             <Route key={p} path={p} element={<ComingSoonPage />} />
           ))}

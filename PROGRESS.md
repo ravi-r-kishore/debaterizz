@@ -60,7 +60,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-042a Guided editor and Junior template (jsdom tests cover labels, keyboard steps, limits; axe and Playwright keyboard run pending: no axe or e2e tooling installed yet)
 - [x] T-042b Drafts, autosave and versions (logic, hook and DB done and tested; the editor is mounted on a page in T-042d)
 - [x] T-042c 🔒 Paste and evidence rules (fixtures are hand-written to match Docs and Word clipboard HTML; a human should paste one real file of each, see HUMAN-REVIEW. The blocked list starts empty for the council to fill)
-- [ ] T-042d Submit and My dossiers
+- [x] T-042d Submit and My dossiers (migration 31 and pgTAP pass, 493 checks: review_queue_position, dossiers.replaces_id so an edit after approval is a new draft and the old version stays approved until the new one is approved, then goes hidden; changes requested or rejected leaves it live. UI: submit checklist, My dossiers with status tracker and queue position, edit page with autosave, routes /dossiers/mine and /dossiers/:id/edit. Unit-tested. Not done: the Playwright write-submit-approve journey (Playwright not installed, belongs to the e2e setup); the pages need the session wiring and nav links from T-033 follow-ups; "Write a dossier" entry from the topic page is not linked yet)
 - [ ] T-042e Print, PDF and Dossiers library
 - [ ] T-043 Resource library
 - [ ] T-044 Topic voting for the next debate, and per-topic Agree/Disagree poll (before a...
