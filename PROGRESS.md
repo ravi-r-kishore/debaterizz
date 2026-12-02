@@ -130,3 +130,4 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [ ] T-124 Final review
 
 - 2026-12-02: T-013/T-014 (RLS and pgTAP) need local Supabase via Docker. The session denied Docker, so SQL could not be tested; I did not write RLS unverified. A person must allow Docker (or run npm run db:start), then unblock. T-015, T-016 and later DB tasks likely share this dependency.
+- 2026-12-02: T-015 and T-016 done with static tests only (pgTAP file for T-015 written, not run). Next open task T-020 needs H-3/H-5/H-6 and depends on RLS (T-013, blocked on Docker), so I stopped here. Unblock T-013/T-014 first.
