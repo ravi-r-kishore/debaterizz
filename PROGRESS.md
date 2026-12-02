@@ -27,8 +27,8 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-010 🔒 Migration: core tables and enums (live step pending H-4: not applied to a real database here, Docker not usable; checked by static test)
 - [x] T-011 🔒 Migration: debate tables and timer state (live step pending H-4: not applied to a real database, checked by static test)
 - [x] T-012 🔒 Migration: engagement, reports, audit, metrics tables (live step pending H-4: not applied to a real database, checked by static test)
-- [!] T-013 BLOCKED-AGENT: Docker not permitted, pgTAP cannot run. 🔒 Row-level security for every table
-- [!] T-014 BLOCKED-AGENT: needs Docker, same as T-013. 🔒 pgTAP permission tests, written **before** policies are finalised
+- [x] T-013 🔒 Row-level security for every table (migration 20260101000013_rls.sql; applied to local Supabase)
+- [x] T-014 🔒 pgTAP permission tests (supabase/tests/rls.test.sql; `npm run db:test` passes, 151 checks across both test files)
 - [x] T-015 🔒 Audit trigger (live step pending H-4: static test passes; pgTAP file supabase/tests/audit_log.test.sql written but not run, Docker unavailable)
 - [x] T-016 Seed data (live step pending H-4: `db reset` not run here, Docker unavailable; checked by static test)
 
@@ -132,3 +132,4 @@ The only status record for the build. Claude Code updates this file in the **sam
 - 2026-12-02: T-013/T-014 (RLS and pgTAP) need local Supabase via Docker. The session denied Docker, so SQL could not be tested; I did not write RLS unverified. A person must allow Docker (or run npm run db:start), then unblock. T-015, T-016 and later DB tasks likely share this dependency.
 - 2026-12-02: T-015 and T-016 done with static tests only (pgTAP file for T-015 written, not run). Next open task T-020 needs H-3/H-5/H-6 and depends on RLS (T-013, blocked on Docker), so I stopped here. Unblock T-013/T-014 first.
 - 2026-12-02 (later session): T-020 to T-028 all depend on RLS (T-013/T-014, blocked on Docker) and live Supabase Auth (H-3). Parent registration would be written against unverified access rules, which breaks the "tests first" rule for 🔒 tasks. No task finished. Unblock: allow Docker or run `npm run db:start`, then do T-013/T-014 first.
+- 2026-12-02 (this session): Docker now works, so local Supabase runs. Fixed two real bugs it exposed: supabase/config.toml `[inbucket]` renamed to `[local_smtp]` (CLI 3.x), and metrics_daily unique index used a non-immutable cast (now `nulls not distinct`). T-010 to T-016 migrations now apply cleanly and `db:test` passes. T-013/T-014 done: tests written first (failed: missing get_meet_link and grants), then policies. Design notes: users cannot update role/status/photo_approved (column grants; the operator suspend/remove tools in T-093b must use service-role server functions); mentors cannot update dossiers directly (faculty-verify goes through a server function in T-027/T-040); profile visibility is self, own parent, council/operator, and people sharing a debate roster (a safe public-profile view can be added later if needed).

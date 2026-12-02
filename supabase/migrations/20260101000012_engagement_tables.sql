@@ -67,7 +67,7 @@ create table public.metrics_daily (
   value bigint not null check (value >= 0)
 );
 alter table public.metrics_daily enable row level security;
-create unique index metrics_daily_key on public.metrics_daily (date, metric, coalesce(band::text, ''));
+create unique index metrics_daily_key on public.metrics_daily (date, metric, band) nulls not distinct;
 
 -- Public contact form. Stores no child data; parents or adults write here.
 create table public.contact_messages (
