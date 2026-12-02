@@ -24,7 +24,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-006 Typed Supabase client and environment handling
 
 ### M1. Database, roles and permissions 🔒
-- [ ] T-010 🔒 Migration: core tables and enums
+- [x] T-010 🔒 Migration: core tables and enums (live step pending H-4: not applied to a real database here, Docker not usable; checked by static test)
 - [ ] T-011 🔒 Migration: debate tables and timer state
 - [ ] T-012 🔒 Migration: engagement, reports, audit, metrics tables
 - [ ] T-013 🔒 Row-level security for every table
