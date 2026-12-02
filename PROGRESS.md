@@ -34,7 +34,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 
 ### M2. Accounts, consent and child safety 🔒
 - [ ] T-020 🔒 ⛔ H-3/H-5/H-6 Parent registration (Google and email)
-- [ ] T-021 🔒 Invite codes
+- [x] T-021 🔒 Invite codes (DB side done: issue_invite/redeem_invite, pgTAP tested; sign-up wiring comes with T-020)
 - [ ] T-022 🔒 Edge Function `create-child`
 - [ ] T-023 🔒 ⛔ H-7 Edge Function `child-login` with lockout and captcha
 - [ ] T-024 🔒 Consent records and screens

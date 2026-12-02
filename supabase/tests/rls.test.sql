@@ -242,7 +242,7 @@ select is((select count(*)::int from public.profiles), 7, 'c1 sees every profile
 select is((select count(*)::int from public.families), 0, 'c1 sees no family or consent rows');
 select is((select count(*)::int from public.consents), 0, 'c1 sees no consent records');
 select throws_ok($$select * from auth.users$$, '42501', null, 'c1 cannot read parent email (auth.users)');
-select lives_ok($$insert into public.invites (code, issued_by) values ('COUNCILCODE', tests.u('c1'))$$, 'c1 can issue an invite');
+select lives_ok($$select public.issue_invite()$$, 'c1 can issue an invite');
 select is((select count(*)::int from public.invites), 2, 'c1 sees invites');
 select is(tests.n($q$update public.motions set status = 'approved', approved_by = tests.u('c1') where id = '10000000-0000-0000-0000-000000000002'$q$),
   1, 'c1 can approve a student motion');
