@@ -130,6 +130,11 @@ export function readProgress(file) {
   };
 }
 
+export function quoteForWindowsShell(a) {
+  const t = String(a);
+  return /[\s"&|<>^()]/.test(t) ? `"${t.replace(/"/g, '\\"')}"` : t;
+}
+
 function sh(cmd, args, cwd) {
   const r = spawnSync(cmd, args, { cwd, encoding: 'utf8' });
   return (r.stdout || '').trim();
@@ -225,10 +230,13 @@ async function main() {
     }
 
     const before = snapshot(root);
-    const cargs = ['-p', '--settings', settings, '--max-turns', maxTurns];
+    // Relative path: the project folder may contain spaces (for example "Debate portal"), which a Windows shell would split.
+    const cargs = ['-p', '--settings', path.relative(root, settings) || settings, '--max-turns', maxTurns];
     if (process.env.AUTOBUILD_MODEL) cargs.push('--model', process.env.AUTOBUILD_MODEL);
     const out = await new Promise((resolve) => {
-      const child = spawn(bin, cargs, { cwd: root, shell: isWin, stdio: ['pipe', 'pipe', 'pipe'] });
+      const child = isWin
+        ? spawn([bin, ...cargs].map(quoteForWindowsShell).join(' '), { cwd: root, shell: true, stdio: ['pipe', 'pipe', 'pipe'] })
+        : spawn(bin, cargs, { cwd: root, stdio: ['pipe', 'pipe', 'pipe'] });
       let text = '';
       child.stdout.on('data', (d) => { text += d; fs.appendFileSync(path.join(logDir, 'claude-output.log'), d); });
       child.stderr.on('data', (d) => { text += d; fs.appendFileSync(path.join(logDir, 'claude-output.log'), d); });
