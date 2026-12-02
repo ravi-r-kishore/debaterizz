@@ -21,6 +21,7 @@
     "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run guards"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "@tanstack/react-query": "^5.108.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

@@ -21,7 +21,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-003 Build guards as tests
 - [x] T-004 ⛔ H-1 GitHub Actions checks and main-only deploy (live step pending H-1: repo, branch protection, Cloudflare secrets)
 - [x] T-005 ⛔ H-4 Local Supabase setup and scripts (live step pending H-4: `supabase start`/`db reset` not run here, Docker unverified; fallback documented in docs/runbooks/dev-setup.md)
-- [ ] T-006 Typed Supabase client and environment handling
+- [x] T-006 Typed Supabase client and environment handling
 
 ### M1. Database, roles and permissions 🔒
 - [ ] T-010 🔒 Migration: core tables and enums
