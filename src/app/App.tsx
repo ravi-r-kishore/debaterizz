@@ -18,6 +18,7 @@ import {
 } from '../features/public/pages';
 
 import { CouncilDecisionsPage, CouncilGate, CouncilHandbookPage, CouncilTodayPage, CouncilPracticePage, CouncilStartPage } from '../features/council/pages';
+import { CouncilSettingsPage } from '../features/council-settings/SettingsView';
 import { InsightsPage } from '../features/insights/InsightsView';
 import { OperatorAccessLogPage, OperatorKeysPage, OperatorTodayPage } from '../features/operator/pages';
 import { QueuePage } from '../features/review/QueuePage';
@@ -69,6 +70,7 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="council/practice" element={<CouncilPracticePage />} />
           <Route path="debates" element={<DebatesPage />} />
           <Route path="debates/:id" element={<DebateDetailPage />} />
+          <Route path="council/settings" element={<CouncilSettingsPage />} />
           <Route path="insights" element={<CouncilGate>{() => <InsightsPage />}</CouncilGate>} />
           <Route path="operator" element={<OperatorTodayPage />} />
           <Route path="operator/keys" element={<OperatorKeysPage />} />
