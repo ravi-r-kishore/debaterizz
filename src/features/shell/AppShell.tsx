@@ -4,7 +4,7 @@ import { menuItems, tabItems, type ShellRole } from './nav';
 import { shellStrings as s } from './strings';
 import { applyTheme, initialTheme, type Theme } from './theme';
 import { ToastProvider } from './Toast';
-import { strings } from '../../app/strings';
+import { Logo } from '../../components/brand/Logo';
 import { PrivacyNotice } from '../privacy-notice/PrivacyNotice';
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -47,7 +47,7 @@ export function AppShell({
       <header className="sticky top-0 z-40 border-b border-border bg-surface">
         <div className="mx-auto flex max-w-page items-center justify-between gap-2 px-4 py-2">
           <Link to="/" className="inline-flex min-h-11 items-center text-lg font-bold text-brand">
-            {strings.appName}
+            <Logo />
           </Link>
           <nav aria-label={s.mainNav} className="hidden items-center gap-1 lg:flex">
             {items.map((i) => (

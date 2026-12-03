@@ -103,4 +103,7 @@ for (const size of [192, 512]) {
   writeFileSync(new URL(`../public/icons/icon-${size}.png`, import.meta.url), png(size, 1.3, true));
   writeFileSync(new URL(`../public/icons/icon-${size}-maskable.png`, import.meta.url), png(size, 1.0, false));
 }
+// Favicon fallback (32 px) and Apple touch icon (180 px, full bleed: iOS rounds the corners itself).
+writeFileSync(new URL('../public/icons/favicon-32.png', import.meta.url), png(32, 1.3, true));
+writeFileSync(new URL('../public/icons/apple-touch-icon.png', import.meta.url), png(180, 1.15, false));
 console.log('icons written');
