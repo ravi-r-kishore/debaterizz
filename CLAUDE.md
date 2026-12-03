@@ -6,11 +6,12 @@ DebateRizz is a free, student-run WSDC debating portal for school students in Gr
 1. Run `git status`. If there are uncommitted changes from an interrupted session, read the diff, then either finish that task properly or revert it. Don't leave half-done work.
 2. Read `PROGRESS.md`. Take the first open `- [ ]` task that isn't blocked.
 3. Read that task's row in `docs/BUILD-PLAN.md`, and the PRD sections it points to (`docs/PRD.md`). Don't rely on memory of earlier sessions: the files are the memory.
+4. Read "Current state (actuals)" below. If it disagrees with the repo (routes in `src/app/App.tsx`, files in `supabase/migrations/` and `supabase/functions/`, scripts in `package.json`), the repo is right: fix this section first and commit it.
 
 ## How to work
 - **One task at a time.** Finish it, check it, commit it, tick it, then take the next. Do up to 3 tasks in a session, or stop earlier if the work is getting long. A fresh session is cheap; a half-finished task is not.
 - **Checkpoint often.** Commit working states. If you are about to start something large (a migration set, a big component), commit first.
-- **Done means:** the task's "Done when" is true, `npm run check` passes, security-critical tasks (🔒) have tests that were written first, the work is committed with the message `T-0xx: short summary`, and the task is ticked in `PROGRESS.md` in the same commit.
+- **Done means:** the task's "Done when" is true, `npm run check` passes, security-critical tasks (🔒) have tests that were written first, **"Current state (actuals)" below is updated if the task changed anything it lists**, the work is committed with the message `T-0xx: short summary`, and the task is ticked in `PROGRESS.md` in the same commit.
 - **Tests are the gate.** Don't tick a task on the strength of "it should work". Run it.
 - **If a check keeps failing** after two honest attempts, stop trying new ideas. Write what you tried and the error under "Notes" in `PROGRESS.md`, mark the task `[!] BLOCKED-AGENT: reason`, commit, and move to the next task.
 - **Context hygiene.** Re-read files instead of trusting recall. Keep tool output short (use `| tail -40`, `--silent`, test reporters that only print failures).
@@ -50,6 +51,34 @@ npm run e2e            Playwright journeys
 - Plain, friendly UI text for ages 11 to 18. Sentence case. No shaming copy ("You lost your streak").
 - Follow `docs/PRD.md` section 12 for every colour, size and motion rule. Use the tokens, never hard-coded colours.
 - Every user-visible string is a plain string in one place per feature, so Hindi or Telugu can be added later.
+
+## Current state (actuals)
+Keep this section true. It records what exists now, not what is planned (plans live in `PROGRESS.md`). Facts only, checked against the repo before writing. Never put secrets, keys, passwords, real names or real email addresses here. Update it in the same commit as any task that changes routes, migrations, functions, settings names, commands, test counts or live steps. Change the date line each time.
+
+_Last updated: 2026-12-04, through T-026d (written by hand from the repo; later sessions maintain it)._
+
+**Live setup (set up by humans)**
+- Site: https://debaterizz.pages.dev (Cloudflare Pages, built from GitHub `main` by Cloudflare; repo `ravi-r-kishore/debaterizz`, public). CI: `.github/workflows/deploy.yml` runs `npm run check`; the optional wrangler deploy step runs only if Cloudflare secrets exist.
+- Dev Supabase project `debaterizz-dev` (ref `fjymrzfvllwiwiqpktsn`, Mumbai). No prod project yet.
+- Dev database: migrations up to 70 applied. **Migration 71 (recovery code) and the `use-recovery-code` function are not live yet.** A human runs `supabase db push --remote` and `supabase functions deploy use-recovery-code`; you must not.
+- Edge functions in the repo: `child-login`, `create-child`, `reset-child-password`, `nightly-job`, `send-weekly-invite`, `use-recovery-code`. On 2026-12-03 five were deployed to dev (all except `use-recovery-code`).
+- Function secret names set on dev (values are never in the repo): `SITE_URL`, `ALLOWED_ORIGIN`, `TURNSTILE_SECRET_KEY`, `SCHEDULER_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`.
+- Pages build variables: `NODE_VERSION`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_TURNSTILE_SITE_KEY`, `VITE_EMAIL_SIGNUP_ENABLED=true`. Local values live in `.env.local` (never read it).
+- Auth on dev: email sign-up on with confirmation, authenticator (TOTP) on, Google sign-in on (Testing mode), Turnstile on.
+- Admin seats: the Operator and Deputy accounts exist on dev, with authenticators enrolled and recovery codes held on paper by the humans. `tools/bootstrap-admin.mjs` has run and refuses to run again.
+- Email: sender is a Gmail account over SMTP. Gmail-to-Gmail mail lands in spam (spike S1); retest due 2026-12-05.
+- Scheduled jobs (`nightly-job`, `send-weekly-invite`) are not scheduled yet (T-152).
+
+**Routes in `src/app/App.tsx`**
+Public: `about`, `how-it-works`, `contact`, `help`, `terms`, `privacy`, `code-of-conduct`, `login`, `signup`, `set-password`, `forgot-password`. Signed in: `me`, `me/feedback`, `blog` (`blog/write`, `blog/:id`), `topics` (`topics/propose`, `topics/:id`), `resources` (`resources/share`), `dossiers` (`dossiers/:id`, `dossiers/mine`, `dossiers/:id/edit`), `debates` (`debates/:id`), `insights`. Admin: `enrol-authenticator`, `verify-authenticator`, then behind the authenticator guard `queue`, `council` (`decisions`, `start`, `handbook`, `practice`, `settings`) and `operator` (`keys`, `access-log`). Other paths show a "coming soon" page.
+
+**Checks (last run 2026-12-03)**
+- `npm run check` passes: 71 test files, 768 tests. `vite.config.ts` gives tests fake public Supabase values so CI needs no `.env.local`.
+- `npm run db:test` passes locally: 58 files, 1826 checks (needs Docker).
+- Not run yet: Playwright journeys, Lighthouse, live Realtime timings (T-114, T-150, T-151).
+
+**Not built yet (see `PROGRESS.md`)**
+Signed-in header and post-login redirect (T-026e); the visual design to PRD 12 (M13); many screens whose data layers exist (M14); browser checks and scheduled jobs (M15). Placeholder legal text stays a draft until H-8.
 
 ## Where things are
 `docs/PRD.md` requirements, `docs/BUILD-PLAN.md` tasks, `docs/FEASIBILITY.md` why and risks, `docs/COUNCIL-CONSOLE.md` the council's screens and powers, `docs/OPERATOR-CONSOLE.md` the Operator and Deputy's tools and procedures, `docs/FEATURE-DECISIONS.md` the 125 sheet rows, `docs/DECISIONS.md` the owner's answers, `PROGRESS.md` status, `HUMAN-TODO.md` human steps.
