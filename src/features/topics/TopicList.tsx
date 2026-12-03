@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Card, Chip } from '../../components/ui';
 import { totalPages, type TopicSummary } from './topics';
 import { topicStrings as s } from './strings';
 
@@ -45,30 +46,37 @@ export function TopicList({ topics, total, page, category, search, categories, o
       </form>
       <div role="group" aria-label={s.categoriesLabel} className="flex flex-wrap gap-2">
         {[null, ...categories].map((c) => (
-          <button
-            key={c ?? 'all'}
-            type="button"
-            aria-pressed={c === category}
-            onClick={() => onChange({ category: c, search, page: 1 })}
-            className="min-h-11 rounded-full border border-border px-4 aria-pressed:bg-brand aria-pressed:text-on-brand"
-          >
+          <Chip key={c ?? 'all'} pressed={c === category} onToggle={() => onChange({ category: c, search, page: 1 })}>
             {c ?? s.allCategories}
-          </button>
+          </Chip>
         ))}
       </div>
       <p className="text-muted" aria-live="polite">
         {s.resultsCount(total)}
       </p>
       {topics.length === 0 ? (
-        <p className="rounded-panel border border-border bg-surface p-6 text-center">{s.empty}</p>
+        <Card className="space-y-2 text-center">
+          <p>{s.empty}</p>
+          <Link to="/topics/propose" className="inline-flex min-h-11 items-center font-semibold underline">
+            {s.propose}
+          </Link>
+        </Card>
       ) : (
         <ul className="space-y-3">
           {topics.map((t) => (
-            <li key={t.id} className="rounded-panel border border-border bg-surface p-4">
-              <Link to={`/topics/${t.id}`} className="font-bold">
-                {t.text}
-              </Link>
-              {t.category ? <p className="text-muted">{t.category}</p> : null}
+            <li key={t.id}>
+              <Card className="space-y-1 transition-shadow duration-150 motion-safe:hover:shadow-md">
+                <Link to={`/topics/${t.id}`} className="font-bold">
+                  {t.text}
+                </Link>
+                {t.category ? (
+                  <p>
+                    <span className="inline-flex rounded-full border border-border bg-surface-2 px-3 py-1 text-sm text-muted">
+                      {t.category}
+                    </span>
+                  </p>
+                ) : null}
+              </Card>
             </li>
           ))}
         </ul>

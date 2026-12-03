@@ -1,67 +1,10 @@
 import { Link } from 'react-router-dom';
 import { formatIst } from './ist';
-import { DEBATE_FILTERS, DEBATE_PAGE_SIZE, type DebateFilter, type DebateRow, type MySignup, type RosterEntry } from './list';
+import type { DebateRow, MySignup, RosterEntry } from './list';
 import { listStrings as s } from './listStrings';
 import { rosterStrings, seatLabel, type ApplyKind, type Side } from './roster';
 
-export interface DebateListProps {
-  items: DebateRow[];
-  filter: DebateFilter;
-  page: number;
-  onFilter: (f: DebateFilter) => void;
-  onPage: (p: number) => void;
-}
-
-export function DebateList({ items, filter, page, onFilter, onPage }: DebateListProps) {
-  const total = items[0]?.total ?? 0;
-  const pages = Math.max(1, Math.ceil(total / DEBATE_PAGE_SIZE));
-  const chip = (on: boolean) =>
-    `min-h-11 rounded-full border px-4 font-semibold ${on ? 'border-primary bg-primary text-on-solid' : 'border-border bg-surface'}`;
-  return (
-    <div className="space-y-4">
-      <h1>{s.title}</h1>
-      <div role="group" aria-label={s.filtersLabel} className="flex flex-wrap gap-2">
-        {DEBATE_FILTERS.map((f) => (
-          <button key={f} type="button" aria-pressed={filter === f} className={chip(filter === f)} onClick={() => onFilter(f)}>
-            {s.filters[f]}
-          </button>
-        ))}
-      </div>
-      {items.length === 0 ? (
-        <p>{s.empty[filter]}</p>
-      ) : (
-        <ul className="space-y-3">
-          {items.map((d) => (
-            <li key={d.id} className="space-y-2 rounded-input border border-border bg-surface p-4">
-              <p className="text-muted">
-                <span className="font-semibold">{s.status[d.status]}</span> · {formatIst(d.starts_at)}
-              </p>
-              <h2 className="text-lg font-bold">{d.motion_text}</h2>
-              {d.status === 'scheduled' || d.status === 'open' ? (
-                <p>{d.speaker_seats_left > 0 ? s.seatsLeft(d.speaker_seats_left) : s.full}</p>
-              ) : null}
-              <Link to={`/debates/${d.id}`} className="inline-flex min-h-11 items-center font-semibold underline">
-                {s.details}
-                <span className="sr-only">: {d.motion_text}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-      {pages > 1 ? (
-        <nav aria-label={s.pageLabel} className="flex items-center gap-3">
-          <button type="button" disabled={page <= 1} onClick={() => onPage(page - 1)} className="min-h-11 rounded-full border border-border px-4 disabled:opacity-50">
-            {s.previous}
-          </button>
-          <span>{s.pageOf(page, pages)}</span>
-          <button type="button" disabled={page >= pages} onClick={() => onPage(page + 1)} className="min-h-11 rounded-full border border-border px-4 disabled:opacity-50">
-            {s.next}
-          </button>
-        </nav>
-      ) : null}
-    </div>
-  );
-}
+export { DebateList, type DebateListProps } from './DebateList';
 
 function RosterTeam({ side, roster }: { side: Side; roster: RosterEntry[] }) {
   return (

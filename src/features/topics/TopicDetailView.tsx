@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { Button } from '../../components/ui';
 import { safeSourceUrl, type TopicDetail, type TopicPoint } from './topics';
 import { topicStrings as s } from './strings';
 
@@ -27,11 +28,18 @@ function PointItem({ p, open, onToggle }: { p: TopicPoint; open: boolean; onTogg
           {p.sourceLabel || url ? (
             <p>
               {url ? (
-                <a href={url} target="_blank" rel="noopener noreferrer nofollow">
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface-2 px-3 text-sm"
+                >
                   {s.source(label)}
                 </a>
               ) : (
-                <span className="text-muted">{s.source(label)}</span>
+                <span className="inline-flex rounded-full border border-border bg-surface-2 px-3 py-1 text-sm text-muted">
+                  {s.source(label)}
+                </span>
               )}
             </p>
           ) : null}
@@ -98,13 +106,13 @@ export function TopicDetailView({ topic, children }: { topic: TopicDetail; child
         )}
       </section>
       <div>
-        <button
-          type="button"
+        <Button
+          variant="secondary"
           disabled={topic.points.length === 0}
           onClick={() => setOpen(allOpen ? new Set() : new Set(topic.points.map((p) => p.id)))}
         >
           {allOpen ? s.closeAll : s.openAll}
-        </button>
+        </Button>
       </div>
       <div role="tablist" aria-label={s.sideTabs} className="flex gap-2 md:hidden">
         {(

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Card, Chip } from '../../components/ui';
 import {
   FORMATS,
   LEVELS,
@@ -30,18 +31,16 @@ function Chips<T extends string>({
   text: (o: T) => string;
   onPick: (o: T | null) => void;
 }) {
-  const chip = (on: boolean) =>
-    `min-h-11 rounded-full border px-4 font-semibold ${on ? 'border-primary bg-primary text-on-solid' : 'border-border bg-surface'}`;
   return (
     <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
       <span className="font-semibold">{label}</span>
-      <button type="button" aria-pressed={value === null} className={chip(value === null)} onClick={() => onPick(null)}>
+      <Chip pressed={value === null} onToggle={() => onPick(null)}>
         {s.all}
-      </button>
+      </Chip>
       {options.map((o) => (
-        <button key={o} type="button" aria-pressed={value === o} className={chip(value === o)} onClick={() => onPick(o)}>
+        <Chip key={o} pressed={value === o} onToggle={() => onPick(o)}>
           {text(o)}
-        </button>
+        </Chip>
       ))}
     </div>
   );
@@ -94,7 +93,12 @@ export function ResourceLibrary({ items, total, filters, topics, onChange }: Res
       </p>
 
       {items.length === 0 ? (
-        <p>{s.empty}</p>
+        <Card className="space-y-2 text-center">
+          <p>{s.empty}</p>
+          <Link to="/resources/share" className="inline-flex min-h-11 items-center font-semibold underline">
+            {s.share}
+          </Link>
+        </Card>
       ) : (
         <>
           <table aria-label={s.tableLabel} className="hidden w-full text-left md:table">
@@ -137,13 +141,15 @@ export function ResourceLibrary({ items, total, filters, topics, onChange }: Res
           </table>
           <ul className="space-y-3 md:hidden">
             {items.map((r) => (
-              <li key={r.id} className="space-y-1 rounded-input border border-border bg-surface p-4">
-                <h2 className="text-lg font-bold">{r.title}</h2>
-                <p className="text-muted">
-                  {[s.formats[r.format], r.level ? s.levels[r.level] : null, r.topic].filter(Boolean).join(' · ')}
-                </p>
-                {r.description ? <p>{r.description}</p> : null}
-                <ExternalLink url={r.url} title={r.title} />
+              <li key={r.id}>
+                <Card className="space-y-1">
+                  <h2 className="text-lg font-bold">{r.title}</h2>
+                  <p className="text-muted">
+                    {[s.formats[r.format], r.level ? s.levels[r.level] : null, r.topic].filter(Boolean).join(' · ')}
+                  </p>
+                  {r.description ? <p>{r.description}</p> : null}
+                  <ExternalLink url={r.url} title={r.title} />
+                </Card>
               </li>
             ))}
           </ul>

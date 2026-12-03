@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { ChevronRight, Flame, Star } from 'lucide-react';
+import { Card } from '../../components/ui';
 import { dashboardStrings as s } from './strings';
 
 export interface NextDebate {
@@ -18,11 +20,11 @@ export function Dashboard({ nextDebate, xp, streakWeeks }: DashboardProps) {
   return (
     <div className="space-y-6">
       <h1>{s.title}</h1>
-      <section aria-labelledby="next-debate" className="space-y-2">
+      <Card role="region" aria-labelledby="next-debate" className="space-y-2">
         <h2 id="next-debate">{s.nextDebate}</h2>
         {nextDebate ? (
-          <div className="space-y-1">
-            <p className="font-bold">{nextDebate.motion ?? s.motionTbc}</p>
+          <div className="space-y-2">
+            <p className="text-lg font-bold">{nextDebate.motion ?? s.motionTbc}</p>
             <p className="text-muted">
               <time dateTime={nextDebate.startsAt}>
                 {new Date(nextDebate.startsAt).toLocaleString('en-IN', {
@@ -31,35 +33,54 @@ export function Dashboard({ nextDebate, xp, streakWeeks }: DashboardProps) {
                 })}
               </time>
             </p>
-            <Link to={`/debates/${nextDebate.id}`}>{s.seeDebate}</Link>
+            <Link
+              to={`/debates/${nextDebate.id}`}
+              className="inline-flex min-h-11 items-center rounded-full bg-brand px-6 font-semibold text-on-brand"
+            >
+              {s.seeDebate}
+            </Link>
           </div>
         ) : (
-          <p className="text-muted">{s.noDebate}</p>
+          <div className="space-y-2">
+            <p className="text-muted">{s.noDebate}</p>
+            <Link to="/debates" className="inline-flex min-h-11 items-center font-semibold underline">
+              {s.browse}
+            </Link>
+          </div>
         )}
-      </section>
-      <section aria-labelledby="progress" className="space-y-2">
+      </Card>
+      <Card role="region" aria-labelledby="progress" className="space-y-2">
         <h2 id="progress">{s.progress}</h2>
-        <dl className="flex gap-8">
+        <dl className="flex flex-wrap gap-8">
           <div>
-            <dt className="text-muted">{s.xp}</dt>
+            <dt className="flex items-center gap-2 text-muted">
+              <Star aria-hidden="true" size={20} className="text-brand" />
+              {s.xp}
+            </dt>
             <dd className="text-2xl font-bold">{xp}</dd>
           </div>
           <div>
-            <dt className="text-muted">{s.streak}</dt>
+            <dt className="flex items-center gap-2 text-muted">
+              <Flame aria-hidden="true" size={20} className="text-brand" />
+              {s.streak}
+            </dt>
             <dd>{streakWeeks > 0 ? s.streakWeeks(streakWeeks) : s.streakNone}</dd>
           </div>
         </dl>
-      </section>
-      <section aria-labelledby="todo" className="space-y-2">
+      </Card>
+      <Card role="region" aria-labelledby="todo" className="space-y-2">
         <h2 id="todo">{s.todo}</h2>
-        <ul className="list-disc space-y-1 pl-6">
+        <ul className="divide-y divide-border">
           {s.todoItems.map((t) => (
             <li key={t.label}>
-              <Link to={t.to}>{t.label}</Link>
+              <Link to={t.to} className="flex min-h-11 items-center justify-between font-medium">
+                {t.label}
+                <ChevronRight aria-hidden="true" size={20} />
+              </Link>
             </li>
           ))}
         </ul>
-      </section>
+      </Card>
     </div>
   );
 }

@@ -2,6 +2,7 @@ export const dashboardStrings = {
   title: 'Your dashboard',
   nextDebate: 'Next debate',
   noDebate: 'No debate is scheduled yet. Check back soon.',
+  browse: 'Browse debates',
   seeDebate: 'See details',
   motionTbc: 'Motion to be announced',
   progress: 'Your progress',

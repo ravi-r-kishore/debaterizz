@@ -2,6 +2,10 @@
   "enabledPlugins": {
     "resend@anthropic-plugin-directory": true,
     "frontend-design@anthropic-plugin-directory": true,
-    "superpowers@anthropic-plugin-directory": true
+    "superpowers@anthropic-plugin-directory": true,
+    "playwright@anthropic-plugin-directory": true,
+    "claude-md-management@anthropic-plugin-directory": true,
+    "supabase@anthropic-plugin-directory": true,
+    "axe-accessibility@anthropic-plugin-directory": true
   }
 }
