@@ -60,3 +60,11 @@ N1 parent dashboard and consent records, N2 review queue, N3 judge scoring, N4 h
 - **A:** Not specified before. PRD 5.3 now defines a guided builder with autosave, paste-from-Docs, versions, review comments and print (N14). File upload is parked to Phase 2.
 - **Q:** Should the Operator and Deputy console be specified in detail?
 - **A:** Yes. `OPERATOR-CONSOLE.md` covers first-admin setup, break-glass access, accounts, data requests, incidents, breach response, settings, legal text and two-person rules (N15).
+
+## 4 Dec 2026: neon dark redesign
+
+| # | Question | You said | Result |
+|---|---|---|---|
+| R1 | Visual direction for teens 13 to 17? | "Follow neon.com as the guide", dark theme only, neon red and gold instead of blue and green, soft glow (not more), stylised 3D-toy images made by me with Nano Banana 2. | `docs/design/README.md` is the design authority. PRD section 12 carries an amendment. Light theme, toggle, Prop blue, Opp orange and XP amber are removed. Glow, hero images and generated art are allowed; stock photos and gradient text are not. |
+| R2 | Alt text and a dark overlay behind text on images? | Not required as conditions. | Decorative art uses `alt=""`. An overlay is optional. |
+| R3 | When is the rebuild done? | Design first, then rebuild with no rework. | Tasks T-160 to T-167 (M13b in `PROGRESS.md`) come before the remaining new screens, so new screens are built once in the new look. |

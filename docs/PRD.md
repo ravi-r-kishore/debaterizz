@@ -395,6 +395,8 @@ One channel per debate carries timer state, the hand/POI queue, poll counts and 
 
 ## 12. Design and UX guidelines
 
+> **Amended 2026-12-04: neon dark redesign.** `docs/design/README.md` is now the authority for colour, theme, imagery and glow. It replaces: the light theme as default and the theme toggle (12.1, 12.3: the app is dark only); the colour tables in 12.3 (brand is red, Proposition is gold, Opposition is red, XP and success are gold; no blue, orange, indigo or green); and the rules "no glow", "gradients only as a soft hero background" and "illustrated tiles, not stock photos" (a soft glow, hero and card images and generated 3D illustrations are allowed; stock photos and gradient text are still not). Everything else in this section still holds. The older text below is kept as history. Where it disagrees with the amendment, follow the amendment.
+
 Source: the reverse-engineering analysis (REA) of Debatrix (`02-Research/ANALYSIS.md`, its colour and animation inventories, and the captured CSS and manifest), the Teen Debater analysis, and the six benchmark sites. Each item below says what was taken, changed or left out, and why. Hex values are my proposals for the brand (Debatrix and Teen Debater brand colours are not reused). The designer can change them if the contrast checks in 12.3 still pass.
 
 ### 12.1 What the research found, and what we do with it

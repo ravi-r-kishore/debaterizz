@@ -49,7 +49,7 @@ npm run e2e            Playwright journeys
 ## Style
 - TypeScript strict. Small files. One feature per folder under `src/features/`.
 - Plain, friendly UI text for ages 11 to 18. Sentence case. No shaming copy ("You lost your streak").
-- Follow `docs/PRD.md` section 12 for every colour, size and motion rule. Use the tokens, never hard-coded colours.
+- Follow `docs/design/README.md` (neon dark redesign, 2026-12-04) for colour, theme, imagery and glow, and `docs/PRD.md` section 12 for everything else (size, motion, contrast, touch targets). Where they disagree, `docs/design/README.md` wins. Use the tokens, never hard-coded colours.
 - Every user-visible string is a plain string in one place per feature, so Hindi or Telugu can be added later.
 
 ## Current state (actuals)
