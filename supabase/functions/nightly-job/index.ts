@@ -22,6 +22,9 @@ Deno.serve(async (req) => {
     async run() {
       const { data, error } = await admin.rpc('nightly_run');
       if (error || !data) return null;
+      // T-092: chat older than 90 days, inactive-account warnings and deletions (numbers come from settings)
+      const { error: retentionError } = await admin.rpc('retention_run');
+      if (retentionError) return null;
       // T-090: remove photo files of deleted children (SQL cannot delete from Storage)
       const { data: queued } = await admin.rpc('pending_storage_cleanup');
       const done: number[] = [];
