@@ -32,7 +32,10 @@ const client = {
     return (a.count ?? 0) > 0 || (b.count ?? 0) > 0;
   },
   async createAdminUser(email, displayName) {
-    const { data, error } = await sb.auth.admin.inviteUserByEmail(email);
+    const { data, error } = await sb.auth.admin.inviteUserByEmail(
+      email,
+      process.env.SITE_URL ? { redirectTo: `${process.env.SITE_URL.replace(/\/$/, '')}/set-password` } : undefined,
+    );
     if (error) fail(`Could not invite ${displayName}`, error);
     const id = data.user.id;
     const p = await sb.from('profiles').insert({ id, role: 'operator', status: 'active', display_name: displayName });

@@ -158,7 +158,7 @@ export function ForgotPasswordPage() {
     setError(found.email);
     if (found.email) return;
     try {
-      await requestPasswordReset(getSupabase(), email, `${window.location.origin}/login`);
+      await requestPasswordReset(getSupabase(), email, `${window.location.origin}/set-password`);
     } catch {
       // The answer is the same either way, so nothing is revealed.
     }

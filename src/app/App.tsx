@@ -14,6 +14,10 @@ const DashboardPage = lazyPage(
 const FeedbackPage = lazyPage(() => import('../features/feedback/FeedbackPage'), 'FeedbackPage');
 const ForgotPasswordPage = lazyPage(() => import('../features/auth/pages'), 'ForgotPasswordPage');
 const LoginPage = lazyPage(() => import('../features/auth/pages'), 'LoginPage');
+const SetPasswordPage = lazyPage(
+  () => import('../features/auth/setPasswordPage'),
+  'SetPasswordPage',
+);
 const SignupPage = lazyPage(() => import('../features/auth/pages'), 'SignupPage');
 const AboutPage = lazyPage(() => import('../features/public/pages'), 'AboutPage');
 const ConductPage = lazyPage(() => import('../features/public/pages'), 'ConductPage');
@@ -90,6 +94,7 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="code-of-conduct" element={<ConductPage />} />
           <Route path="login" element={<LoginPage />} />
           <Route path="signup" element={<SignupPage />} />
+          <Route path="set-password" element={<SetPasswordPage />} />
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
           <Route path="me" element={<DashboardPage />} />
           <Route path="me/feedback" element={<FeedbackPage />} />
