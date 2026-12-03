@@ -1,6 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { AppShell } from '../features/shell/AppShell';
+import { AppShell, type ShellAccount } from '../features/shell/AppShell';
+import { useViewer } from '../features/session/viewer';
+import { getSupabase } from '../lib/supabase';
 import { ComingSoonPage, NotFoundPage } from '../features/shell/pages';
 import type { ShellRole } from '../features/shell/nav';
 import { PublicHomePage } from '../features/public/HomePage';
@@ -88,11 +90,17 @@ const TopicsPage = lazyPage(() => import('../features/topics/pages'), 'TopicsPag
 const queryClient = new QueryClient();
 
 /** Routes only, so tests can wrap them in a MemoryRouter. Carries its own query provider. */
-export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
+export function AppRoutes({
+  viewer = 'visitor',
+  account,
+}: {
+  viewer?: ShellRole;
+  account?: ShellAccount;
+}) {
   return (
     <QueryClientProvider client={queryClient}>
       <Routes>
-        <Route element={<AppShell viewer={viewer} />}>
+        <Route element={<AppShell viewer={viewer} account={account} />}>
           <Route index element={<PublicHomePage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="how-it-works" element={<HowItWorksPage />} />
@@ -158,9 +166,16 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
 }
 
 export function App() {
+  const { role, name } = useViewer(getSupabase);
+  const logOut = () => {
+    // Clears this device's session, then reloads the home page as a visitor.
+    void getSupabase()
+      .auth.signOut()
+      .finally(() => window.location.assign('/'));
+  };
   return (
     <BrowserRouter>
-      <AppRoutes />
+      <AppRoutes viewer={role} account={{ name, onLogOut: logOut }} />
     </BrowserRouter>
   );
 }

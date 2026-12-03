@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '../../app/App';
 import { menuItems, tabItems } from './nav';
 import { ToastProvider, useToast } from './Toast';
@@ -11,10 +11,14 @@ afterEach(() => {
   window.localStorage.clear();
 });
 
-const renderAt = (path: string, role?: Parameters<typeof menuItems>[0]) =>
+const renderAt = (
+  path: string,
+  role?: Parameters<typeof menuItems>[0],
+  account?: { name: string | null; onLogOut: () => void },
+) =>
   render(
     <MemoryRouter initialEntries={[path]}>
-      <AppRoutes viewer={role} />
+      <AppRoutes viewer={role} account={account} />
     </MemoryRouter>,
   );
 
@@ -64,6 +68,31 @@ describe('app shell', () => {
     cleanup();
     renderAt('/');
     expect(screen.queryByRole('navigation', { name: 'Quick links' })).toBeNull();
+  });
+  it('logged-out header shows Log in and no account area', () => {
+    renderAt('/nope');
+    expect(screen.getAllByText('Log in').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Log out')).toBeNull();
+  });
+  it('signed-in header shows name, role chip and Log out, and no Log in', () => {
+    renderAt('/nope', 'council', { name: 'Asha', onLogOut: vi.fn() });
+    expect(screen.getByText('Asha')).toBeTruthy();
+    const group = screen.getByRole('group', { name: 'Your account' });
+    expect(group.textContent).toContain('Council');
+    expect(screen.getByText('Log out')).toBeTruthy();
+    expect(screen.queryByText('Log in')).toBeNull();
+  });
+  it('Log out calls the handler', () => {
+    const onLogOut = vi.fn();
+    renderAt('/nope', 'student', { name: 'Ravi', onLogOut });
+    fireEvent.click(screen.getByText('Log out'));
+    expect(onLogOut).toHaveBeenCalledTimes(1);
+  });
+  it('adds the role area link: operator, council, or Me', () => {
+    expect(menuItems('operator').map((i) => i.to)).toContain('/operator');
+    expect(menuItems('council').map((i) => i.to)).toContain('/council');
+    expect(menuItems('council').map((i) => i.to)).not.toContain('/operator');
+    expect(menuItems('parent').map((i) => i.to)).toContain('/me');
   });
   it('shows a friendly not-found page', () => {
     renderAt('/nope');

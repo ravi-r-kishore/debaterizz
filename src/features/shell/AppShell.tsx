@@ -12,7 +12,18 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
     isActive ? 'bg-surface-2 text-brand' : 'text-text'
   }`;
 
-export function AppShell({ viewer = 'visitor' }: { viewer?: ShellRole }) {
+export interface ShellAccount {
+  name: string | null;
+  onLogOut: () => void;
+}
+
+export function AppShell({
+  viewer = 'visitor',
+  account,
+}: {
+  viewer?: ShellRole;
+  account?: ShellAccount;
+}) {
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [openAt, setOpenAt] = useState<string | null>(null);
   const { pathname } = useLocation();
@@ -60,7 +71,23 @@ export function AppShell({ viewer = 'visitor' }: { viewer?: ShellRole }) {
               >
                 {s.logIn}
               </Link>
-            ) : null}
+            ) : (
+              <div aria-label={s.accountLabel} role="group" className="flex items-center gap-2">
+                {account?.name ? (
+                  <span className="hidden font-semibold sm:inline">{account.name}</span>
+                ) : null}
+                <span className="rounded-full bg-surface-2 px-2 py-1 text-sm">
+                  {s.roles[viewer]}
+                </span>
+                <button
+                  type="button"
+                  onClick={account?.onLogOut}
+                  className="min-h-11 rounded-full border border-border px-4 font-semibold"
+                >
+                  {s.logOut}
+                </button>
+              </div>
+            )}
             <button
               type="button"
               aria-expanded={menuOpen}

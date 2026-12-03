@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type KeyboardEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { loadViewer, postLoginPath } from '../session/viewer';
 import { getSupabase } from '../../lib/supabase';
 import { registerParent, emailSignupEnabled } from '../register-parent/registerParent';
 import { strings as registerStrings } from '../register-parent/strings';
@@ -20,6 +21,7 @@ const tabs: Tab[] = ['student', 'parent', 'adult'];
 
 export function LoginPage() {
   const nav = useNavigate();
+  const [params] = useSearchParams();
   const [tab, setTab] = useState<Tab>('student');
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
@@ -57,7 +59,8 @@ export function LoginPage() {
           ? await studentLogin(db, { username, password })
           : await adultLogin(db, { email, password });
       if (r.ok) {
-        nav('/');
+        const { role } = await loadViewer(db);
+        nav(postLoginPath(role, params.get('next')), { replace: true });
         return;
       }
       setFormError(r.error ?? s.loginFailed);

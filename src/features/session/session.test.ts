@@ -5,7 +5,8 @@ import { IDLE_LIMIT_MS, createIdleWatcher, idleLimitFor, logOutEverywhere } from
 describe('config (PRD: 1-hour token, refresh rotation)', () => {
   const toml = readFileSync('supabase/config.toml', 'utf8');
   it('keeps a 1-hour access token', () => expect(toml).toMatch(/^jwt_expiry = 3600$/m));
-  it('keeps refresh-token rotation on', () => expect(toml).toMatch(/^enable_refresh_token_rotation = true$/m));
+  it('keeps refresh-token rotation on', () =>
+    expect(toml).toMatch(/^enable_refresh_token_rotation = true$/m));
 });
 
 describe('idleLimitFor', () => {
@@ -14,7 +15,8 @@ describe('idleLimitFor', () => {
     for (const r of ['council', 'operator']) expect(idleLimitFor(r)).toBe(IDLE_LIMIT_MS);
   });
   it('has no idle limit for other roles', () => {
-    for (const r of ['student', 'parent', 'mentor', null, undefined]) expect(idleLimitFor(r)).toBeNull();
+    for (const r of ['student', 'parent', 'mentor', null, undefined])
+      expect(idleLimitFor(r)).toBeNull();
   });
 });
 

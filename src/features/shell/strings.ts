@@ -37,5 +37,17 @@ export const shellStrings = {
     topics: 'Topics',
     me: 'Me',
     queue: 'Queue',
+    operator: 'Operator',
+    council: 'Council',
+  },
+  logOut: 'Log out',
+  accountLabel: 'Your account',
+  roles: {
+    visitor: 'Visitor',
+    student: 'Student',
+    parent: 'Parent',
+    mentor: 'Mentor',
+    council: 'Council',
+    operator: 'Operator',
   },
 } as const;
