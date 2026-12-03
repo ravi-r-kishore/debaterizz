@@ -64,9 +64,7 @@
       "Read(./.env.production)",
       "Read(./.env.development)",
       "Edit(./.env)",
-      "Edit(./.env.local)",
-      "Write(./.env)",
-      "Write(./.env.local)"
+      "Edit(./.env.local)"
     ]
   }
 }
