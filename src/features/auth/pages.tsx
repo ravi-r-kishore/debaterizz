@@ -4,6 +4,7 @@ import { loadViewer, postLoginPath } from '../session/viewer';
 import { getSupabase } from '../../lib/supabase';
 import { registerParent, emailSignupEnabled } from '../register-parent/registerParent';
 import { strings as registerStrings } from '../register-parent/strings';
+import { Button } from '../../components/ui/Button';
 import { Field } from './Field';
 import {
   adultLogin,
@@ -15,6 +16,8 @@ import {
   type FieldErrors,
 } from './authApi';
 import { authStrings as s } from './strings';
+
+const linkClass = 'inline-flex min-h-11 items-center font-semibold text-brand underline';
 
 type Tab = 'student' | 'parent' | 'adult';
 const tabs: Tab[] = ['student', 'parent', 'adult'];
@@ -75,7 +78,7 @@ export function LoginPage() {
   return (
     <div className="space-y-4">
       <h1>{s.loginTitle}</h1>
-      <div role="tablist" aria-label={s.tabsLabel} className="flex gap-2">
+      <div role="tablist" aria-label={s.tabsLabel} className="flex flex-wrap gap-2">
         {tabs.map((t, i) => (
           <button
             key={t}
@@ -84,6 +87,11 @@ export function LoginPage() {
             type="button"
             aria-selected={tab === t}
             aria-controls="login-panel"
+            className={`min-h-11 rounded-full border px-4 font-semibold ${
+              tab === t
+                ? 'border-transparent bg-brand text-on-brand'
+                : 'border-border bg-surface text-text'
+            }`}
             tabIndex={tab === t ? 0 : -1}
             onClick={() => {
               setTab(t);
@@ -111,15 +119,18 @@ export function LoginPage() {
               />
             </>
           ) : (
-            <Field
-              id="email"
-              label={s.email}
-              type="email"
-              value={email}
-              onChange={setEmail}
-              error={errors.email}
-              autoComplete="email"
-            />
+            <>
+              <p className="text-muted">{s.adultHelp}</p>
+              <Field
+                id="email"
+                label={s.email}
+                type="email"
+                value={email}
+                onChange={setEmail}
+                error={errors.email}
+                autoComplete="email"
+              />
+            </>
           )}
           <Field
             id="password"
@@ -136,14 +147,21 @@ export function LoginPage() {
               {formError}
             </p>
           ) : null}
-          <button type="submit" disabled={busy}>
+          <Button type="submit" loading={busy}>
             {busy ? s.submitting : s.submit}
-          </button>
+          </Button>
         </form>
       </div>
-      {tab !== 'student' ? <Link to="/forgot-password">{s.forgot}</Link> : null}
+      {tab === 'student' ? <p className="text-muted">{s.studentForgot}</p> : null}
       <p>
-        <Link to="/signup">{s.noAccount}</Link>
+        <Link to="/forgot-password" className={linkClass}>
+          {s.forgot}
+        </Link>
+      </p>
+      <p>
+        <Link to="/signup" className={linkClass}>
+          {s.noAccount}
+        </Link>
       </p>
     </div>
   );
@@ -186,9 +204,9 @@ export function ForgotPasswordPage() {
             error={error}
             autoComplete="email"
           />
-          <button type="submit" disabled={!enabled}>
+          <Button type="submit" disabled={!enabled}>
             {s.forgotSend}
-          </button>
+          </Button>
         </form>
       )}
     </div>
@@ -234,9 +252,9 @@ export function SignupPage() {
       <h1>{s.signupTitle}</h1>
       <p className="text-muted">{s.signupIntro}</p>
       <div className="flex flex-wrap gap-3">
-        <button type="button" onClick={() => void google()}>
+        <Button type="button" variant="secondary" onClick={() => void google()}>
           {s.continueGoogle}
-        </button>
+        </Button>
         {!emailOn ? <p className="text-muted">{registerStrings.emailDisabled}</p> : null}
       </div>
       <form onSubmit={onSubmit} noValidate className="space-y-4">
@@ -262,6 +280,7 @@ export function SignupPage() {
           <label className="flex items-start gap-2">
             <input
               type="checkbox"
+              className="mt-1 size-5"
               checked={declared}
               aria-invalid={errors.declared ? true : undefined}
               aria-describedby={errors.declared ? 'declared-error' : undefined}
@@ -280,12 +299,14 @@ export function SignupPage() {
             {message}
           </p>
         ) : null}
-        <button type="submit" disabled={busy || done}>
+        <Button type="submit" loading={busy} disabled={done}>
           {busy ? s.registering : registerStrings.submit}
-        </button>
+        </Button>
       </form>
       <p>
-        <Link to="/login">{s.loginTitle}</Link>
+        <Link to="/login" className={linkClass}>
+          {s.loginTitle}
+        </Link>
       </p>
     </div>
   );

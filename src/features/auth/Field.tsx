@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 import { authStrings as s } from './strings';
 
 interface FieldProps {
@@ -12,7 +13,7 @@ interface FieldProps {
   autoComplete?: string;
 }
 
-/** Label, input, hint and error, with the error tied to the input for screen readers. */
+/** Label above the input, hint and error below it, with the error tied to the input. 44 px targets. */
 export function Field({
   id,
   label,
@@ -27,9 +28,12 @@ export function Field({
   const isPassword = type === 'password';
   const describedBy =
     [hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined;
+  const Icon = shown ? EyeOff : Eye;
   return (
     <div className="space-y-1">
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id} className="block font-medium">
+        {label}
+      </label>
       <div className="flex gap-2">
         <input
           id={id}
@@ -39,20 +43,27 @@ export function Field({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           onChange={(e) => onChange(e.target.value)}
+          className={`min-h-11 w-full rounded-input border bg-surface px-3 text-text ${error ? 'border-danger' : 'border-border'}`}
         />
         {isPassword ? (
-          <button type="button" aria-pressed={shown} onClick={() => setShown(!shown)}>
-            {shown ? s.hide : s.show}
+          <button
+            type="button"
+            aria-pressed={shown}
+            onClick={() => setShown(!shown)}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-input border border-border bg-surface px-3 text-text"
+          >
+            <Icon size={20} aria-hidden="true" />
+            <span>{shown ? s.hide : s.show}</span>
           </button>
         ) : null}
       </div>
       {hint ? (
-        <p id={`${id}-hint`} className="text-muted">
+        <p id={`${id}-hint`} className="text-sm text-muted">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-danger">
+        <p id={`${id}-error`} role="alert" className="text-sm text-danger">
           {error}
         </p>
       ) : null}

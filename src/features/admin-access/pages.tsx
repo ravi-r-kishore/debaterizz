@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Navigate, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getSupabase } from '../../lib/supabase';
+import { Button } from '../../components/ui/Button';
 import { Field } from '../auth/Field';
 import {
   checkCode,
@@ -77,9 +78,9 @@ function CodeForm({
         error={local ?? error}
         autoComplete="one-time-code"
       />
-      <button type="submit" disabled={busy}>
+      <Button type="submit" loading={busy}>
         {busy ? s.checking : s.check}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -151,9 +152,9 @@ function RecoveryForm({ client }: { client: SupabaseClient }) {
   const [error, setError] = useState<string>();
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)}>
+      <Button type="button" variant="secondary" onClick={() => setOpen(true)}>
         {s.lostButton}
-      </button>
+      </Button>
     );
   }
   async function submit(e: FormEvent) {
@@ -180,9 +181,9 @@ function RecoveryForm({ client }: { client: SupabaseClient }) {
         error={error}
         autoComplete="off"
       />
-      <button type="submit" disabled={busy}>
+      <Button type="submit" loading={busy}>
         {busy ? s.checking : s.recoveryUse}
-      </button>
+      </Button>
     </form>
   );
 }

@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getSupabase } from '../../lib/supabase';
+import { Button } from '../../components/ui/Button';
 import { Field } from './Field';
 import {
   currentRole,
@@ -89,9 +90,9 @@ export function SetPasswordPage({ db }: { db?: SupabaseClient }) {
         autoComplete="new-password"
         error={error}
       />
-      <button type="submit" disabled={busy}>
+      <Button type="submit" loading={busy}>
         {busy ? s.setPasswordSaving : s.setPasswordSave}
-      </button>
+      </Button>
     </form>
   );
 }
