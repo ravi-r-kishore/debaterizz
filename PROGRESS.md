@@ -126,7 +126,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 
 ### M12. Operations and launch
 - [x] T-120 🔒 ⛔ H-9 Keep-alive and backup (live steps pending H-9; `npm run check` passes. Tests first (tools/backup.test.mjs failed on the missing module and workflow). tools/backup-lib.mjs: AES-256-GCM, scrypt key, 16-character minimum passphrase, wrong passphrase or changed byte is refused. tools/backup.mjs: backup and restore commands using pg_dump and psql. .github/workflows/keepalive.yml: weekly POST to public_totals with the public key only, skipped without secrets. docs/runbooks/restore.md. NOT done: the restore test on a fresh local database was not run, because Docker commands were not allowed in this session; "Restore test passes" is therefore unverified and listed in HUMAN-TODO. Also not done: heartbeat calls, Storage photo backup)
-- [ ] T-121 ⛔ H-1/H-7 Deployment docs
+- [x] T-121 ⛔ H-1/H-7 Deployment docs (live step pending H-1 to H-7: docs/runbooks/deploy.md written from the repo's real files: deploy.yml, keepalive.yml, .env.example, config.toml, the five Edge Functions and the secrets they read, bootstrap-admin header, _headers. Covers Cloudflare Pages settings, variables, applying migrations by a human, redirect URLs, email setup, region check, rollback. "Checked against the real steps" is NOT done: nobody has followed it on live accounts, so the file says so at the top; the first person to follow it must correct it. Docs only; `npm run guards` passes)
 - [ ] T-122 Student contributor docs
 - [ ] T-123 Acceptance traceability
 - [ ] T-124 Final review
