@@ -1,5 +1,9 @@
 export const strings = {
   scheduleTitle: 'Schedule a debate',
+  submit: 'Schedule debate',
+  noTopics: 'No approved topics yet. Approve a topic in the queue first.',
+  scheduled: 'Debate scheduled.',
+  viewIt: 'See the debate',
   presets: {
     standard: 'Standard (5 minute speeches, about 36 minutes of speaking)',
     short: 'Short (4 minute speeches, about 28 minutes of speaking)',

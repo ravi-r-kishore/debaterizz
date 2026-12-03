@@ -1,5 +1,6 @@
 export const todayStrings = {
   title: 'Today',
+  scheduleLink: 'Schedule a debate',
   cards: {
     queue: 'Items waiting',
     reports: 'Open reports',

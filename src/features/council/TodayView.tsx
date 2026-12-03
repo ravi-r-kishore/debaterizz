@@ -49,6 +49,11 @@ export function TodayView({
         <Card title={t.cards.debates} value={String(data.debatesNeedRoster)} to="/debates" action={t.open} />
         <Card title={t.cards.codes} value={String(data.codesExpiring)} to="/council/codes" action={t.open} />
       </ul>
+      <p>
+        <Link to="/council/schedule" className="inline-flex min-h-11 items-center underline">
+          {t.scheduleLink}
+        </Link>
+      </p>
       {data.overdueCount > 0 ? (
         <p role="note" className="rounded-input border border-border bg-surface-2 p-3">
           {t.overdue(data.overdueCount)}

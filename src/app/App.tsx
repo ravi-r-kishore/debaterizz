@@ -85,7 +85,8 @@ const DossierReadPage = lazyPage(
   'DossierReadPage',
 );
 const DebateDetailPage = lazyPage(() => import('../features/debates/pages'), 'DebateDetailPage');
-const DebatesPage = lazyPage(() => import('../features/debates/pages'), 'DebatesPage');
+const SchedulePage = lazyPage(() => import('../features/debates/SchedulePage'), 'SchedulePage');
+const DebatesPage =lazyPage(() => import('../features/debates/pages'), 'DebatesPage');
 const ProposeMotionPage = lazyPage(() => import('../features/topics/pages'), 'ProposeMotionPage');
 const TopicPage = lazyPage(() => import('../features/topics/pages'), 'TopicPage');
 const TopicsPage = lazyPage(() => import('../features/topics/pages'), 'TopicsPage');
@@ -144,6 +145,7 @@ export function AppRoutes({
             <Route path="council/start" element={<CouncilStartPage />} />
             <Route path="council/handbook" element={<CouncilHandbookPage />} />
             <Route path="council/practice" element={<CouncilPracticePage />} />
+            <Route path="council/schedule" element={<SchedulePage />} />
             <Route path="council/settings" element={<CouncilSettingsPage />} />
             <Route path="operator" element={<OperatorTodayPage />} />
             <Route path="operator/keys" element={<OperatorKeysPage />} />
