@@ -49,14 +49,57 @@
   .tabular {
     font-variant-numeric: tabular-nums;
   }
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.001ms !important;
-    }
+}
+
+/* The functional animations from PRD 12.7. Nothing else moves. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.enter {
+  animation: fade-up 250ms ease-out both;
+}
+.toast-in {
+  animation: toast-in 200ms ease-out both;
+}
+.toast-out {
+  animation: toast-out 200ms ease-in both;
+}
+
+/* One reduced-motion rule: every animation and transition becomes an instant change. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
 

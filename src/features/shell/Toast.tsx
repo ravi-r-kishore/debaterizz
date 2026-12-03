@@ -4,7 +4,10 @@ import { shellStrings as s } from './strings';
 interface ToastItem {
   id: number;
   message: string;
+  leaving?: boolean;
 }
+const TOAST_STAY_MS = 4000;
+const TOAST_OUT_MS = 200;
 interface ToastApi {
   show: (message: string) => void;
 }
@@ -25,7 +28,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     (message: string) => {
       const id = nextId++;
       setItems((l) => [...l, { id, message }]);
-      window.setTimeout(() => dismiss(id), 6000);
+      // Stay 4 s, slide out for 200 ms, then go.
+      window.setTimeout(() => setItems((l) => l.map((t) => (t.id === id ? { ...t, leaving: true } : t))), TOAST_STAY_MS);
+      window.setTimeout(() => dismiss(id), TOAST_STAY_MS + TOAST_OUT_MS);
     },
     [dismiss],
   );
@@ -42,7 +47,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {items.map((t) => (
           <div
             key={t.id}
-            className="flex items-center justify-between gap-3 rounded-card border border-border bg-surface p-3 text-text shadow-modal"
+            className={`${t.leaving ? 'toast-out' : 'toast-in'} flex items-center justify-between gap-3 rounded-card border border-border bg-surface p-3 text-text shadow-modal`}
           >
             <span>{t.message}</span>
             <button

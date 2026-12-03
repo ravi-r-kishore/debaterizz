@@ -134,7 +134,9 @@ export function AppShell({
       >
         <ErrorBoundary>
           <Suspense fallback={<p role="status">{s.loadingPage}</p>}>
-            <Outlet />
+            <div key={pathname} className="enter">
+              <Outlet />
+            </div>
           </Suspense>
         </ErrorBoundary>
       </main>
