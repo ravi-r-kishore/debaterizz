@@ -35,9 +35,8 @@ describe('route list', () => {
   });
 });
 
-describe.each(['light', 'dark'] as const)('axe, %s theme', (theme) => {
+describe('axe (dark only)', () => {
   it.each(paths)('%s has no violations', async (path) => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
     render(
       <MemoryRouter initialEntries={[path]}>
         <AppRoutes viewer="council" />

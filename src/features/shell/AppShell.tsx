@@ -4,7 +4,6 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { adminLink, menuItems, tabItems, topBarItems, type ShellRole } from './nav';
 import { Button } from '../../components/ui';
 import { shellStrings as s } from './strings';
-import { applyTheme, initialTheme, type Theme } from './theme';
 import { ToastProvider } from './Toast';
 import { Logo } from '../../components/brand/Logo';
 import { PrivacyNotice } from '../privacy-notice/PrivacyNotice';
@@ -26,11 +25,8 @@ export function AppShell({
   viewer?: ShellRole;
   account?: ShellAccount;
 }) {
-  const [theme, setTheme] = useState<Theme>(initialTheme);
   const [openAt, setOpenAt] = useState<string | null>(null);
   const { pathname } = useLocation();
-
-  useEffect(() => applyTheme(theme), [theme]);
 
   // The menu closes by itself when the page changes.
   const menuOpen = openAt === pathname;
@@ -50,7 +46,6 @@ export function AppShell({
   const admin = adminLink(viewer);
   const menuButton = useRef<HTMLButtonElement>(null);
   const tabs = tabItems(viewer);
-  const toggle = () => setTheme(theme === 'dark' ? 'light' : 'dark');
 
   return (
     <ToastProvider>
@@ -73,12 +68,6 @@ export function AppShell({
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            {/* On phones the header has no room for this; the same button is in the slide-out menu. */}
-            <div className="hidden sm:block">
-              <Button variant="secondary" onClick={toggle} className="px-4">
-                {theme === 'dark' ? s.themeToLight : s.themeToDark}
-              </Button>
-            </div>
             {viewer === 'visitor' ? (
               <Link
                 to="/login"
@@ -127,11 +116,6 @@ export function AppShell({
                 {i.label}
               </NavLink>
             ))}
-            <div className="sm:hidden">
-              <Button variant="secondary" onClick={toggle} className="w-full">
-                {theme === 'dark' ? s.themeToLight : s.themeToDark}
-              </Button>
-            </div>
           </nav>
         ) : null}
       </header>

@@ -6,8 +6,8 @@ import { inflateSync } from 'node:zlib';
 
 const read = (p) => readFileSync(p, 'utf8');
 const tokens = read('src/styles/tokens.css');
-const light = tokens.slice(tokens.indexOf(':root'), tokens.indexOf('.dark'));
-const token = (name) => new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`).exec(light)[1].toLowerCase();
+const alias = { prop: 'accent-gold', opp: 'accent-red', brand: 'accent-red' };
+const token = (name) => new RegExp(`--${alias[name] ?? name}:\\s*(#[0-9a-fA-F]{6})`).exec(tokens)[1].toLowerCase();
 
 function pngSize(path) {
   const buf = readFileSync(path);
@@ -37,7 +37,7 @@ describe('favicon and touch icon', () => {
     expect(html).toMatch(/rel="icon" href="\/favicon\.svg" type="image\/svg\+xml"/);
     expect(html).toMatch(/rel="icon" href="\/icons\/favicon-32\.png" sizes="32x32" type="image\/png"/);
     expect(html).toMatch(/rel="apple-touch-icon" href="\/icons\/apple-touch-icon\.png"/);
-    expect(html).toContain(`content="${token('brand')}"`);
+    expect(html).toContain(`content="${token('bg')}"`);
   });
   it('every linked icon file exists', () => {
     for (const f of ['public/favicon.svg', 'public/icons/favicon-32.png', 'public/icons/apple-touch-icon.png'])

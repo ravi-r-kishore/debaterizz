@@ -55,7 +55,7 @@ npm run e2e            Playwright journeys
 ## Current state (actuals)
 Keep this section true. It records what exists now, not what is planned (plans live in `PROGRESS.md`). Facts only, checked against the repo before writing. Never put secrets, keys, passwords, real names or real email addresses here. Update it in the same commit as any task that changes routes, migrations, functions, settings names, commands, test counts or live steps. Change the date line each time.
 
-_Last updated: 2026-12-04, through T-146 (written by hand from the repo; later sessions maintain it)._
+_Last updated: 2026-12-04, through T-160 (written by hand from the repo; later sessions maintain it). The site is dark only (neon tokens, no theme toggle)._
 
 **Live setup (set up by humans)**
 - Site: https://debaterizz.pages.dev (Cloudflare Pages, built from GitHub `main` by Cloudflare; repo `ravi-r-kishore/debaterizz`, public). CI: `.github/workflows/deploy.yml` runs `npm run check`; the optional wrangler deploy step runs only if Cloudflare secrets exist.
@@ -73,9 +73,9 @@ _Last updated: 2026-12-04, through T-146 (written by hand from the repo; later s
 Public: `about`, `how-it-works`, `contact`, `help`, `terms`, `privacy`, `code-of-conduct`, `login`, `signup`, `set-password`, `forgot-password`. Signed in: `me`, `me/feedback`, `blog` (`blog/write`, `blog/:id`), `topics` (`topics/propose`, `topics/:id`), `resources` (`resources/share`), `dossiers` (`dossiers/:id`, `dossiers/mine`, `dossiers/:id/edit`), `debates` (`debates/:id`), `insights`. Admin: `enrol-authenticator`, `verify-authenticator`, then behind the authenticator guard `queue`, `council` (`schedule`, `decisions`, `start`, `handbook`, `practice`, `settings`) and `operator` (`keys`, `access-log`). Other paths show a "coming soon" page.
 
 **Checks (last run 2026-12-04)**
-- `npm run check` passes: 93 test files, 997 tests. `vite.config.ts` gives tests fake public Supabase values so CI needs no `.env.local`.
+- `npm run check` passes: 93 test files, 928 tests. `npm run e2e` (2 Playwright smoke tests) and `npm run lighthouse` run locally after `npx playwright install chromium`. `vite.config.ts` gives tests fake public Supabase values so CI needs no `.env.local`.
 - `npm run db:test` passes locally: 58 files, 1852 checks (needs Docker).
-- Not run yet: Playwright journeys, Lighthouse, live Realtime timings (T-114, T-150, T-151).
+- Not run yet: Playwright journeys, Lighthouse on pages other than home, live Realtime timings (T-114, T-151).
 
 **Not built yet (see `PROGRESS.md`)**
 Signed-in header and post-login redirect (T-026e); the visual design to PRD 12 (M13); many screens whose data layers exist (M14); browser checks and scheduled jobs (M15). Placeholder legal text stays a draft until H-8.

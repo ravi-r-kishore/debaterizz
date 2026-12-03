@@ -87,13 +87,13 @@ describe('Chip', () => {
 });
 
 describe('Card', () => {
-  it('is solid with a border and light shadow, no blur or glow', () => {
+  it('is solid with a border and light shadow, no blur or gradient', () => {
     render(<Card>Hello</Card>);
     const cls = screen.getByText('Hello').className;
     expect(cls).toContain('bg-surface');
     expect(cls).toContain('border');
     expect(cls).toContain('shadow-card');
-    expect(cls).not.toMatch(/blur|glow|gradient/);
+    expect(cls).not.toMatch(/blur|gradient/);
   });
 });
 
@@ -243,7 +243,13 @@ describe('source rules', () => {
   const dir = 'src/components/ui';
   const files = readdirSync(dir).filter((f) => /\.tsx?$/.test(f) && !f.includes('.test.'));
   it('has component files', () => expect(files.length).toBeGreaterThan(8));
-  it.each(files)('%s has no hard-coded colour, gradient text, blur or glow', (f) => {
+  // The one glow recipe (shadow-glow, from --glow) is allowed; gradient text and blur are not.
+  it('the text-gradient and blur patterns do catch what they should', () => {
+    for (const bad of ['bg-clip-text', 'backdrop-blur-md', 'blur-sm', 'drop-shadow-lg', 'text-transparent'])
+      expect(bad).toMatch(/bg-clip-text|backdrop-blur|blur-|drop-shadow|text-transparent/);
+    expect('shadow-glow').not.toMatch(/bg-clip-text|backdrop-blur|blur-|drop-shadow|text-transparent/);
+  });
+  it.each(files)('%s has no hard-coded colour, gradient text or blur', (f) => {
     const src = readFileSync(`${dir}/${f}`, 'utf8');
     expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(src).not.toMatch(/rgb\(|rgba\(|hsl\(/);

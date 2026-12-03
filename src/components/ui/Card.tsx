@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from 'react';
 
-/** Solid card: border and a very light shadow. No blur, no glow. */
+/** Solid card: border and a very light shadow. No blur. Glow only through the one shadow-glow recipe. */
 export function Card({ className = '', ...rest }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div

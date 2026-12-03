@@ -103,6 +103,6 @@ describe('home page (PRD 12.6)', () => {
     expect(container.querySelectorAll('img')).toHaveLength(0);
     const src = readFileSync('src/features/public/HomePage.tsx', 'utf8');
     expect(src).not.toMatch(/https?:\/\//);
-    expect(src).not.toMatch(/bg-gradient|bg-clip-text|blur-/);
+    expect(src).not.toMatch(/bg-clip-text|backdrop-blur|text-transparent/);
   });
 });

@@ -1,10 +1,19 @@
 const c = (name) => `var(--${name})`;
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
+        ink: c('ink'),
+        'ink-muted': c('ink-muted'),
+        'surface-raised': c('surface-raised'),
+        line: c('line'),
+        'brand-text': c('brand-text'),
+        'accent-red': c('accent-red'),
+        'accent-gold': c('accent-gold'),
+        'on-prop': c('on-prop'),
+        'on-opp': c('on-opp'),
+        'on-xp': c('on-xp'),
         brand: c('brand'),
         'on-brand': c('on-brand'),
         prop: c('prop'),
@@ -24,7 +33,7 @@ export default {
       },
       fontFamily: { sans: [c('font-sans')] },
       borderRadius: { input: c('radius-input'), card: c('radius-card'), panel: c('radius-panel') },
-      boxShadow: { card: c('shadow-card'), modal: c('shadow-modal') },
+      boxShadow: { card: c('shadow-card'), modal: c('shadow-modal'), glow: c('glow') },
       spacing: { 18: '4.5rem' },
       maxWidth: { page: '1120px', reading: '720px' },
     },

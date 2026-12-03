@@ -88,9 +88,8 @@ describe('nothing in the shell can wrap or scroll sideways', () => {
   });
 });
 
-describe.each(['light', 'dark'] as const)('axe, shell, %s theme', (theme) => {
+describe('axe, shell (dark only)', () => {
   it.each(roles)('%s has no violations', async (r) => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
     const { container } = renderAt(r);
     const res = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
     expect(res.violations.map((v) => v.id)).toEqual([]);

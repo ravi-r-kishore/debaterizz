@@ -1,7 +1,5 @@
 export const designStrings = {
   title: 'Design tokens and components',
-  useDark: 'Use dark theme',
-  useLight: 'Use light theme',
   width375: 'Phone, 375 px',
   width1024: 'Desktop, 1024 px',
   widthFull: 'Full width',

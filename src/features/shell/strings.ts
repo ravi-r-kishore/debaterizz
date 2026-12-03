@@ -4,8 +4,6 @@ export const shellStrings = {
   tabBar: 'Quick links',
   openMenu: 'Open menu',
   closeMenu: 'Close menu',
-  themeToLight: 'Switch to light theme',
-  themeToDark: 'Switch to dark theme',
   logIn: 'Log in',
   footerLabel: 'Footer',
   loadingPage: 'Loading the page…',

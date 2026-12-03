@@ -2,37 +2,73 @@ import { describe, expect, it } from 'vitest';
 import { contrast, readTokens } from './contrast';
 import { readFileSync } from 'node:fs';
 const css = readFileSync('src/styles/tokens.css', 'utf8');
-const light = readTokens(css.slice(css.indexOf(':root'), css.indexOf('.dark')));
-const dark = { ...light, ...readTokens(css.slice(css.indexOf('.dark'))) };
+const t = readTokens(css);
+const designJson = JSON.parse(readFileSync('docs/design/tokens.json', 'utf8'));
 
-// PRD 12.3 tables, copied here so a change to tokens.css must be a deliberate change to the PRD.
-const prdLight: Record<string, string> = {
-  brand: '#4f46e5', 'on-brand': '#ffffff', prop: '#1d4ed8', opp: '#c2410c', success: '#15803d',
-  warning: '#f59e0b', danger: '#b91c1c', xp: '#f59e0b', bg: '#f8fafc', surface: '#ffffff',
-  'surface-2': '#f1f5f9', border: '#e2e8f0', text: '#0f172a', 'text-muted': '#475569',
-};
-const prdDark: Record<string, string> = {
-  brand: '#a5b4fc', 'on-brand': '#0b1020', prop: '#93c5fd', opp: '#fdba74', success: '#4ade80',
-  warning: '#fbbf24', danger: '#fca5a5', xp: '#fbbf24', bg: '#0b1020', surface: '#121a30',
-  'surface-2': '#1a2442', border: '#26325a', text: '#e2e8f0', 'text-muted': '#94a3b8',
+// docs/design/README.md section 2 (and tokens.json), copied here so a change to tokens.css
+// must be a deliberate change to the design.
+const design: Record<string, string> = {
+  bg: '#000000', surface: '#0c0d0f', 'surface-raised': '#18191b', line: '#2a2b30', border: '#6b6e76',
+  ink: '#ffffff', 'ink-muted': '#94979e', 'accent-red': '#ff3355', 'on-accent-red': '#000000',
+  'brand-text': '#ff5c70', 'accent-gold': '#ffc21a', 'on-accent-gold': '#000000', 'focus-ring': '#ffffff',
+  'on-prop': '#000000', 'on-opp': '#000000', 'on-xp': '#000000',
 };
 
-describe('tokens equal the PRD 12.3 tables', () => {
-  it.each(Object.entries(prdLight))('light --%s', (k, v) => expect(light[k]?.toLowerCase()).toBe(v));
-  it.each(Object.entries(prdDark))('dark --%s', (k, v) => expect(dark[k]?.toLowerCase()).toBe(v));
+describe('tokens equal docs/design (README section 2)', () => {
+  it.each(Object.entries(design))('--%s', (k, v) => expect(t[k]?.toLowerCase()).toBe(v));
+  it('tokens.json agrees for every plain hex value', () => {
+    for (const tok of designJson.color.tokens as { name: string; value: string }[]) {
+      if (tok.value.startsWith('#')) expect(t[tok.name]?.toLowerCase(), tok.name).toBe(tok.value);
+    }
+  });
+  it.each([
+    ['brand', 'accent-red'], ['on-brand', 'on-accent-red'], ['prop', 'accent-gold'],
+    ['opp', 'accent-red'], ['xp', 'accent-gold'], ['success', 'accent-gold'], ['danger', 'accent-red'],
+  ])('--%s resolves to %s', (name, target) => {
+    expect(css).toMatch(new RegExp(`--${name}:\\s*var\\(--${target}\\)`));
+  });
+  it.each([
+    ['text', 'ink'], ['text-muted', 'ink-muted'], ['surface-2', 'surface-raised'], ['warning', 'accent-gold'],
+    ['on-solid', 'on-accent-red'], ['on-amber', 'on-accent-gold'],
+  ])('old name --%s still resolves (alias of %s)', (name, target) => {
+    expect(css).toMatch(new RegExp(`--${name}:\\s*var\\(--${target}\\)`));
+  });
 });
 
-describe('shape, type and focus rules (PRD 12.4, 12.5, 12.8)', () => {
-  it('radii are 8, 12, 16 px', () => {
-    expect(css).toContain('--radius-input: 8px');
-    expect(css).toContain('--radius-card: 12px');
-    expect(css).toContain('--radius-panel: 16px');
+describe('dark only', () => {
+  it('has no light theme, no .dark block and no prefers-color-scheme code', () => {
+    expect(css).not.toContain('.dark');
+    expect(css).not.toContain('prefers-color-scheme');
+    expect(css).toContain('color-scheme: dark');
+    expect(css.match(/:root\s*\{/g)).toHaveLength(1);
   });
-  it('focus ring is 2 px brand with a 2 px offset', () => {
+  it('index.html says the page is dark', () => {
+    const html = readFileSync('index.html', 'utf8');
+    expect(html).toContain('<meta name="color-scheme" content="dark" />');
+    expect(html).toContain('content="#000000"');
+  });
+  it('no theme toggle or theme storage remains in the shell', () => {
+    const shell = readFileSync('src/features/shell/AppShell.tsx', 'utf8');
+    expect(shell).not.toMatch(/toggle|applyTheme|initialTheme/);
+    expect(() => readFileSync('src/features/shell/theme.ts')).toThrow();
+  });
+});
+
+describe('shape, type and focus rules', () => {
+  it('radii are 8, 14, 22 px and a pill', () => {
+    expect(css).toContain('--radius-sm: 8px');
+    expect(css).toContain('--radius-md: 14px');
+    expect(css).toContain('--radius-lg: 22px');
+    expect(css).toContain('--radius-pill: 999px');
+  });
+  it('focus ring is 3 px white with a 3 px offset', () => {
     const base = readFileSync('src/styles/index.css', 'utf8');
-    expect(base).toMatch(/:focus-visible\s*\{[^}]*outline: 2px solid var\(--brand\)[^}]*outline-offset: 2px/);
+    expect(base).toMatch(/:focus-visible\s*\{[^}]*outline: 3px solid var\(--focus-ring\)[^}]*outline-offset: 3px/);
   });
-  it('Inter is the only family, weights 400 to 700 only', () => {
+  it('the one glow recipe exists as a token', () => {
+    expect(css).toMatch(/--glow:\s*0 0 28px color-mix\(in srgb, var\(--brand\) 45%, transparent\)/);
+  });
+  it('Inter is the only text family, weights 400 to 700 only', () => {
     const fonts = readFileSync('src/styles/fonts.css', 'utf8');
     expect(fonts).not.toMatch(/font-weight:\s*(100|200|300|800|900)/);
     expect(css).toMatch(/--font-sans: 'Inter Variable'/);
@@ -45,39 +81,20 @@ describe('shape, type and focus rules (PRD 12.4, 12.5, 12.8)', () => {
   });
 });
 
-// [foreground, background, minimum ratio]. 4.5 text, 3 for icons and large text.
+// [foreground, background, minimum ratio]. 4.5 text, 3 for icons, large text and control borders.
 const pairs: [string, string, number][] = [
-  ['text', 'bg', 4.5],
-  ['text', 'surface', 4.5],
-  ['text', 'surface-2', 4.5],
-  ['text-muted', 'bg', 4.5],
-  ['text-muted', 'surface', 4.5],
-  ['text-muted', 'surface-2', 4.5],
-  ['on-brand', 'brand', 4.5],
-  ['brand', 'bg', 4.5],
-  ['brand', 'surface', 4.5],
-  ['on-solid', 'prop', 4.5],
-  ['on-solid', 'opp', 4.5],
-  ['on-solid', 'success', 4.5],
-  ['on-solid', 'danger', 4.5],
-  ['prop', 'surface', 4.5],
-  ['opp', 'surface', 4.5],
-  ['success', 'surface', 4.5],
-  ['danger', 'surface', 4.5],
-  ['on-amber', 'warning', 4.5],
-  ['on-amber', 'xp', 4.5],
-  ['warning', 'bg', 3],
-  ['xp', 'bg', 3],
+  ['ink', 'bg', 4.5], ['ink', 'surface', 4.5], ['ink', 'surface-raised', 4.5],
+  ['ink-muted', 'bg', 4.5], ['ink-muted', 'surface', 4.5], ['ink-muted', 'surface-raised', 4.5],
+  ['on-accent-red', 'accent-red', 4.5], ['on-accent-gold', 'accent-gold', 4.5],
+  ['brand-text', 'bg', 4.5], ['brand-text', 'surface', 4.5], ['brand-text', 'surface-raised', 4.5],
+  ['accent-gold', 'bg', 4.5], ['accent-gold', 'surface', 4.5], ['accent-gold', 'surface-raised', 4.5],
+  ['accent-red', 'bg', 3], ['accent-red', 'surface', 3],
+  ['border', 'bg', 3], ['border', 'surface', 3], ['border', 'surface-raised', 3],
+  ['focus-ring', 'bg', 3], ['focus-ring', 'surface', 3], ['focus-ring', 'surface-raised', 3],
+  ['on-prop', 'accent-gold', 4.5], ['on-opp', 'accent-red', 4.5], ['on-xp', 'accent-gold', 4.5],
 ];
-// Amber on a light page is only used as a fill with dark text, never as text.
-const lightSkip = new Set(['warning|bg', 'xp|bg']);
-
-describe.each([
-  ['light', light],
-  ['dark', dark],
-] as const)('%s theme contrast', (name, t) => {
+describe('contrast', () => {
   it.each(pairs)('%s on %s is at least %s', (fg, bg, min) => {
-    if (name === 'light' && lightSkip.has(`${fg}|${bg}`)) return;
     expect(t[fg], `missing token ${fg}`).toBeDefined();
     expect(contrast(t[fg], t[bg])).toBeGreaterThanOrEqual(min);
   });

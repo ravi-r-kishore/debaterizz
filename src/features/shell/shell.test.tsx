@@ -48,11 +48,9 @@ describe('app shell', () => {
     // The header and the home page both offer a Log in link.
     expect(screen.getAllByText('Log in').length).toBeGreaterThan(0);
   });
-  it('toggles the dark theme class and remembers it', () => {
+  it('has no theme switch (dark only)', () => {
     renderAt('/');
-    fireEvent.click(screen.getByText('Switch to dark theme'));
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(window.localStorage.getItem('dr-theme')).toBe('dark');
+    expect(screen.queryByRole('button', { name: /theme/i })).toBeNull();
   });
   it('opens and closes the slide-out menu', () => {
     renderAt('/');

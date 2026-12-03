@@ -24,13 +24,12 @@ const widths = [
   { label: s.widthFull, px: 0 },
 ] as const;
 
-/** Dev-only token and component gallery (PRD 12.11 rule 4): light, dark, 375 px and 1024 px. */
+/** Dev-only token and component gallery (PRD 12.11 rule 4): dark only, 375 px and 1024 px. */
 export function DesignPage() {
-  const [dark, setDark] = useState(false);
   const [width, setWidth] = useState<number>(0);
   const [pressed, setPressed] = useState(true);
   return (
-    <div className={dark ? 'dark' : ''}>
+    <div>
       <main className="min-h-screen bg-bg p-6 text-text">
         <div
           className="mx-auto max-w-page space-y-8"
@@ -38,7 +37,6 @@ export function DesignPage() {
         >
           <h1>{s.title}</h1>
           <div className="flex flex-wrap gap-3">
-            <Button onClick={() => setDark(!dark)}>{dark ? s.useLight : s.useDark}</Button>
             {widths.map((w) => (
               <Chip key={w.label} pressed={width === w.px} onToggle={() => setWidth(w.px)}>
                 {w.label}

@@ -11,12 +11,10 @@ async function violations(el: Element) {
 }
 
 describe('/design gallery', () => {
-  it('has no axe violations in light and dark', async () => {
+  it('has no axe violations and no theme switch', async () => {
     const { container } = render(<DesignPage />);
     expect(await violations(container)).toEqual([]);
-    fireEvent.click(screen.getByRole('button', { name: 'Use dark theme' }));
-    expect(container.querySelector('.dark')).not.toBeNull();
-    expect(await violations(container)).toEqual([]);
+    expect(screen.queryByRole('button', { name: /theme/i })).toBeNull();
   });
   it('shows all six statuses and both sides, each with a word', () => {
     const { container } = render(<DesignPage />);

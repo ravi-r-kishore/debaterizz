@@ -20,13 +20,13 @@ describe('web app manifest (PRD 12.10)', () => {
     expect(m.display).toBe('standalone');
     expect(m.orientation).toBe('any');
     expect(m.start_url).toBe('/');
-    expect(m.theme_color).toBe('#4f46e5'); // --brand
-    expect(m.background_color).toBe('#f8fafc'); // --bg
+    expect(m.theme_color).toBe('#ff3355'); // --brand
+    expect(m.background_color).toBe('#000000'); // --bg
   });
-  it('theme and background match the light tokens', () => {
+  it('theme and background match the tokens', () => {
     const css = read('src/styles/tokens.css');
     const m = manifest();
-    expect(css).toContain(`--brand: ${m.theme_color}`);
+    expect(css).toContain(`--accent-red: ${m.theme_color}`);
     expect(css).toContain(`--bg: ${m.background_color}`);
   });
   it('has 192 and 512 icons, including maskable, and the files are real PNGs of that size', () => {

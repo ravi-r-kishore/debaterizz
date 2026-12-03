@@ -1,50 +1,67 @@
-/* Design tokens: PRD 12.3 to 12.5. Never hard-code colours elsewhere. */
+/* Design tokens: docs/design/README.md section 2 (neon, dark only). Never hard-code colours elsewhere. */
 :root {
-  --brand: #4f46e5;
-  --on-brand: #ffffff;
-  --prop: #1d4ed8;
-  --opp: #c2410c;
-  --success: #15803d;
-  --warning: #f59e0b;
-  --danger: #b91c1c;
-  --xp: #f59e0b;
-  --on-solid: #ffffff;
-  --on-amber: #0f172a;
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --text-muted: #475569;
+  /* Surfaces and lines */
+  --bg: #000000;
+  --surface: #0c0d0f;
+  --surface-raised: #18191b;
+  --line: #2a2b30;
+  --border: #6b6e76;
+
+  /* Text */
+  --ink: #ffffff;
+  --ink-muted: #94979e;
+  --focus-ring: #ffffff;
+
+  /* The two neons */
+  --accent-red: #ff3355;
+  --on-accent-red: #000000;
+  --accent-gold: #ffc21a;
+  --on-accent-gold: #000000;
+  --brand-text: #ff5c70;
+
+  /* Roles */
+  --brand: var(--accent-red);
+  --on-brand: var(--on-accent-red);
+  --prop: var(--accent-gold);
+  --on-prop: #000000;
+  --opp: var(--accent-red);
+  --on-opp: #000000;
+  --xp: var(--accent-gold);
+  --on-xp: #000000;
+  --success: var(--accent-gold);
+  --danger: var(--accent-red);
+
+  /* Old names, kept so screens not yet restyled still work */
+  --text: var(--ink);
+  --text-muted: var(--ink-muted);
+  --surface-2: var(--surface-raised);
+  --warning: var(--accent-gold);
+  --on-solid: var(--on-accent-red);
+  --on-amber: var(--on-accent-gold);
 
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  --radius-input: 8px;
-  --radius-card: 12px;
-  --radius-panel: 16px;
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.06);
-  --shadow-modal: 0 12px 32px rgb(15 23 42 / 0.2);
-  color-scheme: light;
-}
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
 
-.dark {
-  --brand: #a5b4fc;
-  --on-brand: #0b1020;
-  --prop: #93c5fd;
-  --opp: #fdba74;
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --danger: #fca5a5;
-  --xp: #fbbf24;
-  --on-solid: #0b1020;
-  --on-amber: #0b1020;
-  --bg: #0b1020;
-  --surface: #121a30;
-  --surface-2: #1a2442;
-  --border: #26325a;
-  --text: #e2e8f0;
-  --text-muted: #94a3b8;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --radius-input: var(--radius-sm);
+  --radius-card: var(--radius-md);
+  --radius-panel: var(--radius-lg);
+
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-modal: 0 12px 32px rgb(0 0 0 / 0.6);
+  /* The one glow recipe (primary button, live dot, eyebrow square). */
+  --glow: 0 0 28px color-mix(in srgb, var(--brand) 45%, transparent);
+  --glow-dot: 0 0 10px var(--brand);
   color-scheme: dark;
 }
