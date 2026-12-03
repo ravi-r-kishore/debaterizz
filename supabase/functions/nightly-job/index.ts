@@ -22,6 +22,14 @@ Deno.serve(async (req) => {
     async run() {
       const { data, error } = await admin.rpc('nightly_run');
       if (error || !data) return null;
+      // T-090: remove photo files of deleted children (SQL cannot delete from Storage)
+      const { data: queued } = await admin.rpc('pending_storage_cleanup');
+      const done: number[] = [];
+      for (const q of (queued ?? []) as { id: number; bucket: string; path: string }[]) {
+        const { error: rmError } = await admin.storage.from(q.bucket).remove([q.path]);
+        if (!rmError) done.push(q.id);
+      }
+      if (done.length > 0) await admin.rpc('done_storage_cleanup', { p_ids: done });
       return data as { results_checked: number; streaks_saved: number };
     },
   });
