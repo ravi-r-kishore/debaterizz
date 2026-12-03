@@ -37,7 +37,7 @@ export function ReviewCard({ type, title, sentLabel, preview, isOwnItem = false,
   const off = busy || isOwnItem;
   const big = 'min-h-12 flex-1 rounded-full px-4 font-semibold disabled:opacity-50';
   return (
-    <article aria-label={title} className="space-y-3 rounded-input border border-border bg-surface p-4">
+    <article aria-label={title} className="space-y-3 rounded-card border border-border bg-surface p-4 shadow-card">
       <header>
         <p className="text-sm font-semibold text-muted">{s.typeLabels[type]}</p>
         <h3 className="text-lg font-bold">{title}</h3>

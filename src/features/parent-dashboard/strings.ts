@@ -9,6 +9,10 @@ export const parentStrings = {
   xpTitle: 'Points history',
   xpNote: 'Only points are shown here: what earned them and when.',
   exportButton: "Download my child's data",
+  switchNames: { photo: 'Profile photo', chat: 'Chat', leaderboard: 'Leaderboard' },
+  deleteConfirmButton: 'Yes, delete everything',
+  deleteTypeLabel: 'Type DELETE to confirm',
+  deleteCancel: 'Keep my child’s data',
   deleteButton: "Delete my child's data",
   deleteExplain:
     "This removes your child's login and everything we hold about them. It cannot be undone. Type DELETE to confirm.",

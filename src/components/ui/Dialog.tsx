@@ -52,6 +52,8 @@ export function ConfirmDialog({
   onConfirm,
   trigger,
   danger = true,
+  confirmDisabled = false,
+  extra,
 }: {
   title: string;
   body: string;
@@ -60,6 +62,8 @@ export function ConfirmDialog({
   onConfirm: () => void;
   trigger: ReactNode;
   danger?: boolean;
+  confirmDisabled?: boolean;
+  extra?: ReactNode;
 }) {
   return (
     <RadixDialog.Root>
@@ -74,12 +78,13 @@ export function ConfirmDialog({
           <p id="confirm-body" className="mt-2 text-muted">
             {body}
           </p>
+          {extra}
           <div className="mt-5 flex flex-wrap justify-end gap-3">
             <RadixDialog.Close asChild>
               <Button variant="secondary">{cancelLabel}</Button>
             </RadixDialog.Close>
             <RadixDialog.Close asChild>
-              <Button variant={danger ? 'danger' : 'primary'} onClick={onConfirm}>
+              <Button variant={danger ? 'danger' : 'primary'} disabled={confirmDisabled} onClick={onConfirm}>
                 {confirmLabel}
               </Button>
             </RadixDialog.Close>
