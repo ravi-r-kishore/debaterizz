@@ -37,9 +37,9 @@ export function FeedbackPage() {
   const q = useQuery({ queryKey: ['my-feedback'], queryFn: loadFeedback, retry: false });
   if (q.isError) {
     return (
-      <main>
+      <div>
         <p role="alert">{feedbackStrings.loadError}</p>
-      </main>
+      </div>
     );
   }
   return <Feedback items={q.data ?? []} />;

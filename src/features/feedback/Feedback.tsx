@@ -11,7 +11,7 @@ export type FeedbackItem = {
 
 export function Feedback({ items }: { items: FeedbackItem[] }) {
   return (
-    <main>
+    <div>
       <h1>{s.title}</h1>
       <p>{s.intro}</p>
       {items.length === 0 ? (
@@ -40,6 +40,6 @@ export function Feedback({ items }: { items: FeedbackItem[] }) {
           ))}
         </ul>
       )}
-    </main>
+    </div>
   );
 }

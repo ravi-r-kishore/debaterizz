@@ -93,56 +93,51 @@ export function LoginPage() {
           </button>
         ))}
       </div>
-      <form
-        id="login-panel"
-        role="tabpanel"
-        aria-labelledby={`tab-${tab}`}
-        onSubmit={onSubmit}
-        noValidate
-        className="space-y-4"
-      >
-        {tab === 'student' ? (
-          <>
-            <p className="text-muted">{s.studentHelp}</p>
+      <div id="login-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+        <form onSubmit={onSubmit} noValidate className="space-y-4">
+          {tab === 'student' ? (
+            <>
+              <p className="text-muted">{s.studentHelp}</p>
+              <Field
+                id="username"
+                label={s.username}
+                value={username}
+                onChange={setUsername}
+                error={errors.username}
+                autoComplete="username"
+              />
+            </>
+          ) : (
             <Field
-              id="username"
-              label={s.username}
-              value={username}
-              onChange={setUsername}
-              error={errors.username}
-              autoComplete="username"
+              id="email"
+              label={s.email}
+              type="email"
+              value={email}
+              onChange={setEmail}
+              error={errors.email}
+              autoComplete="email"
             />
-          </>
-        ) : (
+          )}
           <Field
-            id="email"
-            label={s.email}
-            type="email"
-            value={email}
-            onChange={setEmail}
-            error={errors.email}
-            autoComplete="email"
+            id="password"
+            label={s.password}
+            type="password"
+            value={password}
+            onChange={setPassword}
+            error={errors.password}
+            autoComplete="current-password"
           />
-        )}
-        <Field
-          id="password"
-          label={s.password}
-          type="password"
-          value={password}
-          onChange={setPassword}
-          error={errors.password}
-          autoComplete="current-password"
-        />
-        {captcha ? <p role="status">{s.captchaNeeded}</p> : null}
-        {formError ? (
-          <p role="alert" className="text-danger">
-            {formError}
-          </p>
-        ) : null}
-        <button type="submit" disabled={busy}>
-          {busy ? s.submitting : s.submit}
-        </button>
-      </form>
+          {captcha ? <p role="status">{s.captchaNeeded}</p> : null}
+          {formError ? (
+            <p role="alert" className="text-danger">
+              {formError}
+            </p>
+          ) : null}
+          <button type="submit" disabled={busy}>
+            {busy ? s.submitting : s.submit}
+          </button>
+        </form>
+      </div>
       {tab !== 'student' ? <Link to="/forgot-password">{s.forgot}</Link> : null}
       <p>
         <Link to="/signup">{s.noAccount}</Link>
