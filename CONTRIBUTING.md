@@ -26,6 +26,11 @@ See `docs/runbooks/dev-setup.md`. In short: Node 22, Docker Desktop, then `npm i
 4. Commit with the message `T-0xx: short summary` and tick the task in `PROGRESS.md` in the same commit.
 5. Open a pull request. A second person reads it. Anything touching accounts, consent, chat, photos or permissions needs the Operator or Deputy to review.
 
+## Browser checks
+- One time only: `npx playwright install chromium` (downloads a browser, about 150 MB).
+- `npm run e2e` starts the dev server with fake public values and runs the Playwright tests in `e2e/`.
+- `npm run lighthouse` builds the site and runs Lighthouse CI on it (needs Chrome). It fails below 85 for performance or 90 for accessibility. Reports go to `.lighthouseci/` (not committed).
+
 ## Style
 - TypeScript strict. Small files. One feature per folder under `src/features/`.
 - Plain, friendly words for ages 11 to 18. Sentence case. No shaming copy (not "You lost your streak").

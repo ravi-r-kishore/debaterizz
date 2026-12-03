@@ -172,7 +172,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-146 Login lockout tests (PRD criterion 9) (`npm run check` passes, 997 tests; `npm run db:test` passes, 1852 checks. Added to childLogin.test.ts: the whole 3-then-6 sequence with an in-memory failure log, not locked at 5, identical lock answer for a name that does not exist. Added to child_login.test.sql: 6 fresh failures reach the lock number, unlock when 16 minutes old, the 15-minute edge, and the log has only username and time columns. No code change was needed; the behaviour was already right. Not done: the 3, 6 and 15 are constants, not settings (CONFIRM items); no browser check)
 
 ### M15. Real-browser checks and live operations
-- [ ] T-150 Playwright and Lighthouse setup
+- [x] T-150 Playwright and Lighthouse setup (`npm run check` passes. Pinned @playwright/test 1.65.2 and @lhci/cli 0.16.1; playwright.config.ts runs the dev server with fake public values; e2e/smoke.spec.ts (home has one h1 and no sideways scroll at 375 px; /about and /login open) passes with `npm run e2e`; `npm run lighthouse` builds and runs Lighthouse CI on dist with minimums of 85 performance and 90 accessibility, and passed on the home page. Browser installed with `npx playwright install chromium`; documented in CONTRIBUTING.md. Also in this commit, left from an earlier session: the theme button moved into the slide-out menu on phones so the header fits at 375 px. Not done: only the home page is audited by Lighthouse; T-114 and T-151 can now start)
 - [ ] T-151 Browser checks for the PRD criteria
 - [ ] T-152 Scheduled jobs workflow
 - [ ] T-153 Split CI from deploy

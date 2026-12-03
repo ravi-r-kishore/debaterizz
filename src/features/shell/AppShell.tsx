@@ -73,9 +73,12 @@ export function AppShell({
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Button variant="secondary" onClick={toggle} className="px-4">
-              {theme === 'dark' ? s.themeToLight : s.themeToDark}
-            </Button>
+            {/* On phones the header has no room for this; the same button is in the slide-out menu. */}
+            <div className="hidden sm:block">
+              <Button variant="secondary" onClick={toggle} className="px-4">
+                {theme === 'dark' ? s.themeToLight : s.themeToDark}
+              </Button>
+            </div>
             {viewer === 'visitor' ? (
               <Link
                 to="/login"
@@ -124,6 +127,11 @@ export function AppShell({
                 {i.label}
               </NavLink>
             ))}
+            <div className="sm:hidden">
+              <Button variant="secondary" onClick={toggle} className="w-full">
+                {theme === 'dark' ? s.themeToLight : s.themeToDark}
+              </Button>
+            </div>
           </nav>
         ) : null}
       </header>

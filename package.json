@@ -15,6 +15,8 @@
     "format": "prettier --write .",
     "guards": "node tools/run-guards.mjs",
     "audit:high": "npm audit --audit-level=high",
+    "e2e": "playwright test",
+    "lighthouse": "npm run build && lhci autorun",
     "db:start": "npx supabase start",
     "db:reset": "npx supabase db reset",
     "db:test": "npx supabase test db",
@@ -36,6 +38,8 @@
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@fontsource-variable/inter": "^5.3.0",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.2",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^22.20.7",
     "@types/react": "^18.3.32",
