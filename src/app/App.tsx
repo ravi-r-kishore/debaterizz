@@ -22,6 +22,7 @@ import { BlogPage, BlogPostPage, WriteBlogPage } from '../features/blog/pages';
 import { ResourcesPage, ShareResourcePage } from '../features/resources/pages';
 import { DossierEditPage, MyDossiersPage } from '../features/dossier/pages';
 import { DossierLibraryPage, DossierReadPage } from '../features/dossier/readerPages';
+import { DebateDetailPage, DebatesPage } from '../features/debates/pages';
 import { ProposeMotionPage, TopicPage, TopicsPage } from '../features/topics/pages';
 
 const queryClient = new QueryClient();
@@ -62,7 +63,9 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="council/start" element={<CouncilStartPage />} />
           <Route path="council/handbook" element={<CouncilHandbookPage />} />
           <Route path="council/practice" element={<CouncilPracticePage />} />
-          {['debates', 'council/reports', 'council/codes'].map((p) => (
+          <Route path="debates" element={<DebatesPage />} />
+          <Route path="debates/:id" element={<DebateDetailPage />} />
+          {['council/reports', 'council/codes'].map((p) => (
             <Route key={p} path={p} element={<ComingSoonPage />} />
           ))}
           <Route path="*" element={<NotFoundPage />} />
