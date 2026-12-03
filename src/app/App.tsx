@@ -18,6 +18,7 @@ import {
 } from '../features/public/pages';
 
 import { CouncilDecisionsPage, CouncilGate, CouncilHandbookPage, CouncilTodayPage, CouncilPracticePage, CouncilStartPage } from '../features/council/pages';
+import { OperatorAccessLogPage, OperatorKeysPage, OperatorTodayPage } from '../features/operator/pages';
 import { QueuePage } from '../features/review/QueuePage';
 import { BlogPage, BlogPostPage, WriteBlogPage } from '../features/blog/pages';
 import { ResourcesPage, ShareResourcePage } from '../features/resources/pages';
@@ -67,7 +68,20 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="council/practice" element={<CouncilPracticePage />} />
           <Route path="debates" element={<DebatesPage />} />
           <Route path="debates/:id" element={<DebateDetailPage />} />
-          {['council/reports', 'council/codes'].map((p) => (
+          <Route path="operator" element={<OperatorTodayPage />} />
+          <Route path="operator/keys" element={<OperatorKeysPage />} />
+          <Route path="operator/access-log" element={<OperatorAccessLogPage />} />
+          {[
+            'council/reports',
+            'council/codes',
+            'operator/accounts',
+            'operator/concerns',
+            'operator/hidden',
+            'operator/requests',
+            'operator/mentors',
+            'operator/reports',
+            'operator/council',
+          ].map((p) => (
             <Route key={p} path={p} element={<ComingSoonPage />} />
           ))}
           <Route path="*" element={<NotFoundPage />} />
