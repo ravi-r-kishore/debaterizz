@@ -1,7 +1,10 @@
 import { StrictMode, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
+import { registerServiceWorker } from './features/pwa/register';
 import './styles/index.css';
+
+registerServiceWorker();
 
 // The token gallery exists only in dev builds; the import is removed from production.
 const DesignPage = import.meta.env.DEV
