@@ -10,6 +10,10 @@ export const shellStrings = {
   footerLabel: 'Footer',
   loadingPage: 'Loading the page…',
   footerNote: 'A free, student-run debating portal.',
+  // Change both together when the site's text or rules change.
+  lastUpdated: 'Last updated: 3 December 2026',
+  lastUpdatedIso: '2026-12-03',
+  reportProblem: { to: '/contact', label: 'Report a problem' },
   footerLinks: [
     { to: '/about', label: 'About' },
     { to: '/how-it-works', label: 'How it works' },

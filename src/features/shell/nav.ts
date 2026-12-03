@@ -23,6 +23,19 @@ export function menuItems(role: ShellRole): NavItem[] {
   return items;
 }
 
+/** The Council or Operator area link. It sits in the account area so the top bar keeps 5 links. */
+export function adminLink(role: ShellRole): NavItem | null {
+  if (role === 'operator') return { to: '/operator', label: s.nav.operator };
+  if (role === 'council') return { to: '/council', label: s.nav.council };
+  return null;
+}
+
+/** Top bar links on wide screens: at most 5 (PRD 12.5). The slide-out menu keeps every link. */
+export function topBarItems(role: ShellRole): NavItem[] {
+  const admin = adminLink(role);
+  return menuItems(role).filter((i) => i.to !== admin?.to);
+}
+
 /** Bottom tab bar for logged-in phones only: Home, Debates, Topics, Me; Queue for council. */
 export function tabItems(role: ShellRole): NavItem[] {
   return role === 'visitor' ? [] : menuItems(role);

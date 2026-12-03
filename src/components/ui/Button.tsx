@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes } from 'react';
+import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { Spinner } from './Spinner';
 import { uiStrings as s } from './strings';
 
@@ -15,17 +15,21 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /** One primary button per screen. Pill shape, 44 px target, spinner while loading. */
-export function Button({
-  variant = 'primary',
-  loading = false,
-  className = '',
-  children,
-  disabled,
-  type = 'button',
-  ...rest
-}: ButtonProps) {
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  {
+    variant = 'primary',
+    loading = false,
+    className = '',
+    children,
+    disabled,
+    type = 'button',
+    ...rest
+  },
+  ref,
+) {
   return (
     <button
+      ref={ref}
       type={type}
       {...rest}
       disabled={disabled || loading}
@@ -36,4 +40,4 @@ export function Button({
       {children}
     </button>
   );
-}
+});

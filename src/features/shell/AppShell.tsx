@@ -1,6 +1,7 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { menuItems, tabItems, type ShellRole } from './nav';
+import { adminLink, menuItems, tabItems, topBarItems, type ShellRole } from './nav';
+import { Button } from '../../components/ui';
 import { shellStrings as s } from './strings';
 import { applyTheme, initialTheme, type Theme } from './theme';
 import { ToastProvider } from './Toast';
@@ -32,7 +33,21 @@ export function AppShell({
 
   // The menu closes by itself when the page changes.
   const menuOpen = openAt === pathname;
+  // Escape closes the slide-out menu and puts focus back on its button.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpenAt(null);
+      menuButton.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
   const items = menuItems(viewer);
+  const topItems = topBarItems(viewer);
+  const admin = adminLink(viewer);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const tabs = tabItems(viewer);
   const toggle = () => setTheme(theme === 'dark' ? 'light' : 'dark');
 
@@ -50,20 +65,16 @@ export function AppShell({
             <Logo />
           </Link>
           <nav aria-label={s.mainNav} className="hidden items-center gap-1 lg:flex">
-            {items.map((i) => (
+            {topItems.map((i) => (
               <NavLink key={i.to} to={i.to} end={i.to === '/'} className={linkClass}>
                 {i.label}
               </NavLink>
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={toggle}
-              className="min-h-11 rounded-full border border-border px-4 font-semibold"
-            >
+            <Button variant="secondary" onClick={toggle} className="px-4">
               {theme === 'dark' ? s.themeToLight : s.themeToDark}
-            </button>
+            </Button>
             {viewer === 'visitor' ? (
               <Link
                 to="/login"
@@ -79,24 +90,26 @@ export function AppShell({
                 <span className="rounded-full bg-surface-2 px-2 py-1 text-sm">
                   {s.roles[viewer]}
                 </span>
-                <button
-                  type="button"
-                  onClick={account?.onLogOut}
-                  className="min-h-11 rounded-full border border-border px-4 font-semibold"
-                >
+                {admin ? (
+                  <NavLink to={admin.to} className={`${linkClass} hidden lg:inline-flex`}>
+                    {admin.label}
+                  </NavLink>
+                ) : null}
+                <Button variant="secondary" onClick={account?.onLogOut} className="px-4">
                   {s.logOut}
-                </button>
+                </Button>
               </div>
             )}
-            <button
-              type="button"
+            <Button
+              ref={menuButton}
+              variant="secondary"
               aria-expanded={menuOpen}
               aria-controls="slide-menu"
               onClick={() => setOpenAt(menuOpen ? null : pathname)}
-              className="min-h-11 rounded-full border border-border px-4 font-semibold lg:hidden"
+              className="px-4 lg:hidden"
             >
               {menuOpen ? s.closeMenu : s.openMenu}
-            </button>
+            </Button>
           </div>
         </div>
         {menuOpen ? (
@@ -129,12 +142,15 @@ export function AppShell({
         <div className="mx-auto max-w-page space-y-2">
           <p>{s.footerNote}</p>
           <ul className="flex flex-wrap gap-x-4 gap-y-1">
-            {s.footerLinks.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to}>{l.label}</Link>
+            {[...s.footerLinks, s.reportProblem].map((l) => (
+              <li key={l.label}>
+                <Link to={l.to} className="inline-flex min-h-11 items-center underline">
+                  {l.label}
+                </Link>
               </li>
             ))}
           </ul>
+          <p className="text-sm">{s.lastUpdated}</p>
         </div>
       </footer>
       {tabs.length > 0 ? (
