@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Card, Chip } from '../../components/ui';
+import { ReportButton } from '../reports/ReportButton';
 import {
   FORMATS,
   LEVELS,
@@ -134,6 +135,7 @@ export function ResourceLibrary({ items, total, filters, topics, onChange }: Res
                   <td className="p-2">{r.topic ?? ''}</td>
                   <td className="p-2">
                     <ExternalLink url={r.url} title={r.title} />
+                    <ReportButton type="resource" id={r.id} label={`Report ${r.title}`} />
                   </td>
                 </tr>
               ))}
@@ -149,6 +151,9 @@ export function ResourceLibrary({ items, total, filters, topics, onChange }: Res
                   </p>
                   {r.description ? <p>{r.description}</p> : null}
                   <ExternalLink url={r.url} title={r.title} />
+                  <div>
+                    <ReportButton type="resource" id={r.id} label={`Report ${r.title}`} />
+                  </div>
                 </Card>
               </li>
             ))}

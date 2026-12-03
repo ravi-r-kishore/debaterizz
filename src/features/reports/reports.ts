@@ -12,6 +12,10 @@ export const reportStrings = {
   title: 'Tell us what is wrong',
   noteLabel: 'Anything else we should know? (optional)',
   send: 'Send report',
+  reportedButton: 'Reported',
+  normalGroup: 'What is the problem?',
+  seriousGroup: 'Something more serious',
+  cancel: 'Cancel',
   categories: {
     rude: 'It is unkind or rude',
     spam: 'It is spam or an advert',
@@ -38,6 +42,9 @@ export type ReportCategory = keyof typeof reportStrings.categories;
 export type ReportResult = keyof typeof reportStrings.results;
 
 export const categoryOrder = Object.keys(reportStrings.categories) as ReportCategory[];
+/** The first four are everyday; the rest go straight to the Operator. */
+export const everydayCategories = categoryOrder.slice(0, 4);
+export const seriousCategories = categoryOrder.slice(4);
 
 export async function submitReport(
   db: Db,

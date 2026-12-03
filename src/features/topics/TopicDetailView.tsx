@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/ui';
+import { ReportButton } from '../reports/ReportButton';
 import { safeSourceUrl, type TopicDetail, type TopicPoint } from './topics';
 import { topicStrings as s } from './strings';
 
@@ -97,6 +98,9 @@ export function TopicDetailView({ topic, children }: { topic: TopicDetail; child
       </nav>
       <h1>{topic.text}</h1>
       {children}
+      <div>
+        <ReportButton type="motion" id={topic.id} label="Report this motion" />
+      </div>
       <section aria-labelledby="topic-context" className="space-y-2">
         <h2 id="topic-context">{s.context}</h2>
         {topic.context ? (

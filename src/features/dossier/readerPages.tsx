@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ErrorState } from '../shell/States';
+import { ReportButton } from '../reports/ReportButton';
 import { DossierView } from './DossierView';
 import { LibraryView } from './LibraryView';
 import { ReaderTools } from './ReaderTools';
@@ -53,6 +54,9 @@ export function DossierReadPage() {
   return (
     <div className="space-y-6">
       <DossierView motion={d.motion} body={d.body} authorName={null} facultyVerified={d.verified} />
+      <div className="mx-auto max-w-[720px]">
+        <ReportButton type="dossier" id={d.id} label="Report this dossier" />
+      </div>
       <ReaderTools body={d.body} onReport={(url) => reportBrokenLink(d.id, url)} />
     </div>
   );

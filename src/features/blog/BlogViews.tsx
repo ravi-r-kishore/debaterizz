@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Markdown } from '../public/markdown';
+import { ReportButton } from '../reports/ReportButton';
 import {
   BODY_MAX,
   TITLE_MAX,
@@ -78,6 +79,7 @@ export function BlogPostView({ post }: { post: BlogPost }) {
         {post.publishedAt ? ` · ${fmt(post.publishedAt)}` : ''}
       </p>
       <Markdown source={post.body} />
+      <ReportButton type="blog_post" id={post.id} label="Report this post" />
     </article>
   );
 }

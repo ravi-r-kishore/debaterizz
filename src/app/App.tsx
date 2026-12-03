@@ -21,6 +21,8 @@ const SetPasswordPage = lazyPage(
   () => import('../features/auth/setPasswordPage'),
   'SetPasswordPage',
 );
+const CouncilReportsPage = lazyPage(() => import('../features/reports/pages'), 'CouncilReportsPage');
+const OperatorReportsPage = lazyPage(() => import('../features/reports/pages'), 'OperatorReportsPage');
 const AdminGuard = lazyPage(() => import('../features/admin-access/pages'), 'AdminGuard');
 const EnrolAuthenticatorPage = lazyPage(
   () => import('../features/admin-access/pages'),
@@ -146,15 +148,15 @@ export function AppRoutes({
             <Route path="operator" element={<OperatorTodayPage />} />
             <Route path="operator/keys" element={<OperatorKeysPage />} />
             <Route path="operator/access-log" element={<OperatorAccessLogPage />} />
+            <Route path="council/reports" element={<CouncilReportsPage />} />
+            <Route path="operator/reports" element={<OperatorReportsPage />} />
             {[
-              'council/reports',
               'council/codes',
               'operator/accounts',
               'operator/concerns',
               'operator/hidden',
               'operator/requests',
               'operator/mentors',
-              'operator/reports',
               'operator/council',
             ].map((p) => (
               <Route key={p} path={p} element={<ComingSoonPage />} />
