@@ -14,6 +14,7 @@
     "test": "vitest run --silent",
     "format": "prettier --write .",
     "guards": "node tools/run-guards.mjs",
+    "audit:high": "npm audit --audit-level=high",
     "db:start": "npx supabase start",
     "db:reset": "npx supabase db reset",
     "db:test": "npx supabase test db",
