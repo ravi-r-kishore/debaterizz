@@ -97,7 +97,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-073 "My feedback" page (pgTAP my_feedback.test.sql, 1278 checks across the suite, `npm run check` passes: a speaker sees only their own scores and notes, only after publishing; none for other speakers, non-speakers or anon. Page at /me/feedback reads through row-level security. Not done here: a dashboard link, and the parent view (T-090))
 
 ### M8. Engagement
-- [ ] T-080 XP engine
+- [x] T-080 XP engine (database side only; migration 55 and pgTAP pass, 1291 checks across the suite, tests first. Done: XP values come from settings (T-040/T-072) and debate XP is idempotent via the unique index; Weekly Champion (higher average judge total per team, tie gives none) and Audience Favourite (best average of 3 or more raters, tie gives none) awarded on publish once only; badge_gallery() lists earned and locked badges for the signed-in person. Not done here: the badge gallery screen and BadgeTile, XP for signup, approved motion and approved dossier (xp_signup, xp_motion, xp_dossier settings exist but nothing awards them yet; they need hooks in the sign-up and review_decide paths), the leaderboard)
 - [ ] T-081 Weekly streak with the flame icon, a one-tap "exam week" freeze, and no loss...
 - [ ] T-082 Nightly job (Edge Function on a schedule)
 
