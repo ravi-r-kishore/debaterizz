@@ -254,7 +254,7 @@ select is(tests.n($q$update public.dossiers set status = 'approved', approved_by
   1, 'c1 can approve a student dossier');
 select is((select count(*)::int from public.scores), 3, 'c1 sees all scores');
 select is((select count(*)::int from public.results), 2, 'c1 sees unpublished results');
-select lives_ok($$insert into public.debates (starts_at, meet_link) values (now() + interval '7 days', 'https://meet.example.invalid/new')$$, 'c1 can schedule a debate');
+select lives_ok($$insert into public.debates (starts_at, meet_link) values (now() + interval '7 days', 'https://meet.google.com/new-test-abc')$$, 'c1 can schedule a debate');
 select is(public.get_meet_link('30000000-0000-0000-0000-000000000001'), 'https://meet.example.invalid/one', 'c1 gets the meet link');
 select is((select count(*)::int from public.chat_messages), 3, 'c1 sees blocked chat too');
 select is(tests.n($q$update public.chat_messages set blocked = true where text = 'fake hello'$q$),

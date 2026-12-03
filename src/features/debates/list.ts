@@ -85,3 +85,8 @@ export async function loadMyRole(): Promise<string | null> {
   const { data } = await db.from('profiles').select('role').eq('id', u.user.id).maybeSingle();
   return (data?.role as string | undefined) ?? null;
 }
+
+export async function loadMyId(): Promise<string | null> {
+  const { data } = await getSupabase().auth.getUser();
+  return data.user?.id ?? null;
+}

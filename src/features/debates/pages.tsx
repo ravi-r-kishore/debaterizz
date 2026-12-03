@@ -4,7 +4,9 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { getSupabase } from '../../lib/supabase';
 import { EmptyState, ErrorState } from '../shell/States';
 import { DebateDetail, DebateList } from './DebateViews';
-import { filterFromParams, loadDebate, loadDebates, loadMyRole, loadMySignup, loadRoster, pageFromParams } from './list';
+import { MeetPanel } from './MeetPanel';
+import { getMeetLink, meetStrings, saveMeetLink } from './meet';
+import { filterFromParams, loadDebate, loadDebates, loadMyId, loadMyRole, loadMySignup, loadRoster, pageFromParams } from './list';
 import { listStrings as s } from './listStrings';
 import { applyToDebate, rosterStrings, withdrawSignup, type ApplyKind, type Side } from './roster';
 
@@ -30,10 +32,15 @@ export function DebateDetailPage() {
   const qc = useQueryClient();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [meetMessage, setMeetMessage] = useState<string | null>(null);
   const debate = useQuery({ queryKey: ['debate', id], queryFn: () => loadDebate(id), retry: false });
   const roster = useQuery({ queryKey: ['roster', id], queryFn: () => loadRoster(id), retry: false });
   const mine = useQuery({ queryKey: ['my-signup', id], queryFn: () => loadMySignup(id), retry: false });
   const role = useQuery({ queryKey: ['my-role'], queryFn: loadMyRole, retry: false });
+
+  const link = useQuery({ queryKey: ['meet-link', id], queryFn: () => getMeetLink(id), retry: false });
+  const meId = useQuery({ queryKey: ['my-id'], queryFn: loadMyId, retry: false });
+  const canEdit = role.data === 'council' || (roster.data ?? []).some((e) => e.role === 'moderator' && e.user_id === meId.data);
 
   if (debate.isError || roster.isError) return <ErrorState onRetry={() => void debate.refetch()} />;
   if (debate.isSuccess && !debate.data) return <EmptyState title={s.notFound} />;
@@ -46,16 +53,26 @@ export function DebateDetailPage() {
     await Promise.all([qc.invalidateQueries({ queryKey: ['my-signup', id] }), qc.invalidateQueries({ queryKey: ['roster', id] })]);
     setBusy(false);
   };
+  const live = debate.data.status !== 'finished' && debate.data.status !== 'cancelled';
+  const saveLink = async (link: string | null) => {
+    const r = await saveMeetLink(id, link);
+    setMeetMessage(r === 'ok' ? (link ? meetStrings.saved : meetStrings.cleared) : meetStrings[r]);
+    await qc.invalidateQueries({ queryKey: ['meet-link', id] });
+  };
   return (
-    <DebateDetail
-      debate={debate.data}
-      roster={roster.data ?? []}
-      mine={mine.data ?? null}
-      viewerRole={role.data ?? null}
-      busy={busy}
-      message={message}
-      onApply={(kind: ApplyKind, side: Side | null) => void run(() => applyToDebate(getSupabase(), id, kind, side))}
-      onWithdraw={() => void run(() => withdrawSignup(getSupabase(), id))}
-    />
+    <div className="space-y-6">
+      <DebateDetail
+        debate={debate.data}
+        roster={roster.data ?? []}
+        mine={mine.data ?? null}
+        viewerRole={role.data ?? null}
+        busy={busy}
+        message={message}
+        onApply={(kind: ApplyKind, side: Side | null) => void run(() => applyToDebate(getSupabase(), id, kind, side))}
+        onWithdraw={() => void run(() => withdrawSignup(getSupabase(), id))}
+      />
+      {/* The server returns the link only to rostered users and council; everyone else gets null and no panel. */}
+      {link.data || canEdit ? <MeetPanel link={link.data ?? null} canEdit={canEdit && live} message={meetMessage} onSave={(l) => void saveLink(l)} /> : null}
+    </div>
   );
 }
