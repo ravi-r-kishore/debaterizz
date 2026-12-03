@@ -120,13 +120,11 @@ export function linksIn(md: string): string[] {
 /** "Report a broken link" goes into the same reports table the council already reads. */
 export async function reportBrokenLink(dossierId: string, url: string): Promise<void> {
   const sb = getSupabase();
-  const { data } = await sb.auth.getUser();
-  if (!data.user) throw new Error('not signed in');
-  const { error } = await sb.from('reports').insert({
-    item_type: 'dossier_link',
-    item_id: dossierId,
-    reporter_id: data.user.id,
-    reason: `Broken link: ${url}`.slice(0, 500),
+  const { error } = await sb.rpc('submit_report', {
+    p_type: 'dossier_link',
+    p_id: dossierId,
+    p_category: 'other',
+    p_reason: `Broken link: ${url}`.slice(0, 500),
   });
   if (error) throw error;
 }

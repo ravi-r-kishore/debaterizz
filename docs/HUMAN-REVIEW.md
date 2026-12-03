@@ -73,3 +73,4 @@ Claude Code adds one line per security-critical file: `path: what to check`. An 
 - [ ] supabase/functions/nightly-job/index.ts: constant-time secret check before any database call.
 - [ ] supabase/migrations/20260101000058_parent_dashboard.sql: parent_export_child and parent_delete_child check parent_owns_child first; confirm the export covers every table that holds a child's rows and names no other person; confirm delete leaves no child data (also check any table added later).
 - [ ] src/features/parent-dashboard/api.ts: delete never calls the server without the exact word DELETE.
+- [ ] supabase/migrations/20260101000059_report_button.sql: submit_report is the only way to insert a report; check the item-live rules, the own-item and one-per-person checks, the 10-an-hour limit, the auto hide (never below 2 people) and that operator read access does not give operator write access to reports.

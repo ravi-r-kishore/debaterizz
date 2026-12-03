@@ -186,7 +186,7 @@ select is((select count(*)::int from public.xp_events), 2, 's1 sees own XP (fixt
 select throws_ok($$insert into public.xp_events (user_id, kind, points) values (tests.u('a1'), 'cheat', 999)$$, '42501', null, 's1 cannot award own XP');
 select is((select count(*)::int from public.user_badges), 1, 's1 sees own badges');
 select lives_ok($$insert into public.topic_votes (motion_id, user_id) values ('10000000-0000-0000-0000-000000000001', tests.u('a1'))$$, 's1 can vote for a topic');
-select lives_ok($$insert into public.reports (item_type, item_id, reporter_id, reason) values ('motion', '10000000-0000-0000-0000-000000000003', tests.u('a1'), 'fake')$$, 's1 can report an item');
+select lives_ok($$select public.submit_report('dossier', '20000000-0000-0000-0000-000000000001', 'other', 'fake')$$, 's1 can report a published item (T-091: reports go through submit_report; direct inserts are closed)');
 select is((select count(*)::int from public.reports), 1, 's1 sees own report');
 select is((select count(*)::int from public.audit_log), 0, 's1 sees no audit log');
 select is((select count(*)::int from public.metrics_daily), 0, 's1 sees no metrics');
