@@ -10,7 +10,8 @@ export function adminRouteDecision(
   need: 'council' | 'operator' = 'council',
 ): AdminDecision {
   if (!role) return 'sign_in';
-  const allowed = need === 'operator' ? role === 'operator' : role === 'council' || role === 'operator';
+  const allowed =
+    need === 'operator' ? role === 'operator' : role === 'council' || role === 'operator';
   if (!allowed) return 'forbidden';
   return aal === 'aal2' ? 'allow' : 'enrol_authenticator';
 }

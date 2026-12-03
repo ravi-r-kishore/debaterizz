@@ -18,6 +18,15 @@ const SetPasswordPage = lazyPage(
   () => import('../features/auth/setPasswordPage'),
   'SetPasswordPage',
 );
+const AdminGuard = lazyPage(() => import('../features/admin-access/pages'), 'AdminGuard');
+const EnrolAuthenticatorPage = lazyPage(
+  () => import('../features/admin-access/pages'),
+  'EnrolAuthenticatorPage',
+);
+const VerifyAuthenticatorPage = lazyPage(
+  () => import('../features/admin-access/pages'),
+  'VerifyAuthenticatorPage',
+);
 const SignupPage = lazyPage(() => import('../features/auth/pages'), 'SignupPage');
 const AboutPage = lazyPage(() => import('../features/public/pages'), 'AboutPage');
 const ConductPage = lazyPage(() => import('../features/public/pages'), 'ConductPage');
@@ -110,32 +119,37 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="dossiers/:id" element={<DossierReadPage />} />
           <Route path="dossiers/mine" element={<MyDossiersPage />} />
           <Route path="dossiers/:id/edit" element={<DossierEditPage />} />
-          <Route path="queue" element={<GatedQueuePage />} />
-          <Route path="council" element={<CouncilTodayPage />} />
-          <Route path="council/decisions" element={<CouncilDecisionsPage />} />
-          <Route path="council/start" element={<CouncilStartPage />} />
-          <Route path="council/handbook" element={<CouncilHandbookPage />} />
-          <Route path="council/practice" element={<CouncilPracticePage />} />
           <Route path="debates" element={<DebatesPage />} />
           <Route path="debates/:id" element={<DebateDetailPage />} />
-          <Route path="council/settings" element={<CouncilSettingsPage />} />
           <Route path="insights" element={<GatedInsightsPage />} />
-          <Route path="operator" element={<OperatorTodayPage />} />
-          <Route path="operator/keys" element={<OperatorKeysPage />} />
-          <Route path="operator/access-log" element={<OperatorAccessLogPage />} />
-          {[
-            'council/reports',
-            'council/codes',
-            'operator/accounts',
-            'operator/concerns',
-            'operator/hidden',
-            'operator/requests',
-            'operator/mentors',
-            'operator/reports',
-            'operator/council',
-          ].map((p) => (
-            <Route key={p} path={p} element={<ComingSoonPage />} />
-          ))}
+          <Route path="enrol-authenticator" element={<EnrolAuthenticatorPage />} />
+          <Route path="verify-authenticator" element={<VerifyAuthenticatorPage />} />
+          {/* Admin areas: an admin below aal2 is sent to enrol or verify the authenticator first. */}
+          <Route element={<AdminGuard />}>
+            <Route path="queue" element={<GatedQueuePage />} />
+            <Route path="council" element={<CouncilTodayPage />} />
+            <Route path="council/decisions" element={<CouncilDecisionsPage />} />
+            <Route path="council/start" element={<CouncilStartPage />} />
+            <Route path="council/handbook" element={<CouncilHandbookPage />} />
+            <Route path="council/practice" element={<CouncilPracticePage />} />
+            <Route path="council/settings" element={<CouncilSettingsPage />} />
+            <Route path="operator" element={<OperatorTodayPage />} />
+            <Route path="operator/keys" element={<OperatorKeysPage />} />
+            <Route path="operator/access-log" element={<OperatorAccessLogPage />} />
+            {[
+              'council/reports',
+              'council/codes',
+              'operator/accounts',
+              'operator/concerns',
+              'operator/hidden',
+              'operator/requests',
+              'operator/mentors',
+              'operator/reports',
+              'operator/council',
+            ].map((p) => (
+              <Route key={p} path={p} element={<ComingSoonPage />} />
+            ))}
+          </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

@@ -33,12 +33,10 @@ describe('studentLogin', () => {
     const setSession = vi.fn().mockResolvedValue({ error: null });
     const db = {
       functions: {
-        invoke: vi
-          .fn()
-          .mockResolvedValue({
-            data: { session: { access_token: 'a', refresh_token: 'r' } },
-            error: null,
-          }),
+        invoke: vi.fn().mockResolvedValue({
+          data: { session: { access_token: 'a', refresh_token: 'r' } },
+          error: null,
+        }),
       },
       auth: { setSession },
     } as unknown as SupabaseClient;
