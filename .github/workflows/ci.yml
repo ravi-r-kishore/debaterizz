@@ -1,5 +1,7 @@
-name: check
+name: ci
+# Runs the full check on every push and pull request. Needs nothing private.
 on:
+  push:
   pull_request:
 permissions:
   contents: read

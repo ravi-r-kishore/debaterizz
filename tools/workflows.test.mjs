@@ -4,17 +4,21 @@ import { describe, expect, it } from 'vitest';
 const read = (f) => readFileSync(`.github/workflows/${f}`, 'utf8');
 
 describe('workflows', () => {
-  it('check runs npm run check on pull requests', () => {
-    const y = read('check.yml');
-    expect(y).toMatch(/on:\s*\n\s*pull_request:/);
+  it('ci runs npm run check on every push and pull request, with no secrets', () => {
+    const y = read('ci.yml');
+    expect(y).toMatch(/^name: ci$/m);
+    expect(y).toMatch(/on:\s*\n\s*push:\s*\n\s*pull_request:/);
     expect(y).toContain('npm run check');
-    expect(y).not.toContain('secrets.');
+    expect(y).not.toContain('secrets');
+    expect(y).not.toContain('pages deploy');
   });
-  it('deploy runs only on pushes to main, after the check', () => {
+  it('deploy is optional, runs only on pushes to main and never runs the check', () => {
     const y = read('deploy.yml');
     expect(y).toMatch(/push:\s*\n\s*branches: \[main\]/);
     expect(y).not.toContain('pull_request');
-    expect(y.indexOf('npm run check')).toBeLessThan(y.indexOf('pages deploy'));
+    expect(y).toContain('pages deploy');
+    expect(y).toContain("CLOUDFLARE_API_TOKEN != ''");
+    expect(y).toContain('continue-on-error: true');
   });
   it('schedule posts to both functions with the secret header and never prints it', () => {
     const y = read('schedule.yml');
@@ -37,7 +41,7 @@ describe('workflows', () => {
     expect(d).toContain('SUPABASE_FUNCTIONS_URL');
   });
   it('uses read-only permissions and no hard-coded tokens', () => {
-    for (const f of ['check.yml', 'deploy.yml']) {
+    for (const f of ['ci.yml', 'deploy.yml']) {
       const y = read(f);
       expect(y).toContain('contents: read');
       expect(y).not.toMatch(/token:\s*[A-Za-z0-9_-]{20,}/i);

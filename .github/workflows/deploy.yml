@@ -1,6 +1,8 @@
 name: deploy
-# Runs only on pushes to main. Needs repository secrets CLOUDFLARE_API_TOKEN and
+# Optional Cloudflare direct upload, on pushes to main. Cloudflare Pages already builds from
+# Git, so this is a second route. Needs repository secrets CLOUDFLARE_API_TOKEN and
 # CLOUDFLARE_ACCOUNT_ID (HUMAN-TODO H-1). Without them the deploy step is skipped.
+# The check lives in ci.yml; a failure here never marks CI as failed.
 on:
   push:
     branches: [main]
@@ -9,17 +11,26 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    continue-on-error: true
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
       - uses: actions/setup-node@v4
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run check
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+      - run: npm run build
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
       - name: Deploy to Cloudflare Pages
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
         run: npx --yes wrangler@4 pages deploy dist --project-name=debaterizz --branch=main
