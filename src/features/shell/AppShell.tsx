@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
+import { ErrorBoundary } from './ErrorBoundary';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { adminLink, menuItems, tabItems, topBarItems, type ShellRole } from './nav';
 import { Button } from '../../components/ui';
@@ -131,9 +132,11 @@ export function AppShell({
         tabIndex={-1}
         className="mx-auto min-h-[60vh] max-w-page px-4 py-6 pb-24 lg:pb-6"
       >
-        <Suspense fallback={<p role="status">{s.loadingPage}</p>}>
-          <Outlet />
-        </Suspense>
+        <ErrorBoundary>
+          <Suspense fallback={<p role="status">{s.loadingPage}</p>}>
+            <Outlet />
+          </Suspense>
+        </ErrorBoundary>
       </main>
       <footer
         aria-label={s.footerLabel}

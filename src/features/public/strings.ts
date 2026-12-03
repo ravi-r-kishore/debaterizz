@@ -76,6 +76,7 @@ export const publicStrings = {
   legal: {
     draftBanner: 'DRAFT, needs review. This text is a placeholder and is not final.',
     lastUpdated: 'Last updated',
+    tocLabel: 'On this page',
     draftDate: 'not yet approved',
   },
 } as const;

@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { getSupabase } from '../../lib/supabase';
-import { Markdown } from './markdown';
+import { Markdown, headingsOf } from './markdown';
 import { publicStrings as s } from './strings';
 import { sendContact, validateContact, type ContactErrors } from './contact';
 import termsMd from '../../../docs/legal/terms.md?raw';
@@ -10,7 +10,7 @@ import conductMd from '../../../docs/legal/code-of-conduct.md?raw';
 
 export function AboutPage() {
   return (
-    <div className="space-y-3">
+    <div className="mx-auto max-w-reading space-y-3">
       <h1>{s.about.title}</h1>
       {s.about.body.map((t) => (
         <p key={t}>{t}</p>
@@ -21,7 +21,7 @@ export function AboutPage() {
 
 export function HowItWorksPage() {
   return (
-    <div className="space-y-3">
+    <div className="mx-auto max-w-reading space-y-3">
       <h1>{s.howItWorks.title}</h1>
       <ol className="list-decimal space-y-2 pl-6">
         {s.howItWorks.steps.map((t) => (
@@ -34,7 +34,7 @@ export function HowItWorksPage() {
 
 export function HelpPage() {
   return (
-    <div className="space-y-4">
+    <div className="mx-auto max-w-reading space-y-4">
       <h1>{s.help.title}</h1>
       <p>{s.help.childline}</p>
       <h2>{s.help.reportTitle}</h2>
@@ -100,7 +100,7 @@ export function ContactPage() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto max-w-reading space-y-4">
       <h1>{c.title}</h1>
       <p className="text-muted">{c.intro}</p>
       <form onSubmit={onSubmit} noValidate className="space-y-4">
@@ -122,14 +122,32 @@ export function ContactPage() {
 
 function LegalPage({ title, source }: { title: string; source: string }) {
   return (
-    <div className="space-y-4">
+    <div className="mx-auto max-w-reading space-y-4">
       <h1>{title}</h1>
-      <p role="note" className="border border-current p-3 font-bold">
+      <p role="note" className="rounded-card border border-current p-3 font-bold">
         {s.legal.draftBanner}
       </p>
       <p className="text-muted">
         {s.legal.lastUpdated}: {s.legal.draftDate}
       </p>
+      <nav
+        aria-label={s.legal.tocLabel}
+        className="rounded-card border border-border bg-surface-2 p-4"
+      >
+        <p className="font-semibold">{s.legal.tocLabel}</p>
+        <ul className="mt-2 list-disc space-y-1 pl-6">
+          {headingsOf(source).map((h) => (
+            <li key={h.id}>
+              <a
+                href={`#${h.id}`}
+                className="inline-flex min-h-11 items-center text-brand underline"
+              >
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <Markdown source={source} />
     </div>
   );

@@ -15,10 +15,20 @@ import { blogStrings as s } from './strings';
 import { useSeo } from './useSeo';
 
 const fmt = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  iso
+    ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+    : '';
 
 /** Public list. Shows titles, dates and teasers only. There is no author anywhere in the data. */
-export function BlogList({ posts, total, page }: { posts: BlogSummary[]; total: number; page: number }) {
+export function BlogList({
+  posts,
+  total,
+  page,
+}: {
+  posts: BlogSummary[];
+  total: number;
+  page: number;
+}) {
   useSeo({ title: `${s.title} | DebateRizz`, description: s.metaDescription, path: '/blog' });
   const pages = blogTotalPages(total);
   return (
@@ -58,7 +68,7 @@ export function BlogPostView({ post }: { post: BlogPost }) {
     jsonLd: blogJsonLd(post, window.location.origin),
   });
   return (
-    <article className="space-y-4">
+    <article className="mx-auto max-w-reading space-y-4 text-lg">
       <nav>
         <Link to="/blog">{s.backToBlog}</Link>
       </nav>
@@ -72,7 +82,11 @@ export function BlogPostView({ post }: { post: BlogPost }) {
   );
 }
 
-export function WriteBlog({ onSubmit }: { onSubmit: (v: { title: string; body: string }) => Promise<void> }) {
+export function WriteBlog({
+  onSubmit,
+}: {
+  onSubmit: (v: { title: string; body: string }) => Promise<void>;
+}) {
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [tried, setTried] = useState(false);

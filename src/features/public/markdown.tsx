@@ -1,5 +1,22 @@
 import type { ReactNode } from 'react';
 
+/** A stable anchor id for a heading: lower case words joined by hyphens. */
+export function headingId(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/** The ## headings of a Markdown source, for a table of contents. */
+export function headingsOf(source: string): { id: string; text: string }[] {
+  return source
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l.startsWith('## '))
+    .map((l) => ({ id: headingId(l.slice(3)), text: l.slice(3) }));
+}
+
 /** Tiny Markdown subset for our own legal files: ##, - lists, paragraphs. No HTML is ever passed through. */
 export function Markdown({ source }: { source: string }) {
   const out: ReactNode[] = [];
@@ -27,7 +44,7 @@ export function Markdown({ source }: { source: string }) {
       flushList();
       flushPara();
       out.push(
-        <h2 key={out.length} className="mt-6">
+        <h2 key={out.length} id={headingId(t.slice(3))} className="mt-6 scroll-mt-20">
           {t.slice(3)}
         </h2>,
       );
