@@ -230,7 +230,7 @@ select is((select count(*)::int from public.profiles where id = tests.u('a1')), 
 select is((select count(*)::int from public.profiles where id = tests.u('a2')), 0, 'm1 does not see unrostered students');
 select is(public.get_meet_link('30000000-0000-0000-0000-000000000001'), 'https://meet.example.invalid/one', 'm1 (assigned) gets the meet link');
 select is((select count(*)::int from public.scores where judge_id = tests.u('d1')), 2, 'm1 sees own scores');
-select lives_ok($$insert into public.scores (debate_id, judge_id, speaker_id, style, content, strategy) values ('30000000-0000-0000-0000-000000000001', tests.u('d1'), tests.u('a2'), 20, 20, 10)$$, 'm1 can score as a judge');
+select throws_ok($$insert into public.scores (debate_id, judge_id, speaker_id, style, content, strategy) values ('30000000-0000-0000-0000-000000000001', tests.u('d1'), tests.u('a2'), 20, 20, 10)$$, '42501', null, 'm1 cannot insert a score directly (T-070: scoring goes through judge_submit_score)');
 select throws_ok($$insert into public.scores (debate_id, judge_id, speaker_id, style, content, strategy) values ('30000000-0000-0000-0000-000000000001', tests.u('c1'), tests.u('a2'), 20, 20, 10)$$, '42501', null, 'm1 cannot score as someone else');
 select is((select count(*)::int from public.families), 0, 'm1 sees no families');
 select is((select count(*)::int from public.invites), 0, 'm1 sees no invites');
@@ -255,7 +255,7 @@ select is(tests.n($q$update public.dossiers set status = 'approved', approved_by
   0, 'c1 cannot approve own dossier');
 select is(tests.n($q$update public.dossiers set status = 'approved', approved_by = tests.u('c1') where id = '20000000-0000-0000-0000-000000000003'$q$),
   1, 'c1 can approve a student dossier');
-select is((select count(*)::int from public.scores), 3, 'c1 sees all scores');
+select is((select count(*)::int from public.scores), 2, 'c1 sees all scores');
 select is((select count(*)::int from public.results), 2, 'c1 sees unpublished results');
 select lives_ok($$insert into public.debates (starts_at, meet_link) values (now() + interval '7 days', 'https://meet.google.com/new-test-abc')$$, 'c1 can schedule a debate');
 select is(public.get_meet_link('30000000-0000-0000-0000-000000000001'), 'https://meet.example.invalid/one', 'c1 gets the meet link');

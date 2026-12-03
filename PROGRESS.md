@@ -91,7 +91,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [!] BLOCKED-HUMAN H-3 T-067 Load test (needs the real dev Supabase project to count connections; run it after H-3 is done)
 
 ### M7. Judging, results and recap
-- [ ] T-070 🔒 Judge scoring
+- [x] T-070 🔒 Judge scoring (migration 52 and pgTAP pass, 1212 checks across the suite, `npm run check` passes; tests first. Database: judge_submit_score (1-5 each mapped to 40/40/20, required feedback up to 2000 characters, judges on that debate only, speakers only as targets, live or finished debate, locked once published), judge_pick_winner, judge_my_ballot, debate_score_summary (council only: averages across judges, majority winner, a tie gives none), judge_picks table. Tests cover hiding from speakers, watchers, other judges and anon, and averaging. Changed old rls.test.sql: a direct score insert by a judge is now refused (a stronger rule) and the council count is 2. Not done here: the judge ballot screen and client wrapper (come with the session wiring and the T-072 results screen); scoring opens only when the debate status is live or finished)
 - [ ] T-071 Audience ratings
 - [ ] T-072 🔒 Results and recap
 - [ ] T-073 "My feedback" page
