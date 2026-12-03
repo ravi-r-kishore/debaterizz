@@ -1,3 +1,4 @@
+import { Circle, Square } from 'lucide-react';
 import { speechOrder, type PresetName } from '../../lib/wsdc/presets';
 import { roomStrings as s } from './strings';
 
@@ -17,7 +18,9 @@ export function SpeakerStrip({ preset, index, names }: { preset: PresetName; ind
               aria-current={now ? 'step' : undefined}
               className={`rounded-input border p-2 ${now ? 'border-brand bg-surface-2' : 'border-border bg-surface'}`}
             >
-              <span className={`font-bold ${sp.side === 'prop' ? 'text-prop' : 'text-opp'}`}>{i + 1}. {s.slotShort(sp.side, sp.kind, sp.position)}</span>
+              <span className={`inline-flex items-center gap-1 font-bold ${sp.side === 'prop' ? 'text-prop' : 'text-opp'}`}>
+                {sp.side === 'prop' ? <Square aria-hidden="true" size={12} fill="currentColor" /> : <Circle aria-hidden="true" size={12} fill="currentColor" />}
+                {i + 1}. {s.slotShort(sp.side, sp.kind, sp.position)}</span>
               <span className="block text-muted">{names[key] ?? ''}</span>
               {now ? <span className="block font-semibold">{s.current}</span> : null}
             </li>

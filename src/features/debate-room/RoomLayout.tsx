@@ -40,7 +40,7 @@ export function RoomLayout({ debateId, motion, statusLabel, meet, timer, strip, 
   }, [onPoiKey]);
 
   return (
-    <div className="dark -mx-4 space-y-4 rounded-panel bg-bg p-4 pb-20 text-text md:pb-4" role="region" aria-label={s.roomLabel}>
+    <div className="dark -mx-4 space-y-4 rounded-panel bg-bg p-4 pb-20 text-text lg:pb-4" role="region" aria-label={s.roomLabel}>
       <div className="space-y-2">
         <Link to={`/debates/${debateId}`} className="inline-flex min-h-11 items-center underline">
           {s.back}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Button, SideBadge } from '../../components/ui';
 import type { TimerView } from '../../lib/wsdc/timer';
 import type { TimerAction } from '../timer/sharedTimer';
 import { announcement, formatClock } from './announce';
@@ -34,19 +35,18 @@ export function TimerCard({ view, status, index, total, canControl, callMessage,
   }, [view.remainingMs, status, speechKey]);
 
   const speech = view.speech;
-  const sideClass = speech?.side === 'prop' ? 'text-prop' : 'text-opp';
-  const btn = 'min-h-11 rounded-full border border-border bg-surface px-4 font-semibold';
   const showOver = view.overrunMs > 0;
   return (
     <section aria-labelledby="timer-h" className="space-y-3 rounded-card border border-border bg-surface p-4">
       <h2 id="timer-h" className="text-lg">{s.timerTitle}</h2>
       {speech ? (
-        <p className={`font-bold ${sideClass}`}>
+        <p className="flex flex-wrap items-center gap-2 font-bold">
+          <SideBadge side={speech.side} />
           {s.speechName(speech.side, speech.kind, speech.position)}
           <span className="font-normal text-muted"> · {s.speechOf(index + 1, total)}</span>
         </p>
       ) : null}
-      <p aria-hidden="true" className="tabular text-6xl font-bold md:text-7xl">
+      <p aria-hidden="true" className="tabular text-5xl font-bold lg:text-7xl">
         {showOver ? `+${formatClock(view.overrunMs)}` : formatClock(view.remainingMs)}
       </p>
       <p className="text-muted">
@@ -62,11 +62,11 @@ export function TimerCard({ view, status, index, total, canControl, callMessage,
       {message ? <p role="alert">{message}</p> : null}
       {canControl ? (
         <div role="group" aria-label={s.timerControls} className="flex flex-wrap gap-2">
-          {status === 'idle' ? <button type="button" className={btn} onClick={() => onControl('start')}>{s.timer.start}</button> : null}
-          {status === 'running' ? <button type="button" className={btn} onClick={() => onControl('pause')}>{s.timer.pause}</button> : null}
-          {status === 'paused' ? <button type="button" className={btn} onClick={() => onControl('resume')}>{s.timer.resume}</button> : null}
-          {status !== 'finished' ? <button type="button" className={btn} onClick={() => onControl('next')}>{s.timer.next}</button> : null}
-          {status !== 'finished' && status !== 'idle' ? <button type="button" className={btn} onClick={() => onControl('reset')}>{s.timer.reset}</button> : null}
+          {status === 'idle' ? <Button onClick={() => onControl('start')}>{s.timer.start}</Button> : null}
+          {status === 'running' ? <Button variant="secondary" onClick={() => onControl('pause')}>{s.timer.pause}</Button> : null}
+          {status === 'paused' ? <Button onClick={() => onControl('resume')}>{s.timer.resume}</Button> : null}
+          {status !== 'finished' ? <Button variant="secondary" onClick={() => onControl('next')}>{s.timer.next}</Button> : null}
+          {status !== 'finished' && status !== 'idle' ? <Button variant="secondary" onClick={() => onControl('reset')}>{s.timer.reset}</Button> : null}
         </div>
       ) : null}
     </section>

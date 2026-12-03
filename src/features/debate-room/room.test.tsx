@@ -49,7 +49,7 @@ function timer(remainingMs: number, status: 'running' | 'idle' = 'running') {
 describe('timer card', () => {
   it('hides the digits from screen readers and announces only marks', () => {
     const { rerender } = render(timer(61000));
-    expect(document.querySelector('[aria-hidden="true"]')?.textContent).toBe('1:01');
+    expect(document.querySelector('.tabular[aria-hidden="true"]')?.textContent).toBe('1:01');
     const live = screen.getByRole('status');
     expect(live.textContent).toBe('');
     rerender(timer(59500));

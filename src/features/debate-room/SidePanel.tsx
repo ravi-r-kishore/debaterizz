@@ -16,7 +16,7 @@ export interface SidePanelProps {
 
 /**
  * Tabs: Chat, Links, Poll. On a phone it is a bottom sheet that opens to half height (closed it is
- * out of the way); from 768 px up it is always visible in the right column.
+ * out of the way); from 1024 px up it is always visible in the right column.
  */
 export function SidePanel({ chat, links, poll }: SidePanelProps) {
   const [tab, setTab] = useState<TabId>('chat');
@@ -52,14 +52,14 @@ export function SidePanel({ chat, links, poll }: SidePanelProps) {
         aria-expanded={sheet}
         aria-controls="side-panel"
         onClick={() => setSheet((v) => !v)}
-        className="fixed bottom-3 right-3 z-20 min-h-11 rounded-full bg-brand px-5 font-semibold text-on-brand shadow-modal md:hidden"
+        className="fixed bottom-3 right-3 z-20 min-h-11 rounded-full bg-brand px-5 font-semibold text-on-brand shadow-modal lg:hidden"
       >
         {sheet ? s.closeSide : s.openSide}
       </button>
       <aside
         id="side-panel"
         aria-label={s.sideTitle}
-        className={`${sheet ? 'fixed inset-x-0 bottom-0 z-10 flex h-1/2' : 'hidden'} flex-col gap-2 overflow-hidden rounded-t-panel border border-border bg-bg p-3 md:static md:flex md:h-auto md:rounded-card`}
+        className={`${sheet ? 'fixed inset-x-0 bottom-0 z-10 flex h-1/2' : 'hidden'} flex-col gap-2 overflow-hidden rounded-t-panel border border-border bg-bg p-3 lg:static lg:flex lg:h-auto lg:rounded-card`}
       >
         <div role="tablist" aria-label={s.tabsLabel} className="flex gap-2">
           {TABS.map((t, i) => (
