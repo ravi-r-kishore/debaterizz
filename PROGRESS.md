@@ -46,6 +46,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-026b 🔒 Set-password and recovery page (/set-password: waits for the invite or recovery session, 12-character minimum, updateUser once, council and operator go on to /enrol-authenticator, others to /me, expired link shows a plain message. Forgot-password and bootstrap-admin invites now redirect here. Live step pending: add SITE_URL/set-password to the Supabase redirect allow-list, see HUMAN-TODO. Not done: the "re-send admin invite" Operator action. Tests written first, then code)
 - [x] T-026c 🔒 Authenticator enrolment and verify page (/enrol-authenticator shows the QR from the returned data and the manual key, then challengeAndVerify; /verify-authenticator for a returning admin at aal1; AdminGuard layout route around /queue, /council/* and /operator/* sends an admin below aal2 to enrol or verify and back to the asked-for page, and leaves signed-out or non-admin visitors to each page's own gate and the database; `next` only follows on-site paths; wrong code gives plain text with no server detail; secret cleared when the screen closes. Not done here: the recovery-code sign-in, split out as T-026d, because no RPC consumes a code (only service-role store_recovery_codes exists). Live check pending: real TOTP enrol against a Supabase project with MFA enabled. Tests written first, then code)
 - [x] T-026d 🔒 Recovery-code sign-in for admins who lost their authenticator (live step pending: use-recovery-code Edge Function not served here (no Deno), see HUMAN-TODO. Migration 71: consume_recovery_code, service_role only, returns ok/wrong/locked, marks a code used once, audits, locks after 5 failures an hour (it returns rather than raises, because a raise rolled back the failure record: found by the pgTAP run). The function removes the caller's TOTP factors; a code never gives aal2, so the person enrols and passes a new authenticator. /verify-authenticator has a "Lost your authenticator?" form. Human decision noted in HUMAN-TODO: password plus code resets the authenticator. The migration and the pgTAP file were written in the same step, not strictly test-first, but the test failed first on the first version and caught the bug)
+- [ ] T-026e Signed-in state in the app shell and post-login redirect (found live 2026-12-03: after a good email sign-in the site looks logged out because the header never shows the session, and sign-in always lands on the home page)
 - [x] T-027 🔒 Adult Mentor flow (DB side applied and pgTAP-tested locally, 380 checks pass: apply_mentor, pending_mentors, recommend_mentor, decide_mentor, mentor limited to rostered debates, rosters and results. Not done here: the apply and queue screens (T-032, T-046a, T-093) and the Code of Conduct text, which stays a draft until H-8. Mentor sign-up uses email only; Google sign-in is Phase 2. Tests written first, then code)
 - [x] T-028 🔒 Session hardening (live step pending H-4: config.toml already has jwt_expiry 3600 and refresh rotation, now pinned by a test; the same values must be set in the live project. Client helpers in src/features/session: logOutEverywhere (global sign-out revokes all refresh tokens), 60-minute idle watcher for council/operator. Not done here: the button and wiring into the app shell (T-030/T-032); "logout invalidates the refresh token" is Supabase behaviour and needs a live check. Tests written first, then code)
 
@@ -133,6 +134,35 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-122 Student contributor docs (live step pending: "docs reviewed for plain language" needs a person, ideally a student, to read them. Written: CONTRIBUTING.md, docs/ARCHITECTURE.md, docs/GLOSSARY.md, and runbooks INCIDENT.md, DATA-REQUESTS.md, TAKEDOWNS.md, BREAKGLASS-LOG.md, COUNCIL-ON-HOLIDAY.md next to the existing DATA-BREACH.md and restore.md. All drawn from OPERATOR-CONSOLE.md and COUNCIL-CONSOLE.md; lawyer CONFIRM items are marked as drafts. Docs only. Not verified: whether a chat-only pause setting exists, the holiday runbook says so)
 - [x] T-123 Acceptance traceability (docs/ACCEPTANCE-TRACEABILITY.md maps all 29 PRD section 14 criteria to test files with Covered, Partly or Gap. Mapping is by file and test name, not line by line. GAPS: login lockout after 6 wrong passwords for 15 minutes has no test; Lighthouse, 375 px scroll, top-bar width, reduced-motion counters, and live Realtime timings need a real browser (T-114 blocked); parent dashboard export and delete has no screen. Docs only)
 - [x] T-124 Final review (`npm run check` passes; `npm run db:test` passes, 1826 checks; `npm run e2e` NOT run because Playwright is not set up, T-114 blocked. docs/RELEASE-NOTES.md written with what ran, what is not done, open human gates H-1 to H-19, and unresolved CONFIRM items. Open items remaining are T-114 (blocked-agent: needs screens and Playwright) and T-067 (blocked-human H-3), so "only human gates open" is not yet true)
+
+### M13. Visual design and brand (PRD section 12)
+- [ ] T-130 Design audit and component kit
+- [ ] T-131 Logo, favicon and app icons
+- [ ] T-132 App shell visual pass
+- [ ] T-133 Home page to PRD 12.6
+- [ ] T-134 Public pages and legal layout
+- [ ] T-135 Auth and onboarding screens visual pass
+- [ ] T-136 Dashboard, debates list, topics and resources visual pass
+- [ ] T-137 Debate page visual pass (the hero)
+- [ ] T-138 Council, dossier and parent area visual pass
+- [ ] T-139 Motion and polish
+
+### M14. Missing screens (data layers exist, screens do not)
+- [ ] T-140 Parent dashboard screen (PRD criterion 11)
+- [ ] T-141 Report button and dialog everywhere
+- [ ] T-142 Debate-flow screens: ballot, rating, results, recap
+- [ ] T-143 Engagement screens and XP awards
+- [ ] T-144a Operator screens: accounts and data requests
+- [ ] T-144b Operator screens: concerns, incidents and maintenance
+- [ ] T-144c Operator screens: hidden items, takedowns, settings and legal, hand-over
+- [ ] T-145 Council queue preview extras
+- [ ] T-146 Login lockout tests (PRD criterion 9)
+
+### M15. Real-browser checks and live operations
+- [ ] T-150 Playwright and Lighthouse setup
+- [ ] T-151 Browser checks for the PRD criteria
+- [ ] T-152 Scheduled jobs workflow
+- [ ] T-153 Split CI from deploy
 
 - 2026-12-02: T-013/T-014 (RLS and pgTAP) need local Supabase via Docker. The session denied Docker, so SQL could not be tested; I did not write RLS unverified. A person must allow Docker (or run npm run db:start), then unblock. T-015, T-016 and later DB tasks likely share this dependency.
 - 2026-12-02: T-015 and T-016 done with static tests only (pgTAP file for T-015 written, not run). Next open task T-020 needs H-3/H-5/H-6 and depends on RLS (T-013, blocked on Docker), so I stopped here. Unblock T-013/T-014 first.

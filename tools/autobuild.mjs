@@ -64,6 +64,9 @@ function to24(h, ampm) {
  */
 export function parseResetTime(text, now = new Date()) {
   const t = String(text);
+  // Older format: "Claude AI usage limit reached|1796400000" (Unix seconds)
+  const ep = /limit reached\|(\d{10})\b/i.exec(t);
+  if (ep) return new Date(+ep[1] * 1000);
   const tzm = /\(([A-Za-z]+(?:\/[A-Za-z_+-]+)+)\)/.exec(t.slice(Math.max(0, t.search(/reset/i))));
   let tz = tzm ? tzm[1] : null;
   if (tz) {
@@ -109,12 +112,29 @@ function build(now, tz, dateFn, hasDate, h, mi) {
   return new Date(ms);
 }
 
-/** True if the text is a usage-limit stop (and not Claude merely writing about rate limits). */
+/**
+ * True if the text is a usage-limit stop (and not Claude merely writing about rate limits).
+ * Only the end of the output counts: a limit hit part-way through a long run still prints its
+ * notice last, and the run may then exit with code 0 and a long log.
+ */
 export function looksLikeLimit(text, exitCode) {
   const t = String(text);
+  const tail = t.slice(-1200);
   const re = /(hit your (?:session|weekly|opus|sonnet|\w+) limit|usage limit reached|(?:session|weekly|5-hour) limit (?:reached|hit)|out of extra usage|you['’]ve reached your (?:usage )?limit)/i;
-  if (!re.test(t)) return false;
-  return exitCode !== 0 || t.trim().length < 800;
+  if (!re.test(tail)) return false;
+  return exitCode !== 0 || t.trim().length < 800 || /resets?\b|limit reached\|\d{10}/i.test(tail);
+}
+
+/** Sleep until a wall-clock time. Re-checks the clock every minute, so a computer that slept carries on at once when it wakes. */
+export async function sleepUntil(targetMs, log = () => {}, tick = 60_000, now = () => Date.now(), pause = (ms) => new Promise((r) => setTimeout(r, ms))) {
+  let lastNote = 0;
+  while (now() < targetMs) {
+    await pause(Math.min(tick, Math.max(1000, targetMs - now())));
+    if (now() - lastNote >= 600_000 && now() < targetMs) {
+      lastNote = now();
+      log(`Waiting for usage reset: ${Math.round((targetMs - now()) / 60000)} min left.`);
+    }
+  }
 }
 
 /* ---------- project helpers ---------- */
@@ -255,13 +275,7 @@ async function main() {
       let waitSecs = reset ? Math.round((reset.getTime() - Date.now()) / 1000) + margin : fallbackWait;
       if (!reset || waitSecs < 30 || waitSecs > 8 * 24 * 3600) waitSecs = fallbackWait;
       log(`Usage limit reached. ${reset ? 'Reset time ' + reset.toString() : 'No reset time found, using fallback'}. Sleeping ${Math.round(waitSecs / 60)} min.`);
-      let left = waitSecs;
-      while (left > 0) {
-        const step = Math.min(left, 600);
-        await new Promise((r) => setTimeout(r, step * 1000));
-        left -= step;
-        if (left > 0) log(`Waiting for usage reset: ${Math.round(left / 60)} min left.`);
-      }
+      await sleepUntil(Date.now() + waitSecs * 1000, log);
       failures = 0; stalled = 0;
       continue;
     }
