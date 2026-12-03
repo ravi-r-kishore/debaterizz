@@ -90,6 +90,8 @@ insert into public.results (debate_id, winner_side, published_at) values
 insert into public.chat_messages (debate_id, user_id, text, blocked) values
   ('30000000-0000-0000-0000-000000000001', tests.u('a1'), 'fake hello', false),
   ('30000000-0000-0000-0000-000000000001', tests.u('a1'), 'fake blocked', true);
+-- slow mode (T-064) looks at the last message time; make the seed rows old so it does not interfere
+update public.chat_messages set at = at - interval '1 hour';
 insert into public.xp_events (user_id, kind, points) values (tests.u('a1'), 'fake', 5);
 insert into public.badges (id, name, description) values ('fake-badge', 'Fake', 'Fake badge');
 insert into public.user_badges (user_id, badge_id) values (tests.u('a1'), 'fake-badge');
