@@ -4,6 +4,7 @@ import { AppShell } from '../features/shell/AppShell';
 import { ComingSoonPage, NotFoundPage } from '../features/shell/pages';
 import type { ShellRole } from '../features/shell/nav';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
+import { FeedbackPage } from '../features/feedback/FeedbackPage';
 import { ForgotPasswordPage, LoginPage, SignupPage } from '../features/auth/pages';
 import {
   AboutPage,
@@ -45,6 +46,7 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="signup" element={<SignupPage />} />
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
           <Route path="me" element={<DashboardPage />} />
+          <Route path="me/feedback" element={<FeedbackPage />} />
           <Route path="blog" element={<BlogPage />} />
           <Route path="blog/write" element={<WriteBlogPage />} />
           <Route path="blog/:id" element={<BlogPostPage />} />
