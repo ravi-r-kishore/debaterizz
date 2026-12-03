@@ -36,6 +36,9 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 
 - Live check for T-022/T-023 (needs Deno via the Supabase CLI): run `npx supabase functions serve` locally, create a child with a fake parent token, log in as the child, and confirm Auth accepts the `.invalid` address (see docs/spikes/S3.md). Then deploy both functions (human step) with secrets ALLOWED_ORIGIN and TURNSTILE_SECRET_KEY.
 
+## From T-142d (JavaScript budget)
+- Total JS is 255393 of 256000 bytes gzip, so new screens cannot be added. Decide: raise the budget in tools/guards-lib.mjs (JS_BUDGET_BYTES), or approve size savings. Then wire `src/features/roster-admin` (see PROGRESS.md T-142d) and continue T-143 onward.
+
 ## From T-026a (first-admin bootstrap)
 - Before the first real family: an adult runs `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node tools/bootstrap-admin.mjs` once against the live project, using two admin emails (not parent accounts). Print the recovery codes, seal them, give each envelope to the other adult (H-18). Then each adult enrols an authenticator app. Not run by the build.
 - Console screens for the "no Deputy" banner (`admin_needs_deputy()`) and the hand-over buttons (`add_admin_seat`, `remove_admin_seat`) come with the operator console tasks (T-093 onward). The database side is done. Using a recovery code to log in is not built yet (needs a server function).
