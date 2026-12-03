@@ -17,6 +17,7 @@ const base: NavItem[] = [
 export function menuItems(role: ShellRole): NavItem[] {
   const items = [...base];
   if (role !== 'visitor') items.push({ to: '/me', label: s.nav.me });
+  if (role === 'parent') items.push({ to: '/parent', label: s.nav.children });
   if (role === 'operator') items.push({ to: '/operator', label: s.nav.operator });
   if (role === 'council') items.push({ to: '/council', label: s.nav.council });
   if (role === 'council' || role === 'operator') items.push({ to: '/queue', label: s.nav.queue });

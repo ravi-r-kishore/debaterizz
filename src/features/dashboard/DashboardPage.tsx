@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { getSupabase } from '../../lib/supabase';
+import { loadViewer } from '../session/viewer';
 import { Dashboard, type NextDebate } from './Dashboard';
 
 async function loadNextDebate(): Promise<NextDebate | null> {
@@ -23,5 +24,6 @@ async function loadNextDebate(): Promise<NextDebate | null> {
 /** Real XP and streak come with T-080 and T-081; until then they show as zero. */
 export function DashboardPage() {
   const q = useQuery({ queryKey: ['next-debate'], queryFn: loadNextDebate, retry: false });
-  return <Dashboard nextDebate={q.data ?? null} xp={0} streakWeeks={0} />;
+  const viewer = useQuery({ queryKey: ['viewer-role'], queryFn: () => loadViewer(getSupabase()), retry: false });
+  return <Dashboard nextDebate={q.data ?? null} xp={0} streakWeeks={0} isParent={viewer.data?.role === 'parent'} />;
 }

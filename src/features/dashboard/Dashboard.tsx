@@ -13,13 +13,20 @@ export interface DashboardProps {
   nextDebate: NextDebate | null;
   xp: number;
   streakWeeks: number;
+  // Parents get one extra link, to their children's page.
+  isParent?: boolean;
 }
 
 /** Student dashboard (PRD 12): next debate, then XP and streak, then things to do. No unread-count badges. */
-export function Dashboard({ nextDebate, xp, streakWeeks }: DashboardProps) {
+export function Dashboard({ nextDebate, xp, streakWeeks, isParent = false }: DashboardProps) {
   return (
     <div className="space-y-6">
       <h1>{s.title}</h1>
+      {isParent ? (
+        <Link to="/parent" className="inline-flex min-h-11 items-center font-semibold underline">
+          {s.parentLink}
+        </Link>
+      ) : null}
       <Card role="region" aria-labelledby="next-debate" className="space-y-2">
         <h2 id="next-debate">{s.nextDebate}</h2>
         {nextDebate ? (

@@ -1,4 +1,5 @@
 export const dashboardStrings = {
+  parentLink: 'Go to your children’s page',
   title: 'Your dashboard',
   nextDebate: 'Next debate',
   noDebate: 'No debate is scheduled yet. Check back soon.',

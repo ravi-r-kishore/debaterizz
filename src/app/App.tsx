@@ -13,7 +13,8 @@ const DashboardPage = lazyPage(
   () => import('../features/dashboard/DashboardPage'),
   'DashboardPage',
 );
-const FeedbackPage = lazyPage(() => import('../features/feedback/FeedbackPage'), 'FeedbackPage');
+const ParentPage = lazyPage(() => import('../features/parent-dashboard/ParentPage'), 'ParentPage');
+const FeedbackPage =lazyPage(() => import('../features/feedback/FeedbackPage'), 'FeedbackPage');
 const ForgotPasswordPage = lazyPage(() => import('../features/auth/pages'), 'ForgotPasswordPage');
 const LoginPage = lazyPage(() => import('../features/auth/pages'), 'LoginPage');
 const SetPasswordPage = lazyPage(
@@ -114,6 +115,7 @@ export function AppRoutes({
           <Route path="set-password" element={<SetPasswordPage />} />
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
           <Route path="me" element={<DashboardPage />} />
+          <Route path="parent" element={<ParentPage />} />
           <Route path="me/feedback" element={<FeedbackPage />} />
           <Route path="blog" element={<BlogPage />} />
           <Route path="blog/write" element={<WriteBlogPage />} />

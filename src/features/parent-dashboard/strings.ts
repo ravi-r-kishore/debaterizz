@@ -1,6 +1,7 @@
 // T-090: every parent-area string in one place (so Hindi or Telugu can be added later).
 export const parentStrings = {
   title: 'Your children',
+  noChildren: 'No children are linked to your account yet.',
   switches: {
     photo: 'Show a profile photo after the council has checked it.',
     chat: 'Allow chat messages during debates. The council can mute or remove them.',

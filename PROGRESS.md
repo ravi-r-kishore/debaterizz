@@ -148,7 +148,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-139 Motion and polish (fade-up page entry, toast in/stay 4 s/out, one reduced-motion rule that removes all animation and transition; rotating word and count-up already respected it; npm run check passes)
 
 ### M14. Missing screens (data layers exist, screens do not)
-- [ ] T-140 Parent dashboard screen (PRD criterion 11)
+- [x] T-140 Parent dashboard screen (PRD criterion 11) (/parent route, "My children" menu link for parents, link on the dashboard; switches keep the other consent choices; export zip, typed-DELETE delete, points history only; npm run check passes)
 - [ ] T-141 Report button and dialog everywhere
 - [ ] T-142 Debate-flow screens: ballot, rating, results, recap
 - [ ] T-143 Engagement screens and XP awards

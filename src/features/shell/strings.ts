@@ -40,6 +40,7 @@ export const shellStrings = {
     debates: 'Debates',
     topics: 'Topics',
     me: 'Me',
+    children: 'My children',
     queue: 'Queue',
     operator: 'Operator',
     council: 'Council',
