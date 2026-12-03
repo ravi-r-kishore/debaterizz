@@ -165,3 +165,40 @@ describe('verify page', () => {
     await waitFor(() => expect(screen.queryByLabelText('6-digit code')).toBeNull());
   });
 });
+
+describe('recovery code on the verify page', () => {
+  function withInvoke(result: { error: unknown }) {
+    const f = fakeDb({ role: 'operator', level: 'aal1', next: 'aal2' });
+    const invoke = vi.fn(async () => result);
+    (f.db as unknown as { functions: unknown }).functions = { invoke };
+    return { ...f, invoke };
+  }
+  async function open(db: SupabaseClient, code: string) {
+    app(db, '/verify-authenticator?next=/operator');
+    fireEvent.click(await screen.findByRole('button', { name: /lost your authenticator/i }));
+    fireEvent.change(screen.getByLabelText(/recovery code/i), { target: { value: code } });
+    fireEvent.click(screen.getByRole('button', { name: /use recovery code/i }));
+  }
+  it('sends the code to the function, then goes to enrol a new authenticator', async () => {
+    const { db, invoke } = withInvoke({ error: null });
+    await open(db, 'abcd-efgh-jkmn-pqrs');
+    await waitFor(() =>
+      expect(invoke).toHaveBeenCalledWith('use-recovery-code', {
+        body: { code: 'abcd-efgh-jkmn-pqrs' },
+      }),
+    );
+    expect(await screen.findByRole('heading', { name: /set up your authenticator/i })).toBeTruthy();
+  });
+  it('shows plain text and no server detail when the code fails', async () => {
+    const { db } = withInvoke({ error: { message: 'raw-server-detail' } });
+    await open(db, 'abcd-efgh-jkmn-pqrs');
+    expect(await screen.findByText(/did not work/i)).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/raw-server-detail/);
+  });
+  it('does not call the function for a badly shaped code', async () => {
+    const { db, invoke } = withInvoke({ error: null });
+    await open(db, 'short');
+    expect(await screen.findByText(/does not look like/i)).toBeTruthy();
+    expect(invoke).not.toHaveBeenCalled();
+  });
+});

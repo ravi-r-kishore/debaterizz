@@ -14,4 +14,11 @@ export const mfaStrings = {
   checking: 'Checking…',
   loading: 'Getting things ready…',
   enrolFailed: 'We could not start the setup. Please refresh the page and try again.',
+  lostButton: 'Lost your authenticator?',
+  recoveryIntro:
+    'Type one of the 10 recovery codes you were given. It works once. Then you set up a new authenticator.',
+  recoveryLabel: 'Recovery code',
+  recoveryInvalid: 'That does not look like a recovery code.',
+  recoveryWrong: 'That code did not work. Check it and try again, or ask the other adult.',
+  recoveryUse: 'Use recovery code',
 } as const;

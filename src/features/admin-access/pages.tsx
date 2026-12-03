@@ -8,9 +8,11 @@ import {
   guardResult,
   isAdminRole,
   loadStanding,
+  redeemRecoveryCode,
   safeNext,
   startEnrolment,
   validCode,
+  validRecoveryCode,
   verifiedFactorId,
   type Enrolment,
   type Standing,
@@ -140,6 +142,51 @@ export function EnrolAuthenticatorPage({ db }: Props) {
   );
 }
 
+function RecoveryForm({ client }: { client: SupabaseClient }) {
+  const nav = useNavigate();
+  const [params] = useSearchParams();
+  const [open, setOpen] = useState(false);
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string>();
+  if (!open) {
+    return (
+      <button type="button" onClick={() => setOpen(true)}>
+        {s.lostButton}
+      </button>
+    );
+  }
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    if (!validRecoveryCode(code)) return setError(s.recoveryInvalid);
+    setError(undefined);
+    setBusy(true);
+    const ok = await redeemRecoveryCode(client, code);
+    if (ok) {
+      const next = encodeURIComponent(safeNext(params.get('next')));
+      return nav(`/enrol-authenticator?next=${next}`, { replace: true });
+    }
+    setBusy(false);
+    setError(s.recoveryWrong);
+  }
+  return (
+    <form onSubmit={(e) => void submit(e)} noValidate className="space-y-4">
+      <p>{s.recoveryIntro}</p>
+      <Field
+        id="recovery"
+        label={s.recoveryLabel}
+        value={code}
+        onChange={setCode}
+        error={error}
+        autoComplete="off"
+      />
+      <button type="submit" disabled={busy}>
+        {busy ? s.checking : s.recoveryUse}
+      </button>
+    </form>
+  );
+}
+
 export function VerifyAuthenticatorPage({ db }: Props) {
   const [client] = useState(() => db ?? getSupabase());
   const st = useStanding(client);
@@ -156,6 +203,7 @@ export function VerifyAuthenticatorPage({ db }: Props) {
       <h1>{s.verifyTitle}</h1>
       <p>{s.verifyIntro}</p>
       <CodeForm onCode={check.run} busy={check.busy} error={check.error} />
+      <RecoveryForm client={client} />
     </div>
   );
 }

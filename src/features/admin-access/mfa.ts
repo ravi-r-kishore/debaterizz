@@ -60,6 +60,15 @@ export async function checkCode(db: SupabaseClient, factorId: string, code: stri
   return !error;
 }
 
+export const validRecoveryCode = (code: string) =>
+  /^[a-z0-9]{4}(-?[a-z0-9]{4}){3}$/i.test(code.trim());
+
+/** Asks the server to use one recovery code. On success the old authenticator is gone. Never gives aal2. */
+export async function redeemRecoveryCode(db: SupabaseClient, code: string): Promise<boolean> {
+  const { error } = await db.functions.invoke('use-recovery-code', { body: { code: code.trim() } });
+  return !error;
+}
+
 export async function verifiedFactorId(db: SupabaseClient): Promise<string | null> {
   const { data } = await db.auth.mfa.listFactors();
   return data?.totp?.[0]?.id ?? null;
