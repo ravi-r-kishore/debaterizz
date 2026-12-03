@@ -1,0 +1,32 @@
+name: schedule
+# Calls the two scheduled Edge Functions once a day. Needs repository secrets
+# SCHEDULER_SECRET (same value as the function secret) and SUPABASE_FUNCTIONS_URL
+# (for example https://<ref>.supabase.co/functions/v1). Without them the job is skipped.
+# The secret is passed through the environment only and is never printed.
+on:
+  schedule:
+    - cron: '30 19 * * *' # 01:00 IST, every day
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      SCHEDULER_SECRET: ${{ secrets.SCHEDULER_SECRET }}
+      FUNCTIONS_URL: ${{ secrets.SUPABASE_FUNCTIONS_URL }}
+    steps:
+      - name: Nightly job
+        if: ${{ env.SCHEDULER_SECRET != '' && env.FUNCTIONS_URL != '' }}
+        run: |
+          curl --fail --silent --show-error --max-time 60 -X POST \
+            -H "x-scheduler-secret: $SCHEDULER_SECRET" \
+            -H "Content-Type: application/json" -d '{}' \
+            "$FUNCTIONS_URL/nightly-job" > /dev/null
+      - name: Weekly invite
+        if: ${{ env.SCHEDULER_SECRET != '' && env.FUNCTIONS_URL != '' }}
+        run: |
+          curl --fail --silent --show-error --max-time 60 -X POST \
+            -H "x-scheduler-secret: $SCHEDULER_SECRET" \
+            -H "Content-Type: application/json" -d '{}' \
+            "$FUNCTIONS_URL/send-weekly-invite" > /dev/null

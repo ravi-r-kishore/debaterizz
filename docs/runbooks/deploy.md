@@ -48,6 +48,12 @@ Run these yourself from a trusted computer:
 4. Narrow the Supabase wildcard (`https://*.supabase.co`) in `public/_headers` to the real project host once it exists, and update the matching test in `tools/headers.test.mjs`.
 5. After the first deploy open the site with the browser console open, sign in with a fake account and click through the main pages. Any "Refused to ..." message means the security headers need a fix.
 
+## 5b. Scheduled jobs (T-152)
+`.github/workflows/schedule.yml` POSTs every day at 01:00 IST to the `nightly-job` and `send-weekly-invite` functions, with the header `x-scheduler-secret`. A human adds two repository secrets in GitHub (Settings, Secrets and variables, Actions):
+- `SCHEDULER_SECRET`: the same value as the function secret of that name.
+- `SUPABASE_FUNCTIONS_URL`: for example `https://<project-ref>.supabase.co/functions/v1`.
+Without both, the job skips quietly. Run it once by hand from the Actions tab (workflow_dispatch) and check the function logs. The secret is passed through the environment and is never printed.
+
 ## 6. After the first deploy
 - Run the restore test (`docs/runbooks/restore.md`).
 - Take the first backup and record the heartbeat.

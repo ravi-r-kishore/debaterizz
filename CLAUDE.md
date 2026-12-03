@@ -67,7 +67,7 @@ _Last updated: 2026-12-04, through T-162 (written by hand from the repo; later s
 - Auth on dev: email sign-up on with confirmation, authenticator (TOTP) on, Google sign-in on (Testing mode), Turnstile on.
 - Admin seats: the Operator and Deputy accounts exist on dev, with authenticators enrolled and recovery codes held on paper by the humans. `tools/bootstrap-admin.mjs` has run and refuses to run again.
 - Email: sender is a Gmail account over SMTP. Gmail-to-Gmail mail lands in spam (spike S1); retest due 2026-12-05.
-- Scheduled jobs (`nightly-job`, `send-weekly-invite`) are not scheduled yet (T-152).
+- Scheduled jobs (`nightly-job`, `send-weekly-invite`) are scheduled by `.github/workflows/schedule.yml` (daily). It does nothing until a human adds the repo secrets `SCHEDULER_SECRET` and `SUPABASE_FUNCTIONS_URL`.
 
 **Routes in `src/app/App.tsx`**
 Public: `about`, `how-it-works`, `contact`, `help`, `terms`, `privacy`, `code-of-conduct`, `login`, `signup`, `set-password`, `forgot-password`. Signed in: `me`, `me/feedback`, `blog` (`blog/write`, `blog/:id`), `topics` (`topics/propose`, `topics/:id`), `resources` (`resources/share`), `dossiers` (`dossiers/:id`, `dossiers/mine`, `dossiers/:id/edit`), `debates` (`debates/:id`), `insights`. Admin: `enrol-authenticator`, `verify-authenticator`, then behind the authenticator guard `queue`, `council` (`schedule`, `decisions`, `start`, `handbook`, `practice`, `settings`) and `operator` (`keys`, `access-log`). Other paths show a "coming soon" page.
