@@ -13,8 +13,8 @@
     line-height: 1.5;
   }
   :focus-visible {
-    outline: 3px solid var(--focus-ring);
-    outline-offset: 3px;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
   }
   h1 {
     font-size: 2rem;

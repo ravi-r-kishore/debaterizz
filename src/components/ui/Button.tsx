@@ -2,10 +2,13 @@ import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { Spinner } from './Spinner';
 import { uiStrings as s } from './strings';
 
-type Variant = 'primary' | 'secondary' | 'danger';
+type Variant = 'primary' | 'secondary' | 'white' | 'ghost' | 'danger';
 const look: Record<Variant, string> = {
-  primary: 'bg-brand text-on-brand border-transparent',
-  secondary: 'bg-surface text-text border-border hover:bg-surface-2',
+  // py-3 plus a 24 px line makes the primary button 48 px high (design README section 1).
+  primary: 'bg-brand text-on-brand border-transparent py-3 shadow-glow',
+  secondary: 'bg-transparent text-text border-border hover:bg-surface-raised',
+  white: 'bg-ink text-bg border-transparent',
+  ghost: 'bg-transparent text-text border-transparent hover:bg-surface-raised',
   danger: 'bg-danger text-on-solid border-transparent',
 };
 

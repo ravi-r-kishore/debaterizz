@@ -5,6 +5,7 @@ export const uiStrings = {
   close: 'Close',
   proposition: 'Proposition',
   opposition: 'Opposition',
+  xp: 'XP',
   status: {
     live: 'Live',
     upcoming: 'Upcoming',

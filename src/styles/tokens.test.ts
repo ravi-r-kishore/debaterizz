@@ -61,9 +61,9 @@ describe('shape, type and focus rules', () => {
     expect(css).toContain('--radius-lg: 22px');
     expect(css).toContain('--radius-pill: 999px');
   });
-  it('focus ring is 3 px white with a 3 px offset', () => {
+  it('focus ring is 2 px white with a 2 px offset (design README: 2 px focus ring)', () => {
     const base = readFileSync('src/styles/index.css', 'utf8');
-    expect(base).toMatch(/:focus-visible\s*\{[^}]*outline: 3px solid var\(--focus-ring\)[^}]*outline-offset: 3px/);
+    expect(base).toMatch(/:focus-visible\s*\{[^}]*outline: 2px solid var\(--focus-ring\)[^}]*outline-offset: 2px/);
   });
   it('the one glow recipe exists as a token', () => {
     expect(css).toMatch(/--glow:\s*0 0 28px color-mix\(in srgb, var\(--brand\) 45%, transparent\)/);

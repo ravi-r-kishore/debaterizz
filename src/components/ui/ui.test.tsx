@@ -11,9 +11,12 @@ import {
   ConfirmDialog,
   Dialog,
   EmptyState,
+  Eyebrow,
   Field,
   Menu,
+  ProgressBar,
   SideBadge,
+  XpBadge,
   Spinner,
   StatusChip,
   Tabs,
@@ -236,6 +239,77 @@ describe('axe on the whole kit', () => {
       </div>,
     );
     expect(await violations(container)).toEqual([]);
+  });
+});
+
+describe('T-162 neon kit', () => {
+  it('primary button is red with black text and the soft glow', () => {
+    render(<Button>Go</Button>);
+    const c = screen.getByRole('button', { name: 'Go' }).className;
+    expect(c).toContain('bg-brand');
+    expect(c).toContain('text-on-brand');
+    expect(c).toContain('shadow-glow');
+    expect(c).toContain('py-3'); // 12 + 24 + 12 = 48 px
+    expect(c).toContain('min-h-11');
+  });
+  it('has outline secondary, white and ghost variants', () => {
+    for (const v of ['secondary', 'white', 'ghost'] as const) {
+      const { unmount } = render(<Button variant={v}>{v}</Button>);
+      expect(screen.getByRole('button', { name: v }).className).not.toContain('shadow-glow');
+      unmount();
+    }
+    render(<Button variant="white">w</Button>);
+    expect(screen.getByRole('button', { name: 'w' }).className).toContain('bg-ink');
+  });
+  it('side badges use the new roles, gold square and red circle', () => {
+    const p = render(<SideBadge side="prop" />);
+    expect(p.container.firstElementChild!.className).toContain('text-prop');
+    p.unmount();
+    const o = render(<SideBadge side="opp" />);
+    expect(o.container.firstElementChild!.className).toContain('text-opp');
+  });
+  it('XpBadge is gold and shows the number with the word XP', () => {
+    const { container } = render(<XpBadge amount={120} />);
+    expect(text(container)).toContain('120 XP');
+    expect(container.firstElementChild!.className).toContain('bg-xp');
+  });
+  it('Eyebrow is small uppercase tracked text', () => {
+    render(<Eyebrow>Live now</Eyebrow>);
+    const c = screen.getByText('Live now').className;
+    expect(c).toContain('uppercase');
+    expect(c).toContain('tracking-');
+  });
+  it('ProgressBar is a progressbar with values and a word, not only colour', () => {
+    render(<ProgressBar value={40} label="Level progress" />);
+    const bar = screen.getByRole('progressbar', { name: 'Level progress' });
+    expect(bar.getAttribute('aria-valuenow')).toBe('40');
+    expect(text(bar.parentElement)).toContain('40%');
+  });
+  it('Card uses the 22 px panel radius', () => {
+    render(<Card>Panel</Card>);
+    expect(screen.getByText('Panel').className).toContain('rounded-panel');
+  });
+  it('inputs are raised, 48 px high, with a visible border', () => {
+    render(<Field label="Email" />);
+    const c = screen.getByLabelText('Email').className;
+    expect(c).toContain('bg-surface-raised');
+    expect(c).toContain('min-h-12');
+    expect(c).toContain('border-border');
+  });
+  it('chips and tabs keep 44 px targets', () => {
+    render(
+      <Chip pressed={false} onToggle={() => {}}>
+        Past
+      </Chip>,
+    );
+    expect(screen.getByRole('button', { name: 'Past' }).className).toContain('min-h-11');
+  });
+  it('the global focus ring is 2 px white and no component removes it', () => {
+    const css = readFileSync('src/styles/index.css', 'utf8');
+    expect(css).toMatch(/:focus-visible\s*{\s*outline:\s*2px solid var\(--focus-ring\)/);
+    const dir = 'src/components/ui';
+    for (const f of readdirSync(dir).filter((x) => /\.tsx$/.test(x) && !x.includes('.test.')))
+      expect(readFileSync(`${dir}/${f}`, 'utf8')).not.toMatch(/outline-none|focus:outline-0/);
   });
 });
 

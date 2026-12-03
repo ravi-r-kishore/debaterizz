@@ -17,7 +17,8 @@ export function Chip({
       aria-pressed={pressed}
       onClick={onToggle}
       className={`inline-flex min-h-11 items-center gap-1 rounded-full border px-4 text-sm font-medium transition-colors duration-150 ${
-        pressed ? 'border-brand bg-surface-2 text-brand' : 'border-border bg-surface text-text'
+        pressed ? 'border-brand bg-surface-raised text-brand-text'
+          : 'border-border bg-surface text-text hover:bg-surface-raised'
       }`}
     >
       {pressed ? <Check aria-hidden="true" size={16} /> : null}

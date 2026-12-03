@@ -24,7 +24,7 @@ export function Menu({ label, items }: { label: string; items: MenuEntry[] }) {
             <DropdownMenu.Item
               key={i.id}
               onSelect={i.onSelect}
-              className="flex min-h-11 cursor-pointer items-center rounded-input px-3 outline-none data-[highlighted]:bg-surface-2"
+              className="flex min-h-11 cursor-pointer items-center rounded-input px-3 data-[highlighted]:bg-surface-raised"
             >
               {i.label}
             </DropdownMenu.Item>

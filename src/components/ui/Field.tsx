@@ -20,7 +20,7 @@ export function Field({ label, hint, error, className = '', ...rest }: FieldProp
         {...rest}
         aria-invalid={error ? 'true' : undefined}
         aria-describedby={describedBy}
-        className={`min-h-11 w-full rounded-input border bg-surface px-3 text-text ${error ? 'border-danger' : 'border-border'} ${className}`}
+        className={`min-h-12 w-full rounded-input border bg-surface-raised px-3 text-text ${error ? 'border-danger' : 'border-border'} ${className}`}
       />
       {error ? (
         <p id={`${id}-err`} className="text-sm text-danger">

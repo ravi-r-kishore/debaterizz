@@ -1,7 +1,7 @@
 import { Circle, Square } from 'lucide-react';
 import { uiStrings as s } from './strings';
 
-/** Proposition is a blue square, Opposition an orange circle, each with its word. */
+/** Proposition is a gold square, Opposition a red circle, each with its word. */
 export function SideBadge({ side }: { side: 'prop' | 'opp' }) {
   const prop = side === 'prop';
   return (
