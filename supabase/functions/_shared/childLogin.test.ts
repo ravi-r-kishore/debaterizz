@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { childLogin, LOCK_AFTER, CAPTCHA_AFTER, type ChildLoginDeps } from './childLogin';
+import { childLogin, LOCK_AFTER, LOCK_MINUTES, CAPTCHA_AFTER, type ChildLoginDeps } from './childLogin';
 
 function deps(over: Partial<ChildLoginDeps> = {}): ChildLoginDeps {
   return {
@@ -71,7 +71,41 @@ describe('childLogin', () => {
     expect(r.status).toBe(429);
     expect(d.signIn).not.toHaveBeenCalled();
   });
+  it('runs the whole sequence: captcha from the 3rd wrong password, lock after the 6th, same text throughout', async () => {
+    // A small in-memory failure log that behaves like the database functions.
+    let failures = 0;
+    const d = deps({
+      recentFailures: vi.fn(async () => failures),
+      recordFailure: vi.fn(async () => {
+        failures += 1;
+      }),
+      signIn: vi.fn().mockResolvedValue(null),
+      verifyCaptcha: vi.fn().mockResolvedValue(true),
+    });
+    const answers: Awaited<ReturnType<typeof childLogin>>[] = [];
+    for (let i = 0; i < 6; i++) {
+      // From the 4th try the page has the captcha token, as it does after captchaRequired comes back.
+      answers.push(await childLogin(d, i >= 3 ? { ...body, captchaToken: 'ok' } : body));
+    }
+    expect(answers.map((a) => a.status)).toEqual([401, 401, 401, 401, 401, 401]);
+    expect(answers.map((a) => 'captchaRequired' in a)).toEqual([false, false, true, true, true, true]);
+    expect(new Set(answers.map((a) => (a as { error: string }).error))).toEqual(new Set(['Wrong username or password.']));
+    const locked = await childLogin(d, { ...body, captchaToken: 'ok' });
+    expect(locked.status).toBe(429);
+    expect(d.signIn).toHaveBeenCalledTimes(6);
+  });
+  it('is not locked at 5 failures', async () => {
+    const d = deps({ recentFailures: vi.fn().mockResolvedValue(LOCK_AFTER - 1) });
+    expect((await childLogin(d, { ...body, captchaToken: 'ok' })).status).toBe(200);
+  });
+  it('gives the same lock answer for a name that does not exist', async () => {
+    const d = deps({ recentFailures: vi.fn().mockResolvedValue(LOCK_AFTER), signIn: vi.fn().mockResolvedValue(null) });
+    const a = await childLogin(d, body);
+    const b = await childLogin(d, { username: 'nobody_here', password: 'whatever12' });
+    expect(a).toEqual(b);
+  });
   it('uses the documented thresholds', () => {
+    expect(LOCK_MINUTES).toBe(15);
     expect(CAPTCHA_AFTER).toBe(3);
     expect(LOCK_AFTER).toBe(6);
   });

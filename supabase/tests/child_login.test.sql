@@ -26,5 +26,27 @@ set local role service_role;
 select is(public.child_login_recent_failures('kid_old'), 0, 'old failures expire');
 reset role;
 
+-- the 15-minute window: 6 fresh failures count as 6 (the lock number); once they are 16 minutes old, the lock is gone
+insert into public.child_login_failures (username, at)
+  select 'kid_lock', now() - interval '1 minute' from generate_series(1, 6);
+set local role service_role;
+select is(public.child_login_recent_failures('kid_lock'), 6, 'six fresh failures reach the lock number');
+reset role;
+update public.child_login_failures set at = now() - interval '16 minutes' where username = 'kid_lock';
+set local role service_role;
+select is(public.child_login_recent_failures('kid_lock'), 0, 'unlocks once the failures are 15 minutes old');
+reset role;
+-- a failure just inside the window still counts, one just outside does not
+insert into public.child_login_failures (username, at) values
+  ('kid_edge', now() - interval '14 minutes 50 seconds'), ('kid_edge', now() - interval '15 minutes 10 seconds');
+set local role service_role;
+select is(public.child_login_recent_failures('kid_edge'), 1, 'window edge is 15 minutes');
+-- the table keeps no address or other personal column
+reset role;
+select is(
+  (select array_agg(column_name::text order by column_name) from information_schema.columns
+   where table_schema = 'public' and table_name = 'child_login_failures'),
+  array['at','id','username'], 'failure log holds only username and time');
+
 select * from finish();
 rollback;

@@ -12,7 +12,7 @@ How to read this: each row is one criterion from PRD section 14, in the PRD's or
 | 6 | Judge scores hidden until the council publishes | supabase/tests/judge_scoring.test.sql, results_recap.test.sql | Covered |
 | 7 | Audience ratings only after 3 raters | supabase/tests/audience_ratings.test.sql | Covered |
 | 8 | Call clock warns at 50 and 55 minutes | src/features/timer/callClock.test.ts, supabase/tests/call_clock.test.sql | Covered (mocked clock) |
-| 9 | Wrong password 3 times shows CAPTCHA, 6 times locks 15 minutes | src/features/auth/authApi.test.ts (CAPTCHA flag only) | Gap for the 6-attempt, 15-minute lock: no test found (child_login.test.sql does not mention locking). Numbers are CONFIRM |
+| 9 | Wrong password 3 times shows CAPTCHA, 6 times locks 15 minutes | supabase/functions/_shared/childLogin.test.ts (full 3 / 6 sequence, same text for unknown user), supabase/tests/child_login.test.sql (15-minute window), src/features/auth/authApi.test.ts (CAPTCHA flag) | Covered (T-146). Numbers 3, 6 and 15 are CONFIRM settings; they are constants in childLogin.ts, not yet editable settings |
 | 10 | No ad or analytics script | tools/guards.test.mjs, tools/headers.test.mjs (npm run guards) | Covered |
 | 11 | Parent can export and delete a child's data from the dashboard | supabase/tests/parent_dashboard.test.sql | Partly: database and client library only; the dashboard screen and a browser run do not exist yet |
 | 12 | Lighthouse accessibility 90+, no horizontal scroll at 375 px | src/app/a11y.test.tsx (axe in jsdom) | Gap: Lighthouse not run; 375 px layout has no test |
@@ -38,5 +38,5 @@ How to read this: each row is one criterion from PRD section 14, in the PRD's or
 - Everything that needs a real browser: Lighthouse accessibility and performance, 375 px scroll, top-bar width, reduced-motion counters, real keyboard runs. T-114 (Playwright) is blocked, see PROGRESS.md.
 - Live Realtime timing (chat removal in 2 seconds, timer agreement across browsers, private-channel send refusal).
 - The parent dashboard screen for export and delete (library and database are tested).
-- Login lockout numbers (rows 9) need a line-by-line check and a CONFIRM decision.
+- Login lockout numbers (row 9) are tested (T-146); only the CONFIRM decision on the numbers is open.
 - Nothing has been run against live Supabase, Cloudflare or email.
