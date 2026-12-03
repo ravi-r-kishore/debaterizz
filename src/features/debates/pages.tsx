@@ -4,6 +4,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { getSupabase } from '../../lib/supabase';
 import { EmptyState, ErrorState } from '../shell/States';
 import { DebateDetail, DebateList } from './DebateViews';
+import { ScoringPanel } from '../scoring/ScoringPanel';
 import { LiveRoom } from '../debate-room/LiveRoom';
 import { MeetOpenButton, MeetPanel } from './MeetPanel';
 import { getMeetLink, meetStrings, saveMeetLink } from './meet';
@@ -92,6 +93,7 @@ export function DebateDetailPage() {
       />
       {/* The server returns the link only to rostered users and council; everyone else gets null and no panel. */}
       {meetPanel}
+      {debate.data.status === 'finished' && role.data ? <ScoringPanel debateId={id} roster={roster.data ?? []} myId={meId.data ?? null} /> : null}
     </div>
   );
 }
