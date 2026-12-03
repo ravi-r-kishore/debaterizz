@@ -1,0 +1,108 @@
+import { act, cleanup, render, screen, within } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { PublicHomePage } from './HomePage';
+import { publicStrings as s } from './strings';
+
+vi.mock('../../lib/supabase', () => ({
+  getSupabase: () => ({
+    rpc: async () => ({ data: [{ debates_held: 42, dossiers_published: 17 }], error: null }),
+  }),
+}));
+
+function setReducedMotion(reduce: boolean) {
+  window.matchMedia = ((query: string) => ({
+    matches: reduce && query.includes('prefers-reduced-motion'),
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    onchange: null,
+    dispatchEvent: () => false,
+  })) as unknown as typeof window.matchMedia;
+}
+
+function renderHome() {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={qc}>
+      <MemoryRouter>
+        <PublicHomePage />
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+}
+
+describe('home page (PRD 12.6)', () => {
+  beforeEach(() => setReducedMotion(true));
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
+
+  it('has exactly one h1, visible, with a one-line promise', () => {
+    renderHome();
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole('heading', { level: 1 }).className).not.toMatch(/sr-only/);
+    expect(screen.getByText(s.home.sub)).toBeTruthy();
+  });
+
+  it('has three doors that go to the right routes', () => {
+    renderHome();
+    const doors = within(screen.getByRole('navigation', { name: s.home.doorsLabel }));
+    expect(
+      doors.getByRole('link', { name: new RegExp(s.home.doorParent) }).getAttribute('href'),
+    ).toBe('/signup?as=parent');
+    expect(
+      doors.getByRole('link', { name: new RegExp(s.home.doorInvite) }).getAttribute('href'),
+    ).toBe('/signup?as=invite');
+    expect(
+      doors.getByRole('link', { name: new RegExp(s.home.doorLogin) }).getAttribute('href'),
+    ).toBe('/login');
+    expect(doors.getAllByRole('link')).toHaveLength(3);
+  });
+
+  it('shows how it works in 3 cards and who it is for', () => {
+    renderHome();
+    expect(screen.getAllByTestId('how-card')).toHaveLength(3);
+    expect(screen.getByRole('heading', { name: s.home.forTitle })).toBeTruthy();
+    expect(screen.getByText(s.home.forStudents.title)).toBeTruthy();
+    expect(screen.getByText(s.home.forMentors.title)).toBeTruthy();
+  });
+
+  it('keeps the rotating word on the first word under reduced motion', () => {
+    vi.useFakeTimers();
+    renderHome();
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(screen.getByTestId('rotating-word').textContent).toBe(s.home.rotating[0]);
+  });
+
+  it('rotates the word when motion is allowed', () => {
+    setReducedMotion(false);
+    vi.useFakeTimers();
+    renderHome();
+    act(() => {
+      vi.advanceTimersByTime(s.home.rotateMs + 50);
+    });
+    expect(screen.getByTestId('rotating-word').textContent).toBe(s.home.rotating[1]);
+  });
+
+  it('shows the final numbers under reduced motion', async () => {
+    renderHome();
+    expect(await screen.findByText('42')).toBeTruthy();
+    expect(screen.getByText('17')).toBeTruthy();
+  });
+
+  it('shows no photos and makes no external request', () => {
+    const { container } = renderHome();
+    expect(container.querySelectorAll('img')).toHaveLength(0);
+    const src = readFileSync('src/features/public/HomePage.tsx', 'utf8');
+    expect(src).not.toMatch(/https?:\/\//);
+    expect(src).not.toMatch(/bg-gradient|bg-clip-text|blur-/);
+  });
+});
