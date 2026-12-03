@@ -16,5 +16,6 @@ export const dashboardStrings = {
     { to: '/debates', label: 'Sign up for a debate' },
     { to: '/topics', label: 'Write a dossier' },
     { to: '/topics', label: 'Vote on a topic' },
+    { to: '/me/feedback', label: 'See your feedback' },
   ],
 } as const;

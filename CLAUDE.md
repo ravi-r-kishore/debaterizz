@@ -55,7 +55,7 @@ npm run e2e            Playwright journeys
 ## Current state (actuals)
 Keep this section true. It records what exists now, not what is planned (plans live in `PROGRESS.md`). Facts only, checked against the repo before writing. Never put secrets, keys, passwords, real names or real email addresses here. Update it in the same commit as any task that changes routes, migrations, functions, settings names, commands, test counts or live steps. Change the date line each time.
 
-_Last updated: 2026-12-04, through T-026d (written by hand from the repo; later sessions maintain it)._
+_Last updated: 2026-12-04, through T-142b (written by hand from the repo; later sessions maintain it)._
 
 **Live setup (set up by humans)**
 - Site: https://debaterizz.pages.dev (Cloudflare Pages, built from GitHub `main` by Cloudflare; repo `ravi-r-kishore/debaterizz`, public). CI: `.github/workflows/deploy.yml` runs `npm run check`; the optional wrangler deploy step runs only if Cloudflare secrets exist.
@@ -72,8 +72,8 @@ _Last updated: 2026-12-04, through T-026d (written by hand from the repo; later 
 **Routes in `src/app/App.tsx`**
 Public: `about`, `how-it-works`, `contact`, `help`, `terms`, `privacy`, `code-of-conduct`, `login`, `signup`, `set-password`, `forgot-password`. Signed in: `me`, `me/feedback`, `blog` (`blog/write`, `blog/:id`), `topics` (`topics/propose`, `topics/:id`), `resources` (`resources/share`), `dossiers` (`dossiers/:id`, `dossiers/mine`, `dossiers/:id/edit`), `debates` (`debates/:id`), `insights`. Admin: `enrol-authenticator`, `verify-authenticator`, then behind the authenticator guard `queue`, `council` (`decisions`, `start`, `handbook`, `practice`, `settings`) and `operator` (`keys`, `access-log`). Other paths show a "coming soon" page.
 
-**Checks (last run 2026-12-03)**
-- `npm run check` passes: 71 test files, 768 tests. `vite.config.ts` gives tests fake public Supabase values so CI needs no `.env.local`.
+**Checks (last run 2026-12-04)**
+- `npm run check` passes: 91 test files, 982 tests. `vite.config.ts` gives tests fake public Supabase values so CI needs no `.env.local`.
 - `npm run db:test` passes locally: 58 files, 1826 checks (needs Docker).
 - Not run yet: Playwright journeys, Lighthouse, live Realtime timings (T-114, T-150, T-151).
 
