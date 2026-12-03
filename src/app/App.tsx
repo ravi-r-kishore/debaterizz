@@ -3,31 +3,74 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AppShell } from '../features/shell/AppShell';
 import { ComingSoonPage, NotFoundPage } from '../features/shell/pages';
 import type { ShellRole } from '../features/shell/nav';
-import { DashboardPage } from '../features/dashboard/DashboardPage';
-import { FeedbackPage } from '../features/feedback/FeedbackPage';
-import { ForgotPasswordPage, LoginPage, SignupPage } from '../features/auth/pages';
-import {
-  AboutPage,
-  ConductPage,
-  ContactPage,
-  HelpPage,
-  HowItWorksPage,
-  PrivacyPage,
-  PublicHomePage,
-  TermsPage,
-} from '../features/public/pages';
+import { PublicHomePage } from '../features/public/HomePage';
+import { lazyPage } from './lazyPage';
 
-import { CouncilDecisionsPage, CouncilGate, CouncilHandbookPage, CouncilTodayPage, CouncilPracticePage, CouncilStartPage } from '../features/council/pages';
-import { CouncilSettingsPage } from '../features/council-settings/SettingsView';
-import { InsightsPage } from '../features/insights/InsightsView';
-import { OperatorAccessLogPage, OperatorKeysPage, OperatorTodayPage } from '../features/operator/pages';
-import { QueuePage } from '../features/review/QueuePage';
-import { BlogPage, BlogPostPage, WriteBlogPage } from '../features/blog/pages';
-import { ResourcesPage, ShareResourcePage } from '../features/resources/pages';
-import { DossierEditPage, MyDossiersPage } from '../features/dossier/pages';
-import { DossierLibraryPage, DossierReadPage } from '../features/dossier/readerPages';
-import { DebateDetailPage, DebatesPage } from '../features/debates/pages';
-import { ProposeMotionPage, TopicPage, TopicsPage } from '../features/topics/pages';
+// Every page except the shell, the home page and the error pages loads on first visit (PRD 12.9).
+const DashboardPage = lazyPage(
+  () => import('../features/dashboard/DashboardPage'),
+  'DashboardPage',
+);
+const FeedbackPage = lazyPage(() => import('../features/feedback/FeedbackPage'), 'FeedbackPage');
+const ForgotPasswordPage = lazyPage(() => import('../features/auth/pages'), 'ForgotPasswordPage');
+const LoginPage = lazyPage(() => import('../features/auth/pages'), 'LoginPage');
+const SignupPage = lazyPage(() => import('../features/auth/pages'), 'SignupPage');
+const AboutPage = lazyPage(() => import('../features/public/pages'), 'AboutPage');
+const ConductPage = lazyPage(() => import('../features/public/pages'), 'ConductPage');
+const ContactPage = lazyPage(() => import('../features/public/pages'), 'ContactPage');
+const HelpPage = lazyPage(() => import('../features/public/pages'), 'HelpPage');
+const HowItWorksPage = lazyPage(() => import('../features/public/pages'), 'HowItWorksPage');
+const PrivacyPage = lazyPage(() => import('../features/public/pages'), 'PrivacyPage');
+const TermsPage = lazyPage(() => import('../features/public/pages'), 'TermsPage');
+const CouncilDecisionsPage = lazyPage(
+  () => import('../features/council/pages'),
+  'CouncilDecisionsPage',
+);
+const CouncilHandbookPage = lazyPage(
+  () => import('../features/council/pages'),
+  'CouncilHandbookPage',
+);
+const CouncilTodayPage = lazyPage(() => import('../features/council/pages'), 'CouncilTodayPage');
+const CouncilPracticePage = lazyPage(
+  () => import('../features/council/pages'),
+  'CouncilPracticePage',
+);
+const CouncilStartPage = lazyPage(() => import('../features/council/pages'), 'CouncilStartPage');
+const CouncilSettingsPage = lazyPage(
+  () => import('../features/council-settings/SettingsView'),
+  'CouncilSettingsPage',
+);
+const GatedInsightsPage = lazyPage(() => import('./gatedRoutes'), 'GatedInsightsPage');
+const GatedQueuePage = lazyPage(() => import('./gatedRoutes'), 'GatedQueuePage');
+const OperatorAccessLogPage = lazyPage(
+  () => import('../features/operator/pages'),
+  'OperatorAccessLogPage',
+);
+const OperatorKeysPage = lazyPage(() => import('../features/operator/pages'), 'OperatorKeysPage');
+const OperatorTodayPage = lazyPage(() => import('../features/operator/pages'), 'OperatorTodayPage');
+const BlogPage = lazyPage(() => import('../features/blog/pages'), 'BlogPage');
+const BlogPostPage = lazyPage(() => import('../features/blog/pages'), 'BlogPostPage');
+const WriteBlogPage = lazyPage(() => import('../features/blog/pages'), 'WriteBlogPage');
+const ResourcesPage = lazyPage(() => import('../features/resources/pages'), 'ResourcesPage');
+const ShareResourcePage = lazyPage(
+  () => import('../features/resources/pages'),
+  'ShareResourcePage',
+);
+const DossierEditPage = lazyPage(() => import('../features/dossier/pages'), 'DossierEditPage');
+const MyDossiersPage = lazyPage(() => import('../features/dossier/pages'), 'MyDossiersPage');
+const DossierLibraryPage = lazyPage(
+  () => import('../features/dossier/readerPages'),
+  'DossierLibraryPage',
+);
+const DossierReadPage = lazyPage(
+  () => import('../features/dossier/readerPages'),
+  'DossierReadPage',
+);
+const DebateDetailPage = lazyPage(() => import('../features/debates/pages'), 'DebateDetailPage');
+const DebatesPage = lazyPage(() => import('../features/debates/pages'), 'DebatesPage');
+const ProposeMotionPage = lazyPage(() => import('../features/topics/pages'), 'ProposeMotionPage');
+const TopicPage = lazyPage(() => import('../features/topics/pages'), 'TopicPage');
+const TopicsPage = lazyPage(() => import('../features/topics/pages'), 'TopicsPage');
 
 const queryClient = new QueryClient();
 
@@ -62,7 +105,7 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="dossiers/:id" element={<DossierReadPage />} />
           <Route path="dossiers/mine" element={<MyDossiersPage />} />
           <Route path="dossiers/:id/edit" element={<DossierEditPage />} />
-          <Route path="queue" element={<CouncilGate>{(canAct) => <QueuePage readOnly={!canAct} />}</CouncilGate>} />
+          <Route path="queue" element={<GatedQueuePage />} />
           <Route path="council" element={<CouncilTodayPage />} />
           <Route path="council/decisions" element={<CouncilDecisionsPage />} />
           <Route path="council/start" element={<CouncilStartPage />} />
@@ -71,7 +114,7 @@ export function AppRoutes({ viewer = 'visitor' }: { viewer?: ShellRole }) {
           <Route path="debates" element={<DebatesPage />} />
           <Route path="debates/:id" element={<DebateDetailPage />} />
           <Route path="council/settings" element={<CouncilSettingsPage />} />
-          <Route path="insights" element={<CouncilGate>{() => <InsightsPage />}</CouncilGate>} />
+          <Route path="insights" element={<GatedInsightsPage />} />
           <Route path="operator" element={<OperatorTodayPage />} />
           <Route path="operator/keys" element={<OperatorKeysPage />} />
           <Route path="operator/access-log" element={<OperatorAccessLogPage />} />

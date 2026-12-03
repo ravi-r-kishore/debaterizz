@@ -1,7 +1,8 @@
-import { renderToStaticMarkup } from 'react-dom/server';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { AppRoutes } from './App';
+import { shellStrings } from '../features/shell/strings';
 // @ts-expect-error plain .mjs helper without types
 import { countH1, findImgsWithoutAlt } from '../../tools/guards-lib.mjs';
 
@@ -28,16 +29,24 @@ const paths = [
   '/no-such-page',
 ];
 
-describe.each(paths)('route %s', (path) => {
-  const html = renderToStaticMarkup(
+afterEach(cleanup);
+
+/** Renders a route and waits for its lazily loaded page to replace the loading message. */
+async function renderRoute(path: string): Promise<string> {
+  const { container } = render(
     <MemoryRouter initialEntries={[path]}>
       <AppRoutes viewer="council" />
     </MemoryRouter>,
   );
-  it('has exactly one h1', () => {
-    expect(countH1(html)).toBe(1);
+  await waitFor(() => expect(screen.queryByText(shellStrings.loadingPage)).toBeNull());
+  return container.innerHTML;
+}
+
+describe.each(paths)('route %s', (path) => {
+  it('has exactly one h1', async () => {
+    expect(countH1(await renderRoute(path))).toBe(1);
   });
-  it('has alt text on every img', () => {
-    expect(findImgsWithoutAlt(html)).toEqual([]);
+  it('has alt text on every img', async () => {
+    expect(findImgsWithoutAlt(await renderRoute(path))).toEqual([]);
   });
 });

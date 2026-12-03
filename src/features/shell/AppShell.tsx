@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { menuItems, tabItems, type ShellRole } from './nav';
 import { shellStrings as s } from './strings';
@@ -91,7 +91,9 @@ export function AppShell({ viewer = 'visitor' }: { viewer?: ShellRole }) {
         tabIndex={-1}
         className="mx-auto min-h-[60vh] max-w-page px-4 py-6 pb-24 lg:pb-6"
       >
-        <Outlet />
+        <Suspense fallback={<p role="status">{s.loadingPage}</p>}>
+          <Outlet />
+        </Suspense>
       </main>
       <footer
         aria-label={s.footerLabel}

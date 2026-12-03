@@ -8,6 +8,7 @@ export const shellStrings = {
   themeToDark: 'Switch to dark theme',
   logIn: 'Log in',
   footerLabel: 'Footer',
+  loadingPage: 'Loading the page…',
   footerNote: 'A free, student-run debating portal.',
   footerLinks: [
     { to: '/about', label: 'About' },

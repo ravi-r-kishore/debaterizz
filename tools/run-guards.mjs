@@ -3,7 +3,13 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { checkHeadersFile, findDangerousHtml, findInlineScripts, findSecrets } from './headers-lib.mjs';
+import {
+  checkHeadersFile,
+  findDangerousHtml,
+  findInlineScripts,
+  findSecrets,
+} from './headers-lib.mjs';
+import { checkSplit, firstLoadScripts } from './perf-lib.mjs';
 import {
   CSS_BUDGET_BYTES,
   JS_BUDGET_BYTES,
@@ -31,14 +37,27 @@ for (const f of existsSync(assets) ? readdirSync(assets) : []) {
   if (f.endsWith('.js')) js += size;
   if (f.endsWith('.css')) css += size;
 }
+// T-113: the 250 KB budget is for the first load (what index.html loads at once), and routes must be split.
+const firstLoad = firstLoadScripts(html).reduce((sum, src) => {
+  const file = join(dist, src.replace(/^\//, ''));
+  return sum + (existsSync(file) ? gzipSize(readFileSync(file)) : 0);
+}, 0);
+const chunks = existsSync(assets) ? readdirSync(assets).filter((f) => f.endsWith('.js')).length : 0;
+const splitErr = checkSplit({ chunks });
+if (splitErr) errors.push(splitErr);
+const firstErr = checkBudget('First-load JavaScript', firstLoad, JS_BUDGET_BYTES);
+if (firstErr) errors.push(firstErr);
 const jsErr = checkBudget('JavaScript', js, JS_BUDGET_BYTES);
 const cssErr = checkBudget('CSS', css, CSS_BUDGET_BYTES);
 if (jsErr) errors.push(jsErr);
 if (cssErr) errors.push(cssErr);
 
 // T-110: the built site must ship the security headers, no inline script, no raw HTML injection, no secrets.
-if (!existsSync(join(dist, '_headers'))) errors.push('dist/_headers is missing (it comes from public/_headers)');
-else for (const e of checkHeadersFile(readFileSync(join(dist, '_headers'), 'utf8'))) errors.push(`_headers: ${e}`);
+if (!existsSync(join(dist, '_headers')))
+  errors.push('dist/_headers is missing (it comes from public/_headers)');
+else
+  for (const e of checkHeadersFile(readFileSync(join(dist, '_headers'), 'utf8')))
+    errors.push(`_headers: ${e}`);
 for (const e of findInlineScripts(html)) errors.push(`built HTML: ${e}`);
 
 const SKIP = /(^|\/)(node_modules|dist|\.git)\//;
@@ -49,7 +68,8 @@ for (const f of tracked.status === 0 ? tracked.stdout.split('\n').filter(Boolean
   const text = readFileSync(f, 'utf8');
   for (const s of findSecrets(text)) errors.push(`possible secret in ${f}: ${s}`);
   if (/^src\/.*\.(ts|tsx)$/.test(f) && !/\.test\.tsx?$/.test(f)) {
-    for (const d of findDangerousHtml(text)) errors.push(`raw HTML injection in ${f}: ${d} (use React text, or DOMPurify on purpose)`);
+    for (const d of findDangerousHtml(text))
+      errors.push(`raw HTML injection in ${f}: ${d} (use React text, or DOMPurify on purpose)`);
   }
 }
 

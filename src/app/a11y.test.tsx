@@ -2,8 +2,8 @@
 // and reduced-motion and keyboard-order checks. Colour contrast is checked on the tokens in
 // src/styles/tokens.test.ts (jsdom has no layout, so axe cannot measure it here).
 import { readFileSync } from 'node:fs';
-import { cleanup, render } from '@testing-library/react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { shellStrings } from '../features/shell/strings';
 import { MemoryRouter } from 'react-router-dom';
 import axe from 'axe-core';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -43,10 +43,14 @@ describe.each(['light', 'dark'] as const)('axe, %s theme', (theme) => {
         <AppRoutes viewer="council" />
       </MemoryRouter>,
     );
+    await waitFor(() => expect(screen.queryByText(shellStrings.loadingPage)).toBeNull());
     const r = await axe.run(document.body, {
       rules: { 'color-contrast': { enabled: false }, 'page-has-heading-one': { enabled: false } },
     });
     expect(r.violations.map((v) => `${v.id}: ${v.nodes[0]?.html.slice(0, 120)}`)).toEqual([]);
+    expect(
+      document.body.querySelector('[tabindex]:not([tabindex="0"]):not([tabindex^="-"])'),
+    ).toBeNull();
   });
 });
 
@@ -63,16 +67,6 @@ describe('keyboard order', () => {
     expect(first?.getAttribute('href')).toMatch(/^#/);
     const target = first?.getAttribute('href')?.slice(1) ?? '';
     expect(document.getElementById(target)).not.toBeNull();
-  });
-  it('no positive tabindex anywhere', () => {
-    for (const path of paths) {
-      const html = renderToStaticMarkup(
-        <MemoryRouter initialEntries={[path]}>
-          <AppRoutes viewer="council" />
-        </MemoryRouter>,
-      );
-      expect(html, path).not.toMatch(/tabindex="[1-9]/i);
-    }
   });
 });
 
