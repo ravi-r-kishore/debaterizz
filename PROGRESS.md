@@ -82,7 +82,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 
 ### M6. The live debate page 🔒
 - [x] T-060 Timer engine as a pure library (`src/lib/wsdc`) (`npm run check` passes, 20 new tests. presets.ts: Standard 5 and 3 minutes, Short 4 and 2, order P1 O1 P2 O2 P3 O3 then Opposition reply, then Proposition reply. timer.ts: pure state machine with `now` passed in (start, pause, resume, next, reset, finished), view() gives remaining, overrun (the clock never stops), phase and whether a POI is allowed. Protected time 60 s for 5-minute speeches and 30 s for shorter, set per debate with createTimer(preset, {protectedMs}) and cut so the two ends never overlap; replies never allow POIs; invalid transitions return the same object. Decision: POIs count as allowed only while the clock is running. T-061 will wire this to the server)
-- [ ] T-061 🔒 Shared timer
+- [x] T-061 🔒 Shared timer (migration 47 and pgTAP pass, `npm run check` passes; tests first. Database: timer_control (start, pause, resume, next, reset, set_preset; only a rostered moderator or acting council; starting makes the debate live; a finished timer stays finished), get_timer for reconnect (carries the server clock), trigger blocking direct writes to timer columns even by council, private channel debate:<id>:timer with a listen-only policy on realtime.messages and no client send policy. Browser: src/features/timer/sharedTimer.ts with clock offset, reply checks, listenTimer; tests show two browsers with different clocks agree within 1 s. Not done here: the timer screen itself (T-066 assembles it) and a real two-browser run against live realtime, see HUMAN-TODO.md)
 - [ ] T-062 Call clock
 - [ ] T-063 POI and open-floor queue
 - [ ] T-064 🔒 Side panel
