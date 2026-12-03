@@ -31,6 +31,9 @@ Deno.serve(async (req) => {
       // T-093e: delete takedown copies once their 90 days are over
       const { error: takedownError } = await admin.rpc('takedown_purge');
       if (takedownError) return null;
+      // T-093f: lock children whose parent has not reviewed a material consent change within the grace period
+      const { error: reconsentError } = await admin.rpc('reconsent_enforce');
+      if (reconsentError) return null;
       // T-090: remove photo files of deleted children (SQL cannot delete from Storage)
       const { data: queued } = await admin.rpc('pending_storage_cleanup');
       const done: number[] = [];
