@@ -4,6 +4,7 @@ export const operatorStrings = {
   notTracked: 'Not tracked yet',
   nothingWaiting: 'Nothing is waiting.',
   oldest: (age: string) => `Oldest has waited ${age}`,
+  dueIn: (n: number) => (n < 0 ? 'The soonest one is overdue' : n === 0 ? 'The soonest is due today' : `The soonest is due in ${n} days`),
   underHour: 'under an hour',
   hours: (n: number) => `${n} hours`,
   days: (n: number) => `${n} days`,

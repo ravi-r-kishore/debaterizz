@@ -84,6 +84,13 @@ describe('Operator Today', () => {
     expect(screen.getAllByText('Not tracked yet').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('3 of 5 council members are on cover')).toBeTruthy();
   });
+  it('shows the days left on the soonest data request', () => {
+    wrap(<OperatorTodayView data={parseOperatorToday({ ...raw, data_requests: 2, data_requests_due_days: 12 })} now={NOW} onAway={vi.fn()} error={false} />);
+    expect(screen.getByText('The soonest is due in 12 days')).toBeTruthy();
+    cleanup();
+    wrap(<OperatorTodayView data={parseOperatorToday({ ...raw, data_requests: 1, data_requests_due_days: -2 })} now={NOW} onAway={vi.fn()} error={false} />);
+    expect(screen.getByText('The soonest one is overdue')).toBeTruthy();
+  });
   it('shows the health strip with amber and red labels', () => {
     wrap(<OperatorTodayView data={parseOperatorToday(raw)} now={NOW} onAway={vi.fn()} error={false} />);
     expect(screen.getByText('Database size').closest('li')?.textContent).toMatch(/Getting full/);

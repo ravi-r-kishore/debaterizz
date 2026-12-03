@@ -27,6 +27,7 @@ export interface OperatorToday {
   hidden: number;
   hiddenOldestHours: number;
   dataRequests: number | null;
+  dataRequestsDueDays: number | null;
   mentorApplications: number;
   reportsOver48h: number;
   councilActive: number;
@@ -76,6 +77,7 @@ export function parseOperatorToday(raw: unknown): OperatorToday {
     hidden: num(r.hidden),
     hiddenOldestHours: num(r.hidden_oldest_hours),
     dataRequests: numOrNull(r.data_requests),
+    dataRequestsDueDays: numOrNull(r.data_requests_due_days),
     mentorApplications: num(r.mentor_applications),
     reportsOver48h: num(r.reports_over_48h),
     councilActive: num(r.council_active),

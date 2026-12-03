@@ -74,7 +74,12 @@ export function OperatorTodayView({
         {data.dataRequests === null ? (
           <Card title={t.cards.dataRequests} value="–" note={t.notTracked} to="/operator/requests" />
         ) : (
-          <Card title={t.cards.dataRequests} value={String(data.dataRequests)} to="/operator/requests" />
+          <Card
+            title={t.cards.dataRequests}
+            value={String(data.dataRequests)}
+            note={data.dataRequests > 0 && data.dataRequestsDueDays !== null ? t.dueIn(data.dataRequestsDueDays) : t.nothingWaiting}
+            to="/operator/requests"
+          />
         )}
         <Card title={t.cards.mentors} value={String(data.mentorApplications)} to="/operator/mentors" />
         <Card title={t.cards.reports} value={String(data.reportsOver48h)} to="/operator/reports" />
