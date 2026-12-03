@@ -125,7 +125,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [!] BLOCKED-AGENT: T-114 Playwright end-to-end suite for 8 journeys. Playwright is not a dependency yet, no browsers are installed, and e2e/ is empty. Several journeys have no screens to drive: parent dashboard export and delete, Report button and dialog, scheduler, roster, judge ballot, recap and results screens, invite-code screen. Child login also needs the Edge Functions served (H-3). These are listed as "Not done here" in T-022 to T-093. Unblock: wire those screens, run `npx playwright install chromium`, serve functions locally, then write the 8 journeys.
 
 ### M12. Operations and launch
-- [ ] T-120 🔒 ⛔ H-9 Keep-alive and backup
+- [x] T-120 🔒 ⛔ H-9 Keep-alive and backup (live steps pending H-9; `npm run check` passes. Tests first (tools/backup.test.mjs failed on the missing module and workflow). tools/backup-lib.mjs: AES-256-GCM, scrypt key, 16-character minimum passphrase, wrong passphrase or changed byte is refused. tools/backup.mjs: backup and restore commands using pg_dump and psql. .github/workflows/keepalive.yml: weekly POST to public_totals with the public key only, skipped without secrets. docs/runbooks/restore.md. NOT done: the restore test on a fresh local database was not run, because Docker commands were not allowed in this session; "Restore test passes" is therefore unverified and listed in HUMAN-TODO. Also not done: heartbeat calls, Storage photo backup)
 - [ ] T-121 ⛔ H-1/H-7 Deployment docs
 - [ ] T-122 Student contributor docs
 - [ ] T-123 Acceptance traceability

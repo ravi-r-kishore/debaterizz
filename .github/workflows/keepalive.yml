@@ -1,0 +1,24 @@
+name: keepalive
+# Pings the live project once a week so a free-tier project is not paused for
+# inactivity. Needs repository secrets SUPABASE_URL and SUPABASE_ANON_KEY (H-3, H-9).
+# Uses the public anon key only. Without the secrets the job is skipped.
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+    steps:
+      - name: Ping the project
+        if: ${{ env.SUPABASE_URL != '' && env.SUPABASE_ANON_KEY != '' }}
+        run: |
+          curl --fail --silent --show-error --max-time 30 -X POST \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Content-Type: application/json" -d '{}' \
+            "$SUPABASE_URL/rest/v1/rpc/public_totals" > /dev/null
