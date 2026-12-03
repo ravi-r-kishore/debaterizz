@@ -9,6 +9,18 @@ export interface MeetPanelProps {
   onSave: (link: string | null) => void;
 }
 
+export function MeetOpenButton({ link }: { link: string }) {
+  return (
+    <>
+      <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-brand px-6 font-semibold text-on-brand">
+        {s.open}
+        <span className="sr-only"> ({s.opensNewTab})</span>
+      </a>
+      <p role="note" className="w-full rounded-input border border-border bg-surface p-3">{s.banner}</p>
+    </>
+  );
+}
+
 export function MeetPanel({ link, canEdit, message, onSave }: MeetPanelProps) {
   const [value, setValue] = useState('');
   return (

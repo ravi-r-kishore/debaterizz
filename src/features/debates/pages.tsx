@@ -4,7 +4,8 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { getSupabase } from '../../lib/supabase';
 import { EmptyState, ErrorState } from '../shell/States';
 import { DebateDetail, DebateList } from './DebateViews';
-import { MeetPanel } from './MeetPanel';
+import { LiveRoom } from '../debate-room/LiveRoom';
+import { MeetOpenButton, MeetPanel } from './MeetPanel';
 import { getMeetLink, meetStrings, saveMeetLink } from './meet';
 import { filterFromParams, loadDebate, loadDebates, loadMyId, loadMyRole, loadMySignup, loadRoster, pageFromParams } from './list';
 import { listStrings as s } from './listStrings';
@@ -59,6 +60,24 @@ export function DebateDetailPage() {
     setMeetMessage(r === 'ok' ? (link ? meetStrings.saved : meetStrings.cleared) : meetStrings[r]);
     await qc.invalidateQueries({ queryKey: ['meet-link', id] });
   };
+  const meetPanel = link.data || canEdit ? <MeetPanel link={link.data ?? null} canEdit={canEdit && live} message={meetMessage} onSave={(l) => void saveLink(l)} /> : null;
+  // The live room is for signed-in people only; the server's rules still decide what each may do.
+  if (debate.data.status === 'live' && role.data) {
+    return (
+      <div className="space-y-6">
+        <LiveRoom
+          debateId={id}
+          motion={debate.data.motion_text}
+          status={debate.data.status}
+          roster={roster.data ?? []}
+          myId={meId.data ?? null}
+          isModerator={canEdit}
+          meet={link.data ? <MeetOpenButton link={link.data} /> : null}
+        />
+        {canEdit ? meetPanel : null}
+      </div>
+    );
+  }
   return (
     <div className="space-y-6">
       <DebateDetail
@@ -72,7 +91,7 @@ export function DebateDetailPage() {
         onWithdraw={() => void run(() => withdrawSignup(getSupabase(), id))}
       />
       {/* The server returns the link only to rostered users and council; everyone else gets null and no panel. */}
-      {link.data || canEdit ? <MeetPanel link={link.data ?? null} canEdit={canEdit && live} message={meetMessage} onSave={(l) => void saveLink(l)} /> : null}
+      {meetPanel}
     </div>
   );
 }
