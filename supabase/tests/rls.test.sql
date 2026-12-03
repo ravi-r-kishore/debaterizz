@@ -175,7 +175,8 @@ select is((select count(*)::int from public.scores where debate_id = '30000000-0
 select throws_ok($$insert into public.scores (debate_id, judge_id, speaker_id, style, content, strategy) values ('30000000-0000-0000-0000-000000000001', tests.u('a1'), tests.u('a1'), 40, 40, 20)$$, '42501', null, 's1 cannot score themselves');
 select is((select count(*)::int from public.results), 1, 's1 sees published results only');
 select is((select count(*)::int from public.polls), 1, 's1 sees own poll vote');
-select lives_ok($$insert into public.polls (debate_id, phase, user_id, vote) values ('30000000-0000-0000-0000-000000000001', 'after', tests.u('a1'), 'opp')$$, 's1 can vote in the poll');
+-- T-065: votes go only through debate_poll_cast (timing rules live there); a direct insert is refused.
+select throws_ok($$insert into public.polls (debate_id, phase, user_id, vote) values ('30000000-0000-0000-0000-000000000001', 'after', tests.u('a1'), 'opp')$$, '42501', null, 's1 cannot write a poll vote directly (only through debate_poll_cast)');
 select throws_ok($$insert into public.polls (debate_id, phase, user_id, vote) values ('30000000-0000-0000-0000-000000000001', 'after', tests.u('a2'), 'opp')$$, '42501', null, 's1 cannot vote as s2');
 select is((select count(*)::int from public.chat_messages), 1, 's1 (chat consent on) sees unblocked chat only');
 select lives_ok($$insert into public.chat_messages (debate_id, user_id, text) values ('30000000-0000-0000-0000-000000000001', tests.u('a1'), 'fake hi')$$, 's1 can chat when allowed');
