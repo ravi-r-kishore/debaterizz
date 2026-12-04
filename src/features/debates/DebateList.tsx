@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, Chip, StatusChip } from '../../components/ui';
+import { Art } from '../../components/art/Art';
+import { motionCover } from '../../components/art/artMap';
 import { formatIst } from './ist';
 import { DEBATE_FILTERS, DEBATE_PAGE_SIZE, type DebateFilter, type DebateRow } from './list';
 import { listStrings as s } from './listStrings';
@@ -22,7 +24,8 @@ function DebateCard({ d }: { d: DebateRow }) {
   const open = d.status === 'scheduled' || d.status === 'open';
   return (
     <li>
-      <Card className="space-y-2 transition-shadow duration-150 motion-safe:hover:shadow-md">
+      <Card className="space-y-2 overflow-hidden transition-shadow duration-150 motion-safe:hover:shadow-md">
+        <Art name={motionCover(null)} className="h-24 w-full rounded-card object-cover" />
         <div className="flex flex-wrap items-center gap-2">
           <StatusChip status={chipStatus(d.status)} />
           <span className="font-semibold">{s.status[d.status]}</span>

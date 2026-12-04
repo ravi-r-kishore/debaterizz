@@ -20,6 +20,14 @@ describe('debate list', () => {
     expect(screen.getByText(/4:00/)).toBeTruthy();
     expect(screen.getByRole('link', { name: /See details/ }).getAttribute('href')).toBe('/debates/d1');
   });
+  it('each card has a decorative, sized, lazy cover and links by the motion title', () => {
+    const { container } = wrap(<DebateList items={[row()]} filter="upcoming" page={1} onFilter={() => {}} onPage={() => {}} />);
+    const img = container.querySelector('li img');
+    expect(img?.getAttribute('alt')).toBe('');
+    expect(img?.getAttribute('width')).not.toBeNull();
+    expect(img?.getAttribute('loading')).toBe('lazy');
+    expect(screen.getByRole('link', { name: /This house tests things/ })).toBeTruthy();
+  });
   it('filter chips are toggle buttons and call back', () => {
     const onFilter = vi.fn();
     wrap(<DebateList items={[]} filter="upcoming" page={1} onFilter={onFilter} onPage={() => {}} />);
