@@ -36,6 +36,20 @@ describe('timer card look', () => {
   });
 });
 
+describe('room header', () => {
+  it('shows a decorative motion cover above the motion title', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <RoomLayout debateId="d" motion="This house bans homework" statusLabel="Live" meet={null} timer={null} strip={null} queue={null} side={null} />
+      </MemoryRouter>,
+    );
+    const img = container.querySelector('img');
+    expect(img?.getAttribute('alt')).toBe('');
+    expect(img?.getAttribute('src')).toContain('motion-homework');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('This house bans homework');
+  });
+});
+
 describe('layout switches at 1024 px', () => {
   it('uses lg breakpoints for two columns, sticky timer and the always-visible side panel', () => {
     const { container } = render(
