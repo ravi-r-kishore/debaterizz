@@ -37,7 +37,7 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 - Live check for T-022/T-023 (needs Deno via the Supabase CLI): run `npx supabase functions serve` locally, create a child with a fake parent token, log in as the child, and confirm Auth accepts the `.invalid` address (see docs/spikes/S3.md). Then deploy both functions (human step) with secrets ALLOWED_ORIGIN and TURNSTILE_SECRET_KEY.
 
 ## From T-142d (JavaScript budget)
-- Total JS is 255393 of 256000 bytes gzip, so new screens cannot be added. Decide: raise the budget in tools/guards-lib.mjs (JS_BUDGET_BYTES), or approve size savings. Then wire `src/features/roster-admin` (see PROGRESS.md T-142d) and continue T-143 onward.
+- DONE 2026-12-04: budget raised to 256 KB (DECISIONS R4). T-142d wiring and T-143 are open again.
 
 ## From T-026a (first-admin bootstrap)
 - Before the first real family: an adult runs `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node tools/bootstrap-admin.mjs` once against the live project, using two admin emails (not parent accounts). Print the recovery codes, seal them, give each envelope to the other adult (H-18). Then each adult enrols an authenticator app. Not run by the build.
@@ -76,4 +76,4 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 - Photo files in Storage are not in the backup file; decide how they are saved.
 
 ## From T-163 (JS budget)
-- Decide: raise the 256000-byte JS budget in tools/perf-lib.mjs, or free about 1 KB (more for T-164 to T-167). The finished, uncommitted T-163 work sits in the working tree; once the budget is settled, run npm run check, then commit it as "T-163: home and public pages restyle" and tick the task.
+- DONE 2026-12-04: budget raised to 256 KB (DECISIONS R4). T-163 can now be checked and committed by autobuild.

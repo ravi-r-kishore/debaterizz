@@ -68,3 +68,9 @@ N1 parent dashboard and consent records, N2 review queue, N3 judge scoring, N4 h
 | R1 | Visual direction for teens 13 to 17? | "Follow neon.com as the guide", dark theme only, neon red and gold instead of blue and green, soft glow (not more), stylised 3D-toy images made by me with Nano Banana 2. | `docs/design/README.md` is the design authority. PRD section 12 carries an amendment. Light theme, toggle, Prop blue, Opp orange and XP amber are removed. Glow, hero images and generated art are allowed; stock photos and gradient text are not. |
 | R2 | Alt text and a dark overlay behind text on images? | Not required as conditions. | Decorative art uses `alt=""`. An overlay is optional. |
 | R3 | When is the rebuild done? | Design first, then rebuild with no rework. | Tasks T-160 to T-167 (M13b in `PROGRESS.md`) come before the remaining new screens, so new screens are built once in the new look. |
+
+## 4 Dec 2026: JavaScript budget
+
+| # | Question | You said | Result |
+|---|---|---|---|
+| R4 | T-163 (Home restyle) was 98 bytes over the 250 KB JavaScript budget and autobuild stopped. What now? | Raise the budget to 256 KB. | `JS_BUDGET_BYTES` is 256 * 1024 (262144 bytes) in `tools/guards-lib.mjs`; PRD 12.9 and the acceptance table say 256 KB. T-163, T-142d and T-143 are open again. CSS stays at 40 KB. Still far below Debatrix (about 400 KB). |

@@ -21,7 +21,7 @@ How to read this: each row is one criterion from PRD section 14, in the PRD's or
 | 15 | No third-party font, script or tracker | tools/guards.test.mjs, tools/headers.test.mjs | Covered |
 | 16 | Top bar collapses below 1024 px, one line | src/features/shell/shell.test.tsx (slide-out menu) | Partly: no real-browser width test |
 | 17 | Insights: no names, counts under 5 hidden, from metrics_daily only | supabase/tests/metrics_insights.test.sql; src/features/insights tests | Covered |
-| 18 | First-load JS under 250 KB, CSS under 40 KB | tools/perf.test.mjs, npm run guards | Covered |
+| 18 | First-load JS under 256 KB, CSS under 40 KB | tools/perf.test.mjs, npm run guards | Covered |
 | 19 | Council can hide and mute (24 h max) but is denied account actions and parent contacts | supabase/tests/council_tools.test.sql, council_access.test.sql | Covered |
 | 20 | Hides and mutes appear in the Operator's list; no acting on own item | supabase/tests/operator_hidden.test.sql, review_queue.test.sql | Covered |
 | 21 | Council flag refused without parent's council consent | supabase/tests/council_access.test.sql, operator_base.test.sql | Covered |

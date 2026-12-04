@@ -560,7 +560,7 @@ Dropped: marquee ticker, orb drift, float, gradient shift, CTA shimmer, line dra
 - Subtitles are not available in Phase 1 (Meet captions can be turned on by the viewer).
 
 ### 12.9 Performance budget (design side)
-- First load: JavaScript under 250 KB compressed, CSS under 40 KB compressed (Debatrix ships about 400 KB of JavaScript and 110 KB of CSS).
+- First load: JavaScript under 256 KB compressed, CSS under 40 KB compressed (Debatrix ships about 400 KB of JavaScript and 110 KB of CSS).
 - Split code by route. The debate page loads its realtime code only on that page.
 - Fonts: Inter variable subset (Latin), one file under 100 KB, preloaded.
 - Images: WebP or SVG, `width` and `height` set, lazy-loaded below the fold. No stock photo heroes.
@@ -587,7 +587,7 @@ Dropped: marquee ticker, orb drift, float, gradient shift, CTA shimmer, line dra
 ## 13. Non-functional requirements
 | Area | Target |
 |---|---|
-| Speed | Largest content paint under 2.5 s on 4G. First script under 250 KB compressed. |
+| Speed | Largest content paint under 2.5 s on 4G. First script under 256 KB compressed. |
 | Accessibility | WCAG 2.1 AA. Keyboard-usable debate page. |
 | Availability | Free plan; planned downtime announced on the home banner. |
 | Privacy | Privacy notice in plain language, consent records, export and delete, cookie banner that declines non-essential cookies by default. |
@@ -645,7 +645,7 @@ Dropped: marquee ticker, orb drift, float, gradient shift, CTA shimmer, line dra
 - The top bar collapses to a slide-out menu below 1024 px and never wraps onto two lines.
 - The Insights page shows no names, hides any count under 5, and loads from `metrics_daily` only.
 - No analytics, advertising or tracking script loads on any page (checked by a build test).
-- First-load JavaScript is under 250 KB and CSS under 40 KB (compressed).
+- First-load JavaScript is under 256 KB and CSS under 40 KB (compressed).
 - A council member can hide an item and mute a user for up to 24 hours. They get a denial (checked in the database) on suspending, removing, deleting or resetting any account, and on reading any parent contact detail.
 - Every hide and mute appears in the Operator's review list. A council member can't act on their own item.
 - A council flag is refused unless the parent's council consent is saved.

@@ -37,7 +37,7 @@ for (const f of existsSync(assets) ? readdirSync(assets) : []) {
   if (f.endsWith('.js')) js += size;
   if (f.endsWith('.css')) css += size;
 }
-// T-113: the 250 KB budget is for the first load (what index.html loads at once), and routes must be split.
+// T-113: the 256 KB budget is for the first load (what index.html loads at once), and routes must be split.
 const firstLoad = firstLoadScripts(html).reduce((sum, src) => {
   const file = join(dist, src.replace(/^\//, ''));
   return sum + (existsSync(file) ? gzipSize(readFileSync(file)) : 0);
