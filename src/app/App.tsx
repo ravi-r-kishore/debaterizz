@@ -16,7 +16,11 @@ const DashboardPage = lazyPage(
 );
 const ConcernsPage = lazyPage(() => import('../features/operator-concerns/ConcernsPage'), 'ConcernsPage');
 const HiddenPage = lazyPage(() => import('../features/operator-hidden/HiddenPage'), 'HiddenPage');
-const AccountsPage = lazyPage(() => import('../features/operator-accounts/AccountsPage'), 'AccountsPage');
+const OperatorSettingsPage = lazyPage(
+  () => import('../features/operator-settings/OperatorSettingsPage'),
+  'OperatorSettingsPage',
+);
+const AccountsPage =lazyPage(() => import('../features/operator-accounts/AccountsPage'), 'AccountsPage');
 const DataRequestsPage =lazyPage(() => import('../features/operator-requests/DataRequestsPage'), 'DataRequestsPage');
 const BadgesPage =lazyPage(() => import('../features/engagement/pages'), 'BadgesPage');
 const LeaderboardPage = lazyPage(() => import('../features/engagement/pages'), 'LeaderboardPage');
@@ -170,6 +174,7 @@ export function AppRoutes({
             <Route path="operator/accounts" element={<AccountsPage />} />
             <Route path="operator/concerns" element={<ConcernsPage />} />
             <Route path="operator/hidden" element={<HiddenPage />} />
+            <Route path="operator/settings" element={<OperatorSettingsPage />} />
             <Route path="operator/reports" element={<OperatorReportsPage />} />
             {[
               'council/codes',

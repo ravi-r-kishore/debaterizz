@@ -1,6 +1,7 @@
 export const operatorStrings = {
   title: 'Today',
   open: 'Open',
+  settingsLink: 'Settings and filter lists',
   notTracked: 'Not tracked yet',
   nothingWaiting: 'Nothing is waiting.',
   oldest: (age: string) => `Oldest has waited ${age}`,

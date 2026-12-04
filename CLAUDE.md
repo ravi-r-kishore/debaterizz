@@ -55,7 +55,7 @@ npm run e2e            Playwright journeys
 ## Current state (actuals)
 Keep this section true. It records what exists now, not what is planned (plans live in `PROGRESS.md`). Facts only, checked against the repo before writing. Never put secrets, keys, passwords, real names or real email addresses here. Update it in the same commit as any task that changes routes, migrations, functions, settings names, commands, test counts or live steps. Change the date line each time.
 
-_Last updated: 2026-12-04, through T-143b (written by hand from the repo; later sessions maintain it). The site is dark only (neon tokens, no theme toggle)._
+_Last updated: 2026-12-04, through T-144c2a (written by hand from the repo; later sessions maintain it). The site is dark only (neon tokens, no theme toggle)._
 
 **Live setup (set up by humans)**
 - Site: https://debaterizz.pages.dev (Cloudflare Pages, built from GitHub `main` by Cloudflare; repo `ravi-r-kishore/debaterizz`, public). CI: `.github/workflows/deploy.yml` runs `npm run check`; the optional wrangler deploy step runs only if Cloudflare secrets exist.
@@ -70,10 +70,10 @@ _Last updated: 2026-12-04, through T-143b (written by hand from the repo; later 
 - Scheduled jobs (`nightly-job`, `send-weekly-invite`) are scheduled by `.github/workflows/schedule.yml` (daily). It does nothing until a human adds the repo secrets `SCHEDULER_SECRET` and `SUPABASE_FUNCTIONS_URL`.
 
 **Routes in `src/app/App.tsx`**
-Public: `about`, `how-it-works`, `contact`, `help`, `terms`, `privacy`, `code-of-conduct`, `login`, `signup`, `set-password`, `forgot-password`. Signed in: `me`, `me/feedback`, `me/badges`, `leaderboard`, `invite`, `mentor/apply`, `blog` (`blog/write`, `blog/:id`), `topics` (`topics/propose`, `topics/:id`), `resources` (`resources/share`), `dossiers` (`dossiers/:id`, `dossiers/mine`, `dossiers/:id/edit`), `debates` (`debates/:id`), `insights`. Admin: `enrol-authenticator`, `verify-authenticator`, then behind the authenticator guard `queue`, `council` (`schedule`, `decisions`, `start`, `handbook`, `practice`, `settings`) and `operator` (`keys`, `access-log`, `mentors`, `requests`, `accounts`, `concerns`, `hidden`). Other paths show a "coming soon" page.
+Public: `about`, `how-it-works`, `contact`, `help`, `terms`, `privacy`, `code-of-conduct`, `login`, `signup`, `set-password`, `forgot-password`. Signed in: `me`, `me/feedback`, `me/badges`, `leaderboard`, `invite`, `mentor/apply`, `blog` (`blog/write`, `blog/:id`), `topics` (`topics/propose`, `topics/:id`), `resources` (`resources/share`), `dossiers` (`dossiers/:id`, `dossiers/mine`, `dossiers/:id/edit`), `debates` (`debates/:id`), `insights`. Admin: `enrol-authenticator`, `verify-authenticator`, then behind the authenticator guard `queue`, `council` (`schedule`, `decisions`, `start`, `handbook`, `practice`, `settings`) and `operator` (`keys`, `access-log`, `mentors`, `requests`, `accounts`, `concerns`, `hidden`, `settings`). Other paths show a "coming soon" page.
 
 **Checks (last run 2026-12-04)**
-- `npm run check` passes: 106 test files, 1097 tests. `npm run e2e` (16 Playwright tests: smoke plus PRD criteria 12, 14, 16 on public pages; passes) and `npm run lighthouse` run locally after `npx playwright install chromium`. `vite.config.ts` gives tests fake public Supabase values so CI needs no `.env.local`.
+- `npm run check` passes: 107 test files, 1105 tests. `npm run e2e` (16 Playwright tests: smoke plus PRD criteria 12, 14, 16 on public pages; passes) and `npm run lighthouse` run locally after `npx playwright install chromium`. `vite.config.ts` gives tests fake public Supabase values so CI needs no `.env.local`.
 - `npm run db:test` passes locally: 59 files, 1861 checks (needs Docker).
 - Not run yet: signed-in Playwright journeys, Lighthouse on pages other than home, live Realtime timings (T-114).
 

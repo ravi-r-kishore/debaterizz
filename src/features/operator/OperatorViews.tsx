@@ -90,6 +90,11 @@ export function OperatorTodayView({
           to="/operator/council"
         />
       </ul>
+      <p>
+        <Link to="/operator/settings" className="inline-block min-h-11 rounded-full border border-border px-4 py-2 font-semibold">
+          {t.settingsLink}
+        </Link>
+      </p>
 
       <section aria-label={t.healthTitle} className="space-y-2">
         <h2>{t.healthTitle}</h2>
