@@ -169,7 +169,7 @@ The only status record for the build. Claude Code updates this file in the **sam
 - [x] T-142e Invite-code entry screen at /invite (`npm run check` passes, 1022 tests, JS 259006 B of 262144. Tests first. Calls redeem_invite; checks code shape in the browser; kind messages for invalid and locked). Weekly-invite, mentor apply and queue screens moved to T-142f.
 - [x] T-142f Mentor apply screen (`mentor/apply`; the weekly-invite and mentor queue screens are split into T-142g; about 2 KB of JS budget left)
 - [x] T-142g Mentor queue screen at `operator/mentors` (`npm run check` passes, 1031 tests, JS 260991 B first load; calls pending_mentors, recommend_mentor, decide_mentor; decline needs a note; approve shows only after a recommendation). The weekly-invite screen is split into T-142h.
-- [ ] T-142h Weekly-invite screen (split from T-142g)
+- [x] T-142h Weekly-invite screen: a card at the bottom of the parent page (`me`) with stop and start buttons (`npm run check` passes, 1034 tests, JS 261308 B). It cannot show the current on/off state because the server has no read function for it (the table has no client read grant); it only reports what the last press did. A small read function (new migration) would fix this; left for a human to decide.
 - [ ] T-143 Engagement screens and XP awards. Mostly new screens (badge gallery, leaderboards), which cannot fit in about 600 B. The SQL part (XP hooks for sign-up, approved motion, approved dossier) could be done on its own; left whole so a human can decide the budget first. T-144a to c and T-145 are screens too and will hit the same wall.
 - [ ] T-144a Operator screens: accounts and data requests
 - [ ] T-144b Operator screens: concerns, incidents and maintenance

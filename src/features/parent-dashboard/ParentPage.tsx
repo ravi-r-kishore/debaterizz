@@ -5,6 +5,7 @@ import { Card, EmptyState } from '../../components/ui';
 import { ErrorState } from '../shell/States';
 import { defaultScope, saveConsent, type ConsentScope } from '../consent/consent';
 import { ChildPanel } from './ChildPanel';
+import { WeeklyInviteCard } from './WeeklyInviteCard';
 import { childXp, deleteChild, exportChild, listChildren, type ChildRow, type ParentResult } from './api';
 import { parentStrings as s } from './strings';
 
@@ -106,6 +107,7 @@ export function ParentPage({ db, download = saveZip }: { db?: Db; download?: (zi
           </Card>
         </div>
       ))}
+      <WeeklyInviteCard db={client} />
     </div>
   );
 }
