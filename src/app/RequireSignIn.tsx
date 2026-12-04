@@ -1,4 +1,4 @@
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import type { ShellRole } from '../features/shell/nav';
 import { signInStrings as s } from './signInStrings';
 
@@ -7,10 +7,20 @@ import { signInStrings as s } from './signInStrings';
  * loading line, so a signed-in user is never bounced. A visitor gets a friendly prompt and the page
  * (and its data requests) never starts. The server still refuses every request on its own.
  */
-export function RequireSignIn({ viewer, ready }: { viewer: ShellRole; ready: boolean }) {
+export function RequireSignIn({
+  viewer,
+  ready,
+  pending = false,
+}: {
+  viewer: ShellRole;
+  ready: boolean;
+  /** Signed in with Google but not registered yet: finish sign-up first. */
+  pending?: boolean;
+}) {
   const { pathname, search } = useLocation();
   if (!ready) return <p role="status">{s.loading}</p>;
   if (viewer !== 'visitor') return <Outlet />;
+  if (pending) return <Navigate to="/signup" replace />;
   return (
     <section className="mx-auto max-w-xl space-y-3 rounded-panel border border-border bg-surface p-6 text-center">
       <h1>{s.title}</h1>

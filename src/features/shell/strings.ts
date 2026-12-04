@@ -44,6 +44,7 @@ export const shellStrings = {
     council: 'Council tools',
   },
   logOut: 'Log out',
+  finishSignup: 'Finish sign-up',
   accountLabel: 'Your account',
   roles: {
     visitor: 'Visitor',

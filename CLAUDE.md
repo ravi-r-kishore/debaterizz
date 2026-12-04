@@ -55,7 +55,7 @@ npm run e2e            Playwright journeys
 ## Current state (actuals)
 Keep this section true. It records what exists now, not what is planned (plans live in `PROGRESS.md`). Facts only, checked against the repo before writing. Never put secrets, keys, passwords, real names or real email addresses here. Update it in the same commit as any task that changes routes, migrations, functions, settings names, commands, test counts or live steps. Change the date line each time.
 
-_Last updated: 2026-12-04, through T-177 (written by hand from the repo; later sessions maintain it). The site is dark only (neon tokens, no theme toggle)._
+_Last updated: 2026-12-04, through T-177 and T-176 (written by hand from the repo; later sessions maintain it). The site is dark only (neon tokens, no theme toggle)._
 
 **Live setup (set up by humans)**
 - Site: https://debaterizz.pages.dev (Cloudflare Pages, built from GitHub `main` by Cloudflare; repo `ravi-r-kishore/debaterizz`, public). CI: `.github/workflows/deploy.yml` runs `npm run check`; the optional wrangler deploy step runs only if Cloudflare secrets exist.
@@ -73,12 +73,12 @@ _Last updated: 2026-12-04, through T-177 (written by hand from the repo; later s
 Public: `about`, `how-it-works`, `contact`, `help`, `terms`, `privacy`, `code-of-conduct`, `login`, `signup`, `set-password`, `forgot-password`. Signed in: `me`, `me/feedback`, `me/badges`, `leaderboard`, `invite`, `mentor/apply`, `blog` (`blog/write`, `blog/:id`), `topics` (`topics/propose`, `topics/:id`), `resources` (`resources/share`), `dossiers` (`dossiers/:id`, `dossiers/mine`, `dossiers/:id/edit`), `debates` (`debates/:id`), `insights`. Admin: `enrol-authenticator`, `verify-authenticator`, then behind the authenticator guard `queue`, `council` (`schedule`, `decisions`, `start`, `handbook`, `practice`, `settings`) and `operator` (`keys`, `access-log`, `mentors`, `requests`, `accounts`, `concerns`, `hidden`, `settings`, `legal`, `seats`). Role-only pages (`parent`, council pages, `operator/*`) also sit inside a `RequireRole` layout route (`src/app/RequireRole.tsx`) that shows a role message to other roles. Every "Signed in" and Admin route sits inside the `RequireSignIn` layout route (`src/app/RequireSignIn.tsx`): a visitor sees a "Log in to see this" prompt with `?next=` and the page never loads; `useViewer` reports `ready` so nobody is bounced before the session is known. Visitors do not see Debates and Topics in the nav. Other paths show a "coming soon" page.
 
 **Checks (last run 2026-12-04)**
-- `npm run check` passes: 113 test files, 1197 tests. The built service worker gets a per-build cache name (`tools/sw-stamp.mjs`, run by `vite.config.ts`); `public/` now has `robots.txt`, `sitemap.xml` and `favicon.ico`, and `npm run guards` checks them in `dist/`. `npm run e2e` (16 Playwright tests: smoke plus PRD criteria 12, 14, 16 on public pages; passes) and `npm run lighthouse` run locally after `npx playwright install chromium`. `vite.config.ts` gives tests fake public Supabase values so CI needs no `.env.local`.
+- `npm run check` passes: 117 test files, 1230 tests. The built service worker gets a per-build cache name (`tools/sw-stamp.mjs`, run by `vite.config.ts`); `public/` now has `robots.txt`, `sitemap.xml` and `favicon.ico`, and `npm run guards` checks them in `dist/`. `npm run e2e` (16 Playwright tests: smoke plus PRD criteria 12, 14, 16 on public pages; passes) and `npm run lighthouse` run locally after `npx playwright install chromium`. `vite.config.ts` gives tests fake public Supabase values so CI needs no `.env.local`.
 - `npm run db:test` passes locally: 60 files, 1879 checks (needs Docker).
 - Not run yet: signed-in Playwright journeys, Lighthouse on pages other than home, live Realtime timings (T-114).
 
 **Not built yet (see `PROGRESS.md`)**
-Signed-in header and post-login redirect (T-026e); the visual design to PRD 12 (M13); many screens whose data layers exist (M14); browser checks and scheduled jobs (M15). Placeholder legal text stays a draft until H-8.
+the visual design to PRD 12 (M13); many screens whose data layers exist (M14); browser checks and scheduled jobs (M15). Placeholder legal text stays a draft until H-8.
 
 ## Where things are
 `docs/PRD.md` requirements, `docs/BUILD-PLAN.md` tasks, `docs/FEASIBILITY.md` why and risks, `docs/COUNCIL-CONSOLE.md` the council's screens and powers, `docs/OPERATOR-CONSOLE.md` the Operator and Deputy's tools and procedures, `docs/FEATURE-DECISIONS.md` the 125 sheet rows, `docs/DECISIONS.md` the owner's answers, `PROGRESS.md` status, `HUMAN-TODO.md` human steps.

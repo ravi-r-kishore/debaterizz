@@ -78,5 +78,8 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 ## From T-163 (JS budget)
 - DONE 2026-12-04: budget raised to 256 KB (DECISIONS R4). T-163 can now be checked and committed by autobuild.
 
+## From T-176 (Google sign-up return)
+- In Supabase Auth, URL configuration: make sure `https://debaterizz.pages.dev/signup` (and later the production domain's `/signup`) is on the Redirect URLs allow-list, because the Google button uses `redirectTo` = `<site>/signup`. Without it, Supabase sends people to the Site URL instead. Not checked from here (no live access).
+
 ## From T-177 (test-only authenticator switch)
 - Before launch: make sure the settings row `test_mfa_bypass` is absent or false, and delete the sample accounts (`supabase/dev/remove-test-data.sql`). Migration 74 is not live yet; a human runs `supabase db push --remote`. `npm run db:test` for test_mfa_bypass.test.sql was not run in the autobuild session (no Docker access).

@@ -139,7 +139,7 @@ export function AppRoutes({
           <Route path="signup" element={<SignupPage />} />
           <Route path="set-password" element={<SetPasswordPage />} />
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
-          <Route element={<RequireSignIn viewer={viewer} ready={ready} />}>
+          <Route element={<RequireSignIn viewer={viewer} ready={ready} pending={!!account?.pendingEmail} />}>
           <Route path="me" element={<DashboardPage />} />
           <Route path="me/badges" element={<BadgesPage />} />
           <Route path="leaderboard" element={<LeaderboardPage />} />
@@ -221,7 +221,7 @@ export function AppRoutes({
 }
 
 export function App() {
-  const { role, name, ready } = useViewer(getSupabase);
+  const { role, name, ready, pendingEmail } = useViewer(getSupabase);
   const logOut = () => {
     // Clears this device's session, then reloads the home page as a visitor.
     void getSupabase()
@@ -231,7 +231,7 @@ export function App() {
   return (
     <MaintenanceGate isStaff={role === 'operator'}>
       <BrowserRouter>
-        <AppRoutes viewer={role} ready={ready} account={{ name, onLogOut: logOut }} />
+        <AppRoutes viewer={role} ready={ready} account={{ name, pendingEmail, onLogOut: logOut }} />
       </BrowserRouter>
     </MaintenanceGate>
   );

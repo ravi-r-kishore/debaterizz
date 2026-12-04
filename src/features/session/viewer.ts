@@ -8,6 +8,8 @@ import type { ShellRole } from '../shell/nav';
 export interface Viewer {
   role: ShellRole;
   name: string | null;
+  /** Signed in (for example with Google) but no profile row yet: they still have to register. */
+  pendingEmail?: string;
 }
 
 const ROLES: ShellRole[] = ['student', 'parent', 'mentor', 'council', 'operator'];
@@ -29,11 +31,12 @@ export async function loadViewer(db: SupabaseClient): Promise<Viewer> {
   const { data: s } = await db.auth.getSession();
   const user = s.session?.user;
   if (!user) return { role: 'visitor', name: null };
-  const { data } = await db
+  const { data, error } = await db
     .from('profiles')
     .select('role, display_name')
     .eq('id', user.id)
     .maybeSingle();
+  if (!data && !error && user.email) return { role: 'visitor', name: null, pendingEmail: user.email };
   const p = data as { role?: string; display_name?: string } | null;
   return { role: toShellRole(p?.role), name: p?.display_name ?? user.email ?? null };
 }
@@ -41,8 +44,7 @@ export async function loadViewer(db: SupabaseClient): Promise<Viewer> {
 const VISITOR: Viewer = { role: 'visitor', name: null };
 
 /** Follows sign-in and sign-out for the life of the app. */
-export function useViewer(db: () => SupabaseClient): Viewer & { ready: boolean } {
-  const [state, setState] = useState<{ viewer: Viewer; ready: boolean }>({ viewer: VISITOR, ready: false });
+export function useViewer(db: () => SupabaseClient): Viewer & { ready: boolean } {  const [state, setState] = useState<{ viewer: Viewer; ready: boolean }>({ viewer: VISITOR, ready: false });
   const setViewer = (viewer: Viewer) => setState({ viewer, ready: true });
   useEffect(() => {
     let live = true;

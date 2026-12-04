@@ -44,6 +44,13 @@ export const authStrings = {
   password2Hint: 'At least 8 characters.',
   passwordShort: 'Please use at least 8 characters.',
   continueGoogle: 'Continue with Google',
+  signedInGoogle: 'Signed in with Google',
+  pendingStatus: (email: string) =>
+    `Signed in with Google as ${email}. Enter your invite code and your name to finish.`,
+  finishSignup: 'Finish sign-up',
+  logOut: 'Log out',
+  oauthError: (why: string) =>
+    `Google sign-in did not finish${why ? `: ${why}` : ''}. Please try again.`,
   createWithEmail: 'Create account with email',
   creating: 'Creating…',
   inviteInvalid: 'Please enter the invite code (ten letters and numbers).',

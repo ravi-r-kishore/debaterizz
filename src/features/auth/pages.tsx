@@ -1,5 +1,5 @@
-import { useState, type FormEvent, type KeyboardEvent } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { loadViewer, postLoginPath } from '../session/viewer';
 import { getSupabase } from '../../lib/supabase';
 import { registerParent, emailSignupEnabled } from '../register-parent/registerParent';
@@ -21,12 +21,59 @@ import { authStrings as s } from './strings';
 
 const linkClass = 'inline-flex min-h-11 items-center font-semibold text-brand underline';
 
+/** Email of someone signed in with Google who has not registered yet (T-176). */
+function usePendingEmail(): string | undefined {
+  const [email, setEmail] = useState<string>();
+  useEffect(() => {
+    let live = true;
+    loadViewer(getSupabase())
+      .then((v) => live && setEmail(v.pendingEmail))
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, []);
+  return email;
+}
+
+/** The reason in an OAuth return (`error_description` in the query or the hash), if any. */
+function oauthErrorFromUrl(search: string): string | null {
+  const read = (raw: string) => {
+    const p = new URLSearchParams(raw.replace(/^[?#]/, ''));
+    return p.has('error') || p.has('error_description')
+      ? (p.get('error_description') ?? '').trim()
+      : null;
+  };
+  const found = read(search) ?? read(window.location.hash);
+  return found === null ? null : s.oauthError(found.slice(0, 120));
+}
+
+function PendingNotice({ email }: { email: string }) {
+  return (
+    <div className="space-y-2">
+      <p role="status">{s.pendingStatus(email)}</p>
+      <Button
+        type="button"
+        variant="secondary"
+        onClick={() =>
+          void getSupabase()
+            .auth.signOut()
+            .finally(() => window.location.assign('/'))
+        }
+      >
+        {s.logOut}
+      </Button>
+    </div>
+  );
+}
+
 type Tab = 'student' | 'parent' | 'adult';
 const tabs: Tab[] = ['student', 'parent', 'adult'];
 
 export function LoginPage() {
   const nav = useNavigate();
   const [params] = useSearchParams();
+  const pendingEmail = usePendingEmail();
   const [tab, setTab] = useState<Tab>('student');
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
@@ -81,6 +128,14 @@ export function LoginPage() {
     <div className="grid items-center gap-8 md:grid-cols-2">
       <div className="space-y-4">
         <h1>{s.loginTitle}</h1>
+        {pendingEmail ? (
+          <div className="space-y-2">
+            <p role="status">{s.pendingStatus(pendingEmail)}</p>
+            <Link to="/signup" className={linkClass}>
+              {s.finishSignup}
+            </Link>
+          </div>
+        ) : null}
         <div role="tablist" aria-label={s.tabsLabel} className="flex flex-wrap gap-2">
           {tabs.map((t, i) => (
             <button
@@ -227,6 +282,9 @@ export function SignupPage() {
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
   const emailOn = emailSignupEnabled(import.meta.env as Record<string, unknown>);
+  const pendingEmail = usePendingEmail();
+  const { search } = useLocation();
+  const returnError = oauthErrorFromUrl(search);
 
   async function google() {
     await getSupabase().auth.signInWithOAuth({
@@ -256,9 +314,20 @@ export function SignupPage() {
     <div className="space-y-4">
       <h1>{s.signupTitle}</h1>
       <p className="text-muted">{s.signupIntro}</p>
+      {returnError ? (
+        <p role="alert" className="text-danger">
+          {returnError}
+        </p>
+      ) : null}
+      {pendingEmail ? <PendingNotice email={pendingEmail} /> : null}
       <div className="flex flex-wrap gap-3">
-        <Button type="button" variant="secondary" onClick={() => void google()}>
-          {s.continueGoogle}
+        <Button
+          type="button"
+          variant="secondary"
+          disabled={!!pendingEmail}
+          onClick={() => void google()}
+        >
+          {pendingEmail ? s.signedInGoogle : s.continueGoogle}
         </Button>
         {!emailOn ? <p className="text-muted">{registerStrings.emailDisabled}</p> : null}
       </div>

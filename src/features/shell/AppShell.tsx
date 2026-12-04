@@ -15,6 +15,8 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 
 export interface ShellAccount {
   name: string | null;
+  /** Signed in but not registered yet (T-176). */
+  pendingEmail?: string;
   onLogOut: () => void;
 }
 
@@ -73,7 +75,22 @@ export function AppShell({
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            {viewer === 'visitor' ? (
+            {viewer === 'visitor' && account?.pendingEmail ? (
+              <div aria-label={s.accountLabel} role="group" className="flex items-center gap-2">
+                <span className="hidden max-w-48 truncate font-semibold sm:inline">
+                  {account.pendingEmail}
+                </span>
+                <Link
+                  to="/signup"
+                  className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-brand px-3 text-sm font-semibold text-on-brand sm:px-4 sm:text-base"
+                >
+                  {s.finishSignup}
+                </Link>
+                <Button variant="secondary" onClick={account.onLogOut} className="px-4">
+                  {s.logOut}
+                </Button>
+              </div>
+            ) : viewer === 'visitor' ? (
               <Link
                 to="/login"
                 className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-brand px-3 text-sm font-semibold sm:px-4 sm:text-base text-on-brand"

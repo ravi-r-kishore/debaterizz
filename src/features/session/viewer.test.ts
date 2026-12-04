@@ -51,6 +51,31 @@ function fakeDb(opts: { userId?: string; role?: string; name?: string; email?: s
   };
 }
 
+function pendingDb(email: string, error: unknown = null) {
+  return {
+    auth: {
+      getSession: vi
+        .fn()
+        .mockResolvedValue({ data: { session: { user: { id: 'g1', email } } } }),
+    },
+    from: () => ({
+      select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: null, error }) }) }),
+    }),
+  };
+}
+
+describe('loadViewer: signed in with no profile yet (T-176)', () => {
+  it('stays a visitor but reports the email as pending', async () => {
+    const v = await loadViewer(pendingDb('g@example.test') as never);
+    expect(v.role).toBe('visitor');
+    expect(v.pendingEmail).toBe('g@example.test');
+  });
+  it('does not call a failed profile read "pending"', async () => {
+    const v = await loadViewer(pendingDb('g@example.test', { message: 'boom' }) as never);
+    expect(v.pendingEmail).toBeUndefined();
+  });
+});
+
 describe('loadViewer', () => {
   it('is a visitor with no session', async () => {
     expect(await loadViewer(fakeDb({}) as never)).toEqual({ role: 'visitor', name: null });
