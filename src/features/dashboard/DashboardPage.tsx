@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { getSupabase } from '../../lib/supabase';
-import { freezeThisWeek, loadMyProgress } from '../engagement/api';
+import { freezeThisWeek, loadBadges, loadMyProgress } from '../engagement/api';
 import { loadViewer } from '../session/viewer';
 import { loadDebates, loadMyId } from '../debates/list';
 import { listMyDossiers, trackerKind } from '../dossier/submit';
@@ -50,12 +50,19 @@ export function DashboardPage() {
     retry: false,
     enabled: role === 'student',
   });
+  const badges = useQuery({
+    queryKey: ['badges'],
+    queryFn: () => loadBadges(getSupabase()),
+    retry: false,
+    enabled: role === 'student',
+  });
   if (role === 'mentor') return <MentorHome debates={mentor.data?.debates ?? []} dossiers={mentor.data?.dossiers ?? []} />;
   return (
     <Dashboard
       nextDebate={q.data ?? null}
       xp={progress.data?.xp ?? 0}
       streakWeeks={progress.data?.streakWeeks ?? 0}
+      badges={badges.data ?? []}
       isParent={role === 'parent'}
       onFreeze={role === 'student' ? () => freezeThisWeek(getSupabase()) : undefined}
     />

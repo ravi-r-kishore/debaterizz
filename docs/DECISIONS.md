@@ -82,3 +82,9 @@ N1 parent dashboard and consent records, N2 review queue, N3 judge scoring, N4 h
 | # | Question | Result |
 |---|---|---|
 | R7 | Why did student login fail in the browser? | The preflight allowed too few headers (supabase-js sends `apikey` and `x-client-info`). All four browser-called functions now use `supabase/functions/_shared/cors.ts`: allow origin only if listed in `ALLOWED_ORIGIN` (comma list), `Vary: Origin`, no allow-origin header otherwise (never `*`), methods `POST, OPTIONS`. A guard test fails if a function writes its own CORS headers. |
+
+## 4 Dec 2026: One badge list (T-183)
+
+| # | Question | Result |
+|---|---|---|
+| R8 | /me listed First speech, Rebuttal and Streak; /me/badges listed Weekly Champion and Audience Favourite. Which is right? | PRD section 8 names Weekly Champion, Audience Favourite and (Phase 3) Tournament Champion, and the database `badges` table holds those. So the database list is the only list: `BadgeList` (src/features/engagement) renders it on /me and /me/badges, earned and "Not yet" shown the same way. The three hard-coded dashboard badges are gone. |
