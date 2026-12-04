@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ErrorState } from '../shell/States';
+import { DeputyBannerLoader } from '../operator-seats/SeatsPage';
 import { AccessLogView, KeysView, OperatorTodayView } from './OperatorViews';
 import {
   loadAccessLog,
@@ -35,7 +36,12 @@ export function OperatorTodayPage() {
   const away = useSave(setOperatorAway, 'operator-today');
   if (q.isError) return <ErrorState onRetry={() => void q.refetch()} />;
   if (!q.data) return null;
-  return <OperatorTodayView data={q.data} now={new Date()} onAway={away.run} error={away.error} />;
+  return (
+    <>
+      <DeputyBannerLoader />
+      <OperatorTodayView data={q.data} now={new Date()} onAway={away.run} error={away.error} />
+    </>
+  );
 }
 
 export function OperatorKeysPage() {

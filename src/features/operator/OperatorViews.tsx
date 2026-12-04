@@ -96,6 +96,9 @@ export function OperatorTodayView({
         </Link>{' '}
         <Link to="/operator/legal" className="inline-block min-h-11 rounded-full border border-border px-4 py-2 font-semibold">
           {t.legalLink}
+        </Link>{' '}
+        <Link to="/operator/seats" className="inline-block min-h-11 rounded-full border border-border px-4 py-2 font-semibold">
+          {t.seatsLink}
         </Link>
       </p>
 
