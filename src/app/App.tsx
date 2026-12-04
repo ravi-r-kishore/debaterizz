@@ -13,7 +13,8 @@ const DashboardPage = lazyPage(
   () => import('../features/dashboard/DashboardPage'),
   'DashboardPage',
 );
-const BadgesPage = lazyPage(() => import('../features/engagement/pages'), 'BadgesPage');
+const DataRequestsPage = lazyPage(() => import('../features/operator-requests/DataRequestsPage'), 'DataRequestsPage');
+const BadgesPage =lazyPage(() => import('../features/engagement/pages'), 'BadgesPage');
 const LeaderboardPage = lazyPage(() => import('../features/engagement/pages'), 'LeaderboardPage');
 const ParentPage =lazyPage(() => import('../features/parent-dashboard/ParentPage'), 'ParentPage');
 const InviteCodePage = lazyPage(() => import('../features/invite-code/InviteCodePage'), 'InviteCodePage');
@@ -161,13 +162,13 @@ export function AppRoutes({
             <Route path="operator/access-log" element={<OperatorAccessLogPage />} />
             <Route path="council/reports" element={<CouncilReportsPage />} />
             <Route path="operator/mentors" element={<MentorQueuePage />} />
+            <Route path="operator/requests" element={<DataRequestsPage />} />
             <Route path="operator/reports" element={<OperatorReportsPage />} />
             {[
               'council/codes',
               'operator/accounts',
               'operator/concerns',
               'operator/hidden',
-              'operator/requests',
               'operator/council',
             ].map((p) => (
               <Route key={p} path={p} element={<ComingSoonPage />} />
