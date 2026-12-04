@@ -16,3 +16,4 @@ coverage/
 backups/
 *.sql.enc
 .lighthouseci/
+supabase/dev/
