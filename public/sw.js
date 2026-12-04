@@ -1,8 +1,11 @@
 // DebateRizz service worker. Caches the app shell only (pages' HTML, built scripts and styles, fonts, icons).
 // It never stores private data: it ignores everything that is not a same-origin GET, every data, auth,
 // function and realtime path, and any response that sets cookies or is not ok.
-const CACHE = 'debaterizz-shell-v1';
-const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+// __BUILD_ID__ is replaced at build time (tools/sw-stamp.mjs), so each release gets its own cache.
+const CACHE = 'debaterizz-shell-__BUILD_ID__';
+const SHELL = ['/', '/icons/icon-192.png', '/icons/icon-512.png'];
+// Files that keep the same name between releases: always ask the network first.
+const NETWORK_FIRST = ['/manifest.webmanifest'];
 const STATIC_PREFIXES = ['/assets/', '/fonts/', '/icons/'];
 const NEVER = /\/(rest|auth|functions|realtime|storage)\//;
 
@@ -53,6 +56,11 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() => caches.match('/').then((r) => r || Response.error())),
     );
+    return;
+  }
+
+  if (NETWORK_FIRST.includes(url.pathname)) {
+    event.respondWith(fetch(request).catch(() => caches.match(request).then((r) => r || Response.error())));
     return;
   }
 
