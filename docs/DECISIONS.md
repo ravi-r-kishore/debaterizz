@@ -76,3 +76,9 @@ N1 parent dashboard and consent records, N2 review queue, N3 judge scoring, N4 h
 | R4 | T-163 (Home restyle) was 98 bytes over the 250 KB JavaScript budget and autobuild stopped. What now? | Raise the budget to 256 KB. | `JS_BUDGET_BYTES` is 256 * 1024 (262144 bytes) in `tools/guards-lib.mjs`; PRD 12.9 and the acceptance table say 256 KB. T-163, T-142d and T-143 are open again. CSS stays at 40 KB. Still far below Debatrix (about 400 KB). |
 | R5 | The combined budget filled up again (about 2 KB left) with new screens still to build. | Split it. | First-load JavaScript stays at 256 KB (`JS_BUDGET_BYTES`, about 230 KB used). A second budget of 400 KB (`JS_TOTAL_BUDGET_BYTES`) covers all route chunks together. Both are checked by `npm run guards`. Only a human changes either number. |
 | R6 | T-177: can the authenticator screens be skipped for testing? | Yes, test only. | Dev project only, off by default. `test_mfa_bypass()` is true only when settings row `test_mfa_bypass` is true AND the sign-in email ends in `@example.invalid` (sample accounts). Real council and operator accounts always need the authenticator. A guard test (`tools/mfa-bypass-guard.test.mjs`) fails if a migration widens it. |
+
+## 4 Dec 2026: Edge Function CORS (T-180)
+
+| # | Question | Result |
+|---|---|---|
+| R7 | Why did student login fail in the browser? | The preflight allowed too few headers (supabase-js sends `apikey` and `x-client-info`). All four browser-called functions now use `supabase/functions/_shared/cors.ts`: allow origin only if listed in `ALLOWED_ORIGIN` (comma list), `Vary: Origin`, no allow-origin header otherwise (never `*`), methods `POST, OPTIONS`. A guard test fails if a function writes its own CORS headers. |

@@ -55,7 +55,7 @@ npm run e2e            Playwright journeys
 ## Current state (actuals)
 Keep this section true. It records what exists now, not what is planned (plans live in `PROGRESS.md`). Facts only, checked against the repo before writing. Never put secrets, keys, passwords, real names or real email addresses here. Update it in the same commit as any task that changes routes, migrations, functions, settings names, commands, test counts or live steps. Change the date line each time.
 
-_Last updated: 2026-12-04, through T-179, T-178, T-177 and T-176 (written by hand from the repo; later sessions maintain it). The site is dark only (neon tokens, no theme toggle)._
+_Last updated: 2026-12-04, through T-180, T-179, T-178, T-177 and T-176 (written by hand from the repo; later sessions maintain it). The site is dark only (neon tokens, no theme toggle)._
 
 **Live setup (set up by humans)**
 - Site: https://debaterizz.pages.dev (Cloudflare Pages, built from GitHub `main` by Cloudflare; repo `ravi-r-kishore/debaterizz`, public). CI: `.github/workflows/deploy.yml` runs `npm run check`; the optional wrangler deploy step runs only if Cloudflare secrets exist.

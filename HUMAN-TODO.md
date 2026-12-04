@@ -83,3 +83,7 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 
 ## From T-177 (test-only authenticator switch)
 - Before launch: make sure the settings row `test_mfa_bypass` is absent or false, and delete the sample accounts (`supabase/dev/remove-test-data.sql`). Migration 74 is not live yet; a human runs `supabase db push --remote`. `npm run db:test` for test_mfa_bypass.test.sql was not run in the autobuild session (no Docker access).
+
+## From T-180 (Edge Function CORS)
+- Set the Supabase function secret `ALLOWED_ORIGIN` on the dev project to `https://debaterizz.pages.dev,http://localhost:5173` (comma list; no spaces needed). With no match the functions now send no allow-origin header, so the browser blocks the call: the secret must be set.
+- Redeploy all four browser-called functions to dev: `child-login`, `create-child`, `reset-child-password`, `use-recovery-code` (the last for the first time). Then run the live student login check.

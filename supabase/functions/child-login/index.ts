@@ -3,17 +3,11 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { childLogin, type ChildLoginDeps } from '../_shared/childLogin.ts';
 
-const cors = {
-  'Access-Control-Allow-Origin': Deno.env.get('ALLOWED_ORIGIN') ?? '',
-  'Access-Control-Allow-Headers': 'content-type',
-};
-
-function reply(status: number, body: unknown): Response {
-  return new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
-}
+import { responders } from '../_shared/cors.ts';
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+  const { preflight, reply } = responders(req, Deno.env.get('ALLOWED_ORIGIN'));
+  if (req.method === 'OPTIONS') return preflight();
   if (req.method !== 'POST') return reply(405, { error: 'Method not allowed.' });
 
   const url = Deno.env.get('SUPABASE_URL')!;

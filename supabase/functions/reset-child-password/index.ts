@@ -4,17 +4,11 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { resetChildPassword, type ResetChildPasswordDeps } from '../_shared/resetChildPassword.ts';
 
-const cors = {
-  'Access-Control-Allow-Origin': Deno.env.get('ALLOWED_ORIGIN') ?? '',
-  'Access-Control-Allow-Headers': 'authorization, content-type',
-};
-
-function reply(status: number, body: unknown): Response {
-  return new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
-}
+import { responders } from '../_shared/cors.ts';
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+  const { preflight, reply } = responders(req, Deno.env.get('ALLOWED_ORIGIN'));
+  if (req.method === 'OPTIONS') return preflight();
   if (req.method !== 'POST') return reply(405, { error: 'Method not allowed.' });
 
   const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
