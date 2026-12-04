@@ -37,6 +37,7 @@ export const shellStrings = {
     home: 'Home',
     debates: 'Debates',
     topics: 'Topics',
+    dossiers: 'Dossiers',
     me: 'Me',
     children: 'My children',
     queue: 'Queue',

@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '../../app/App';
-import { menuItems, tabItems } from './nav';
+import { menuItems, tabItems, topBarItems } from './nav';
 import { ToastProvider, useToast } from './Toast';
 
 afterEach(() => {
@@ -26,6 +26,19 @@ describe('nav items', () => {
   it('visitors get no tab bar and no Me link', () => {
     expect(tabItems('visitor')).toEqual([]);
     expect(menuItems('visitor').map((i) => i.label)).not.toContain('Me');
+  });
+  it('Dossiers is in the menu next to Topics for every signed-in role, not for visitors', () => {
+    for (const r of ['student', 'parent', 'mentor', 'council', 'operator'] as const) {
+      const to = menuItems(r).map((i) => i.to);
+      expect(to.indexOf('/dossiers')).toBe(to.indexOf('/topics') + 1);
+    }
+    expect(menuItems('visitor').map((i) => i.to)).not.toContain('/dossiers');
+  });
+  it('the top bar keeps at most 5 links and the phone tab bar has no Dossiers', () => {
+    for (const r of ['student', 'parent', 'mentor', 'council', 'operator'] as const) {
+      expect(topBarItems(r).length).toBeLessThanOrEqual(5);
+      expect(tabItems(r).map((i) => i.to)).not.toContain('/dossiers');
+    }
   });
   it('students get Home, Debates, Topics, Me', () => {
     expect(tabItems('student').map((i) => i.label)).toEqual(['Home', 'Debates', 'Topics', 'Me']);

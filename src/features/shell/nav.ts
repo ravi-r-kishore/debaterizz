@@ -12,6 +12,7 @@ export function menuItems(role: ShellRole): NavItem[] {
   const items: NavItem[] = [{ to: '/', label: s.nav.home }];
   if (role !== 'visitor') {
     items.push({ to: '/debates', label: s.nav.debates }, { to: '/topics', label: s.nav.topics });
+    items.push({ to: '/dossiers', label: s.nav.dossiers });
     items.push({ to: '/me', label: s.nav.me });
   }
   if (role === 'parent') items.push({ to: '/parent', label: s.nav.children });
@@ -31,10 +32,13 @@ export function adminLink(role: ShellRole): NavItem | null {
 /** Top bar links on wide screens: at most 5 (PRD 12.5). The slide-out menu keeps every link. */
 export function topBarItems(role: ShellRole): NavItem[] {
   const admin = adminLink(role);
-  return menuItems(role).filter((i) => i.to !== admin?.to);
+  const items = menuItems(role).filter((i) => i.to !== admin?.to);
+  // Over the limit: Dossiers stays in the slide-out menu only.
+  return items.length > 5 ? items.filter((i) => i.to !== '/dossiers') : items;
 }
 
 /** Bottom tab bar for logged-in phones only: Home, Debates, Topics, Me; Queue for council. */
 export function tabItems(role: ShellRole): NavItem[] {
-  return role === 'visitor' ? [] : menuItems(role);
+  // Dossiers stays out of the phone tab bar so its layout does not change; it is in the menu.
+  return role === 'visitor' ? [] : menuItems(role).filter((i) => i.to !== '/dossiers');
 }
