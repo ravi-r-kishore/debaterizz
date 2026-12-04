@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button, Field } from '../../components/ui';
 import { mentorStrings as s } from './strings';
 import type { ApplyResult } from './api';
 
@@ -16,23 +17,17 @@ export function MentorApply({ onApply }: { onApply: (name: string, institution: 
     setBusy(false);
   };
   return (
-    <form onSubmit={(e) => void submit(e)}>
+    <form onSubmit={(e) => void submit(e)} className="mx-auto max-w-reading space-y-4">
       <h1>{s.title}</h1>
       <p>{s.intro}</p>
-      <label>
-        {s.name}
-        <input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} />
+      <Field label={s.name} value={name} onChange={(e) => setName(e.target.value)} maxLength={60} />
+      <Field label={s.institution} value={inst} onChange={(e) => setInst(e.target.value)} maxLength={100} />
+      <label className="flex min-h-11 items-center gap-2">
+        <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="size-5" /> {s.conduct}
       </label>
-      <label>
-        {s.institution}
-        <input value={inst} onChange={(e) => setInst(e.target.value)} maxLength={100} />
-      </label>
-      <label>
-        <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} /> {s.conduct}
-      </label>
-      <button type="submit" disabled={busy}>
+      <Button type="submit" disabled={busy}>
         {s.button}
-      </button>
+      </Button>
       {result ? <p role={result === 'ok' ? 'status' : 'alert'}>{s[result]}</p> : null}
     </form>
   );

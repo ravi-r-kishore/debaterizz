@@ -5,6 +5,7 @@ export { ConfirmDialog, Dialog } from './Dialog';
 export { Eyebrow } from './Eyebrow';
 export { Field } from './Field';
 export { Menu } from './Menu';
+export { TextArea } from './TextArea';
 export { ProgressBar } from './ProgressBar';
 export { SideBadge } from './SideBadge';
 export { XpBadge } from './XpBadge';

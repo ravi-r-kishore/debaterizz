@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '../../components/ui';
 import { Field } from '../auth/Field';
 import { motionProblems } from './topics';
 import { topicStrings as s } from './strings';
@@ -72,9 +73,9 @@ export function ProposeMotion({ onSubmit }: ProposeMotionProps) {
             {s.sendError}
           </p>
         ) : null}
-        <button type="submit" disabled={state === 'sending'}>
+        <Button type="submit" disabled={state === 'sending'}>
           {s.send}
-        </button>
+        </Button>
       </form>
     </div>
   );

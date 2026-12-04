@@ -37,7 +37,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       {...rest}
       disabled={disabled || loading}
       aria-busy={loading ? 'true' : undefined}
-      className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-6 font-semibold transition-colors duration-150 disabled:opacity-60 ${look[variant]} ${className}`}
+      className={`inline-flex min-h-11 min-w-11 items-center whitespace-nowrap justify-center gap-2 rounded-full border px-6 font-semibold transition-colors duration-150 disabled:opacity-60 ${look[variant]} ${className}`}
     >
       {loading ? <Spinner label={s.saving} compact /> : null}
       {children}

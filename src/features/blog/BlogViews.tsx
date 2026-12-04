@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { Button, Field, TextArea } from '../../components/ui';
 import { Markdown } from '../public/markdown';
 import { ReportButton } from '../reports/ReportButton';
 import {
@@ -111,40 +112,24 @@ export function WriteBlog({
     <form onSubmit={(e) => void submit(e)} className="space-y-4" noValidate>
       <h1>{s.writeTitle}</h1>
       <p>{s.writeIntro}</p>
-      <div>
-        <label htmlFor="blog-title">{s.titleLabel}</label>
-        <input
-          id="blog-title"
-          value={title}
-          maxLength={TITLE_MAX + 20}
-          onChange={(e) => setTitle(e.target.value)}
-          aria-invalid={tried && p.title}
-          aria-describedby={tried && p.title ? 'blog-title-err' : undefined}
-        />
-        {tried && p.title ? <p id="blog-title-err">{s.titleProblem}</p> : null}
-      </div>
-      <div>
-        <label htmlFor="blog-body">{s.bodyLabel}</label>
-        <p id="blog-body-hint" className="text-muted">
-          {s.bodyHint}
-        </p>
-        <textarea
-          id="blog-body"
-          rows={14}
-          value={body}
-          onChange={(e) => setBody(e.target.value)}
-          aria-invalid={tried && p.body}
-          aria-describedby={tried && p.body ? 'blog-body-hint blog-body-err' : 'blog-body-hint'}
-        />
-        {tried && p.body ? (
-          <p id="blog-body-err">
-            {s.bodyProblem} ({BODY_MAX})
-          </p>
-        ) : null}
-      </div>
-      <button type="submit" disabled={state === 'busy'}>
+      <Field
+        label={s.titleLabel}
+        value={title}
+        maxLength={TITLE_MAX + 20}
+        onChange={(e) => setTitle(e.target.value)}
+        error={tried && p.title ? s.titleProblem : undefined}
+      />
+      <TextArea
+        label={s.bodyLabel}
+        hint={s.bodyHint}
+        rows={14}
+        value={body}
+        onChange={(e) => setBody(e.target.value)}
+        error={tried && p.body ? `${s.bodyProblem} (${BODY_MAX})` : undefined}
+      />
+      <Button type="submit" disabled={state === 'busy'}>
         {s.send}
-      </button>
+      </Button>
       {state === 'error' ? <p role="alert">{s.sendError}</p> : null}
     </form>
   );

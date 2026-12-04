@@ -49,7 +49,7 @@ export function Logo({ mono = false }: { mono?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2">
       <LogoMark decorative mono={mono} />
-      <span className="text-lg font-bold">{strings.appName}</span>
+      <span className="text-base font-bold sm:text-lg">{strings.appName}</span>
     </span>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '../../components/ui';
 import { Field } from '../auth/Field';
 import { FORMATS, LEVELS, resourceProblems, type Format, type Level, type ResourceInput } from './resources';
 import { resourceStrings as s } from './strings';
@@ -76,9 +77,9 @@ export function ShareResource({ onSubmit }: ShareResourceProps) {
             {s.sendError}
           </p>
         ) : null}
-        <button type="submit" disabled={state === 'sending'}>
+        <Button type="submit" disabled={state === 'sending'}>
           {s.send}
-        </button>
+        </Button>
       </form>
     </div>
   );

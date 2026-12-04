@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { getSupabase } from '../../lib/supabase';
+import { Button, Field, TextArea } from '../../components/ui';
 import { Markdown, headingsOf } from './markdown';
 import { publicStrings as s } from './strings';
 import { sendContact, validateContact, type ContactErrors } from './contact';
@@ -73,29 +74,17 @@ export function ContactPage() {
 
   const field = (key: keyof typeof values, label: string, area = false) => {
     const id = `contact-${key}`;
-    const err = errors[key];
     const common = {
-      id,
+      label,
       value: values[key],
-      'aria-invalid': err ? true : undefined,
-      'aria-describedby': err ? `${id}-error` : undefined,
+      error: errors[key],
       onChange: (ev: { target: { value: string } }) =>
         setValues({ ...values, [key]: ev.target.value }),
     };
-    return (
-      <div className="space-y-1">
-        <label htmlFor={id}>{label}</label>
-        {area ? (
-          <textarea rows={6} maxLength={2000} {...common} />
-        ) : (
-          <input type={key === 'replyTo' ? 'email' : 'text'} {...common} />
-        )}
-        {err && (
-          <p id={`${id}-error`} role="alert" className="text-danger">
-            {err}
-          </p>
-        )}
-      </div>
+    return area ? (
+      <TextArea key={id} rows={6} maxLength={2000} {...common} />
+    ) : (
+      <Field key={id} type={key === 'replyTo' ? 'email' : 'text'} {...common} />
     );
   };
 
@@ -112,9 +101,9 @@ export function ContactPage() {
             {formError}
           </p>
         )}
-        <button type="submit" disabled={status === 'sending'}>
+        <Button type="submit" disabled={status === 'sending'}>
           {status === 'sending' ? c.sending : c.send}
-        </button>
+        </Button>
       </form>
     </div>
   );

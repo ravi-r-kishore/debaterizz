@@ -71,7 +71,7 @@ export function AppShell({
             {viewer === 'visitor' ? (
               <Link
                 to="/login"
-                className="inline-flex min-h-11 items-center rounded-full bg-brand px-4 font-semibold text-on-brand"
+                className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-brand px-3 text-sm font-semibold sm:px-4 sm:text-base text-on-brand"
               >
                 {s.logIn}
               </Link>
@@ -99,7 +99,7 @@ export function AppShell({
               aria-expanded={menuOpen}
               aria-controls="slide-menu"
               onClick={() => setOpenAt(menuOpen ? null : pathname)}
-              className="px-4 lg:hidden"
+              className="whitespace-nowrap px-3 text-sm sm:text-base lg:hidden"
             >
               {menuOpen ? s.closeMenu : s.openMenu}
             </Button>
