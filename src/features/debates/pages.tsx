@@ -7,6 +7,7 @@ import { DebateDetail, DebateList } from './DebateViews';
 import { ResultsPanel } from '../results/ResultsPanel';
 import { ScoringPanel } from '../scoring/ScoringPanel';
 import { LiveRoom } from '../debate-room/LiveRoom';
+import { RosterAdmin } from '../roster-admin/RosterAdmin';
 import { MeetOpenButton, MeetPanel } from './MeetPanel';
 import { getMeetLink, meetStrings, saveMeetLink } from './meet';
 import { filterFromParams, loadDebate, loadDebates, loadMyId, loadMyRole, loadMySignup, loadRoster, pageFromParams } from './list';
@@ -94,6 +95,9 @@ export function DebateDetailPage() {
       />
       {/* The server returns the link only to rostered users and council; everyone else gets null and no panel. */}
       {meetPanel}
+      {role.data === 'council' && (debate.data.status === 'scheduled' || debate.data.status === 'open') ? (
+        <RosterAdmin debateId={id} roster={roster.data ?? []} canAct />
+      ) : null}
       {debate.data.status === 'finished' ? <ResultsPanel debateId={id} /> : null}
       {debate.data.status === 'finished' && role.data ? <ScoringPanel debateId={id} roster={roster.data ?? []} myId={meId.data ?? null} /> : null}
     </div>
