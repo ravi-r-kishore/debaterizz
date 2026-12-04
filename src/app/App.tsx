@@ -8,6 +8,8 @@ import type { ShellRole } from '../features/shell/nav';
 import { PublicHomePage } from '../features/public/HomePage';
 import { lazyPage } from './lazyPage';
 import { RequireSignIn } from './RequireSignIn';
+import { RequireRole } from './RequireRole';
+import { roleStrings } from './roleStrings';
 import { MaintenanceGate } from '../features/operator-concerns/MaintenanceGate';
 
 // Every page except the shell, the home page and the error pages loads on first visit (PRD 12.9).
@@ -141,7 +143,11 @@ export function AppRoutes({
           <Route path="me" element={<DashboardPage />} />
           <Route path="me/badges" element={<BadgesPage />} />
           <Route path="leaderboard" element={<LeaderboardPage />} />
-          <Route path="parent"element={<ParentPage />} />
+          <Route
+            element={<RequireRole viewer={viewer} allow={['parent']} message={roleStrings.parent} />}
+          >
+            <Route path="parent" element={<ParentPage />} />
+          </Route>
           <Route path="invite" element={<InviteCodePage />} />
           <Route path="mentor/apply" element={<MentorApplyPage />} />
           <Route path="me/feedback" element={<FeedbackPage />} />
@@ -159,38 +165,52 @@ export function AppRoutes({
           <Route path="dossiers/:id/edit" element={<DossierEditPage />} />
           <Route path="debates" element={<DebatesPage />} />
           <Route path="debates/:id" element={<DebateDetailPage />} />
-          <Route path="insights" element={<GatedInsightsPage />} />
           <Route path="enrol-authenticator" element={<EnrolAuthenticatorPage />} />
           <Route path="verify-authenticator" element={<VerifyAuthenticatorPage />} />
-          {/* Admin areas: an admin below aal2 is sent to enrol or verify the authenticator first. */}
-          <Route element={<AdminGuard />}>
-            <Route path="queue" element={<GatedQueuePage />} />
-            <Route path="council" element={<CouncilTodayPage />} />
-            <Route path="council/decisions" element={<CouncilDecisionsPage />} />
-            <Route path="council/start" element={<CouncilStartPage />} />
-            <Route path="council/handbook" element={<CouncilHandbookPage />} />
-            <Route path="council/practice" element={<CouncilPracticePage />} />
-            <Route path="council/schedule" element={<SchedulePage />} />
-            <Route path="council/settings" element={<CouncilSettingsPage />} />
-            <Route path="operator" element={<OperatorTodayPage />} />
-            <Route path="operator/keys" element={<OperatorKeysPage />} />
-            <Route path="operator/access-log" element={<OperatorAccessLogPage />} />
-            <Route path="council/reports" element={<CouncilReportsPage />} />
-            <Route path="operator/mentors" element={<MentorQueuePage />} />
-            <Route path="operator/requests" element={<DataRequestsPage />} />
-            <Route path="operator/accounts" element={<AccountsPage />} />
-            <Route path="operator/concerns" element={<ConcernsPage />} />
-            <Route path="operator/hidden" element={<HiddenPage />} />
-            <Route path="operator/settings" element={<OperatorSettingsPage />} />
-            <Route path="operator/legal" element={<LegalPage />} />
-            <Route path="operator/seats" element={<SeatsPage />} />
-            <Route path="operator/reports" element={<OperatorReportsPage />} />
-            {[
-              'council/codes',
-              'operator/council',
-            ].map((p) => (
-              <Route key={p} path={p} element={<ComingSoonPage />} />
-            ))}
+          {/* Council areas: other roles see a role message. An admin below aal2 is sent to the authenticator first. */}
+          <Route
+            element={
+              <RequireRole
+                viewer={viewer}
+                allow={['council', 'operator']}
+                message={roleStrings.council}
+              />
+            }
+          >
+            <Route path="insights" element={<GatedInsightsPage />} />
+            <Route element={<AdminGuard />}>
+              <Route path="queue" element={<GatedQueuePage />} />
+              <Route path="council" element={<CouncilTodayPage />} />
+              <Route path="council/decisions" element={<CouncilDecisionsPage />} />
+              <Route path="council/start" element={<CouncilStartPage />} />
+              <Route path="council/handbook" element={<CouncilHandbookPage />} />
+              <Route path="council/practice" element={<CouncilPracticePage />} />
+              <Route path="council/schedule" element={<SchedulePage />} />
+              <Route path="council/settings" element={<CouncilSettingsPage />} />
+              <Route path="council/reports" element={<CouncilReportsPage />} />
+              <Route path="council/codes" element={<ComingSoonPage />} />
+            </Route>
+          </Route>
+          <Route
+            element={
+              <RequireRole viewer={viewer} allow={['operator']} message={roleStrings.operator} />
+            }
+          >
+            <Route element={<AdminGuard />}>
+              <Route path="operator" element={<OperatorTodayPage />} />
+              <Route path="operator/keys" element={<OperatorKeysPage />} />
+              <Route path="operator/access-log" element={<OperatorAccessLogPage />} />
+              <Route path="operator/mentors" element={<MentorQueuePage />} />
+              <Route path="operator/requests" element={<DataRequestsPage />} />
+              <Route path="operator/accounts" element={<AccountsPage />} />
+              <Route path="operator/concerns" element={<ConcernsPage />} />
+              <Route path="operator/hidden" element={<HiddenPage />} />
+              <Route path="operator/settings" element={<OperatorSettingsPage />} />
+              <Route path="operator/legal" element={<LegalPage />} />
+              <Route path="operator/seats" element={<SeatsPage />} />
+              <Route path="operator/reports" element={<OperatorReportsPage />} />
+              <Route path="operator/council" element={<ComingSoonPage />} />
+            </Route>
           </Route>
           </Route>
           <Route path="*" element={<NotFoundPage />} />
