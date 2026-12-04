@@ -22,6 +22,12 @@ describe('autobuild: usage limit handling', () => {
     const long = 'work '.repeat(600) + "\nYou've hit your session limit · resets 3am (Asia/Dubai)";
     expect(looksLikeLimit(long, 0)).toBe(true);
   });
+  it('spots the "5-hour limit" wording and reads its reset time', () => {
+    const msg = "You've hit your 5-hour limit \u00b7 resets 4:30am (Asia/Dubai)";
+    expect(looksLikeLimit(msg, 1)).toBe(true);
+    const r = parseResetTime(msg, new Date('2026-12-03T22:30:00Z'));
+    expect(r.toISOString()).toBe('2026-12-04T00:30:00.000Z');
+  });
   it('ignores a long run that only mentions limits in the middle', () => {
     const long = "We handle a usage limit reached case. " + 'work '.repeat(600) + '\nAUTOBUILD-STATUS: 3 finished';
     expect(looksLikeLimit(long, 0)).toBe(false);

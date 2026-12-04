@@ -120,7 +120,7 @@ function build(now, tz, dateFn, hasDate, h, mi) {
 export function looksLikeLimit(text, exitCode) {
   const t = String(text);
   const tail = t.slice(-1200);
-  const re = /(hit your (?:session|weekly|opus|sonnet|\w+) limit|usage limit reached|(?:session|weekly|5-hour) limit (?:reached|hit)|out of extra usage|you['’]ve reached your (?:usage )?limit)/i;
+  const re = /(hit your [\w -]{1,30}? limit|usage limit reached|(?:session|weekly|5-hour|\d+-hour) limit (?:reached|hit)|out of extra usage|you['’]ve reached your (?:usage )?limit)/i;
   if (!re.test(tail)) return false;
   return exitCode !== 0 || t.trim().length < 800 || /resets?\b|limit reached\|\d{10}/i.test(tail);
 }
@@ -191,7 +191,7 @@ async function main() {
   const once = flag('--once');
   const bin = process.env.AUTOBUILD_CLAUDE_BIN || 'claude';
   const isWin = process.platform === 'win32';
-  const fallbackWait = +(process.env.AUTOBUILD_FALLBACK_WAIT_SECS || 1800);
+  const fallbackWait = +(process.env.AUTOBUILD_FALLBACK_WAIT_SECS || 3600);
   const margin = +(process.env.AUTOBUILD_WAIT_MARGIN_SECS || 120);
   const maxTurns = process.env.AUTOBUILD_MAX_TURNS || '150';
   const settings = path.join(here, 'autobuild-settings.json');
@@ -277,6 +277,13 @@ async function main() {
       log(`Usage limit reached. ${reset ? 'Reset time ' + reset.toString() : 'No reset time found, using fallback'}. Sleeping ${Math.round(waitSecs / 60)} min.`);
       await sleepUntil(Date.now() + waitSecs * 1000, log);
       failures = 0; stalled = 0;
+      continue;
+    }
+
+    if (out.code !== 0 && /\blimit\b/i.test(out.text.slice(-1200)) && /resets?\b/i.test(out.text.slice(-1200))) {
+      // Unrecognised wording of a usage-limit notice: wait an hour and try again, never burn the failure count.
+      log('Run failed with a notice that looks like a usage limit. Sleeping 60 min, then trying again.');
+      await sleepUntil(Date.now() + fallbackWait * 1000, log);
       continue;
     }
 
