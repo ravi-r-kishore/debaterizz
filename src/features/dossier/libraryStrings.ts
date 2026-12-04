@@ -1,5 +1,6 @@
 export const libraryStrings = {
   title: 'Dossiers',
+  mine: 'My dossiers',
   filtersLabel: 'Filter dossiers',
   motion: 'Motion',
   anyMotion: 'Any motion',

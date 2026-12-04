@@ -20,7 +20,7 @@ export const dashboardStrings = {
   todo: 'Things for you to do',
   todoItems: [
     { to: '/debates', label: 'Sign up for a debate' },
-    { to: '/topics', label: 'Write a dossier' },
+    { to: '/dossiers/mine', label: 'Write a dossier' },
     { to: '/topics', label: 'Vote on a topic' },
     { to: '/me/feedback', label: 'See your feedback' },
   ],

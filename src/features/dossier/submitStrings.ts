@@ -15,6 +15,8 @@ export const submitStrings = {
   myTitle: 'My dossiers',
   empty: 'You have no dossiers yet. Pick a topic and write one.',
   pickTopic: 'Find a topic',
+  startTitle: 'Start a new dossier',
+  startNone: 'You already have a dossier for every approved motion.',
   loadError: 'We could not load your dossiers. Please try again.',
   edit: 'Edit',
   view: 'Read',

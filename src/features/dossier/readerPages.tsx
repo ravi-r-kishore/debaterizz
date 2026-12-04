@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ErrorState } from '../shell/States';
+import { getSupabase } from '../../lib/supabase';
+import { useViewer } from '../session/viewer';
 import { ReportButton } from '../reports/ReportButton';
 import { DossierView } from './DossierView';
 import { LibraryView } from './LibraryView';
@@ -24,9 +26,11 @@ export function DossierLibraryPage() {
     retry: false,
   });
   const motions = useQuery({ queryKey: ['dossier-motions'], queryFn: loadMotionOptions, retry: false });
+  const { role } = useViewer(getSupabase);
   if (list.isError) return <ErrorState onRetry={() => void list.refetch()} />;
   return (
     <LibraryView
+      showMine={role === 'student' || role === 'mentor'}
       items={list.data?.items ?? []}
       total={list.data?.total ?? 0}
       filters={filters}

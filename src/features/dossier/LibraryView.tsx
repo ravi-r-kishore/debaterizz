@@ -8,18 +8,27 @@ export interface LibraryViewProps {
   filters: LibraryFilters;
   motions: { id: string; text: string }[];
   onChange: (next: LibraryFilters) => void;
+  /** Students and mentors get a link to their own dossiers (T-182). */
+  showMine?: boolean;
 }
 
 const field = 'min-h-11 w-full rounded-input border border-border bg-surface px-3';
 
 /** The dossiers library: native selects and a checkbox, so every filter works from the keyboard. */
-export function LibraryView({ items, total, filters, motions, onChange }: LibraryViewProps) {
+export function LibraryView({ items, total, filters, motions, onChange, showMine = false }: LibraryViewProps) {
   const pages = Math.max(1, Math.ceil(total / LIBRARY_PAGE_SIZE));
   const set = (patch: Partial<LibraryFilters>) => onChange({ ...filters, ...patch, page: 1 });
   const filtered = filters.motion || filters.level || filters.side || filters.verified;
   return (
     <div className="space-y-4">
       <h1>{s.title}</h1>
+      {showMine ? (
+        <p>
+          <Link to="/dossiers/mine" className="inline-flex min-h-11 items-center font-semibold underline">
+            {s.mine}
+          </Link>
+        </p>
+      ) : null}
       <form aria-label={s.filtersLabel} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" onSubmit={(e) => e.preventDefault()}>
         <div>
           <label htmlFor="lib-motion" className="block font-semibold">
