@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, Flame, Star } from 'lucide-react';
 import { Art } from '../../components/art/Art';
 import { Card } from '../../components/ui';
+import { EngagementLinks } from '../engagement/EngagementLinks';
+import { FreezeCard } from '../engagement/FreezeCard';
 import { dashboardStrings as s } from './strings';
 
 export interface NextDebate {
@@ -16,10 +18,12 @@ export interface DashboardProps {
   streakWeeks: number;
   // Parents get one extra link, to their children's page.
   isParent?: boolean;
+  // When given, students see the one-tap exam-week pause.
+  onFreeze?: () => Promise<boolean>;
 }
 
 /** Student dashboard (PRD 12): next debate, then XP and streak, then things to do. No unread-count badges. */
-export function Dashboard({ nextDebate, xp, streakWeeks, isParent = false }: DashboardProps) {
+export function Dashboard({ nextDebate, xp, streakWeeks, isParent = false, onFreeze }: DashboardProps) {
   return (
     <div className="space-y-6">
       <h1>{s.title}</h1>
@@ -75,7 +79,9 @@ export function Dashboard({ nextDebate, xp, streakWeeks, isParent = false }: Das
             <dd>{streakWeeks > 0 ? s.streakWeeks(streakWeeks) : s.streakNone}</dd>
           </div>
         </dl>
+        <EngagementLinks />
       </Card>
+      {onFreeze ? <FreezeCard onFreeze={onFreeze} /> : null}
       <Card role="region" aria-labelledby="badges" className="space-y-2">
         <p id="badges" className="text-xl font-bold">{s.badges}</p>
         <ul className="flex flex-wrap gap-6">

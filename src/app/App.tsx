@@ -13,7 +13,9 @@ const DashboardPage = lazyPage(
   () => import('../features/dashboard/DashboardPage'),
   'DashboardPage',
 );
-const ParentPage = lazyPage(() => import('../features/parent-dashboard/ParentPage'), 'ParentPage');
+const BadgesPage = lazyPage(() => import('../features/engagement/pages'), 'BadgesPage');
+const LeaderboardPage = lazyPage(() => import('../features/engagement/pages'), 'LeaderboardPage');
+const ParentPage =lazyPage(() => import('../features/parent-dashboard/ParentPage'), 'ParentPage');
 const InviteCodePage = lazyPage(() => import('../features/invite-code/InviteCodePage'), 'InviteCodePage');
 const MentorQueuePage = lazyPage(() => import('../features/mentor-queue/MentorQueuePage'), 'MentorQueuePage');
 const MentorApplyPage = lazyPage(() => import('../features/mentor-apply/MentorApplyPage'), 'MentorApplyPage');
@@ -121,7 +123,9 @@ export function AppRoutes({
           <Route path="set-password" element={<SetPasswordPage />} />
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
           <Route path="me" element={<DashboardPage />} />
-          <Route path="parent" element={<ParentPage />} />
+          <Route path="me/badges" element={<BadgesPage />} />
+          <Route path="leaderboard" element={<LeaderboardPage />} />
+          <Route path="parent"element={<ParentPage />} />
           <Route path="invite" element={<InviteCodePage />} />
           <Route path="mentor/apply" element={<MentorApplyPage />} />
           <Route path="me/feedback" element={<FeedbackPage />} />
