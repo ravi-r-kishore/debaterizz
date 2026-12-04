@@ -15,6 +15,7 @@ const DashboardPage = lazyPage(
 );
 const ParentPage = lazyPage(() => import('../features/parent-dashboard/ParentPage'), 'ParentPage');
 const InviteCodePage = lazyPage(() => import('../features/invite-code/InviteCodePage'), 'InviteCodePage');
+const MentorQueuePage = lazyPage(() => import('../features/mentor-queue/MentorQueuePage'), 'MentorQueuePage');
 const MentorApplyPage = lazyPage(() => import('../features/mentor-apply/MentorApplyPage'), 'MentorApplyPage');
 const FeedbackPage =lazyPage(() => import('../features/feedback/FeedbackPage'), 'FeedbackPage');
 const ForgotPasswordPage = lazyPage(() => import('../features/auth/pages'), 'ForgotPasswordPage');
@@ -155,6 +156,7 @@ export function AppRoutes({
             <Route path="operator/keys" element={<OperatorKeysPage />} />
             <Route path="operator/access-log" element={<OperatorAccessLogPage />} />
             <Route path="council/reports" element={<CouncilReportsPage />} />
+            <Route path="operator/mentors" element={<MentorQueuePage />} />
             <Route path="operator/reports" element={<OperatorReportsPage />} />
             {[
               'council/codes',
@@ -162,7 +164,6 @@ export function AppRoutes({
               'operator/concerns',
               'operator/hidden',
               'operator/requests',
-              'operator/mentors',
               'operator/council',
             ].map((p) => (
               <Route key={p} path={p} element={<ComingSoonPage />} />
