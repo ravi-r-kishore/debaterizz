@@ -19,9 +19,11 @@ export function DebatesPage() {
   const filter = filterFromParams(params);
   const page = pageFromParams(params);
   const q = useQuery({ queryKey: ['debates', filter, page], queryFn: () => loadDebates(filter, page), retry: false });
+  const role = useQuery({ queryKey: ['my-role'], queryFn: loadMyRole, retry: false });
   if (q.isError) return <ErrorState onRetry={() => void q.refetch()} />;
   return (
     <DebateList
+      isMentor={role.data === 'mentor'}
       items={q.data ?? []}
       filter={filter}
       page={page}

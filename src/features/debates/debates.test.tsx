@@ -82,3 +82,10 @@ describe('debate detail', () => {
     expect(screen.queryByText('Take part')).toBeNull();
   });
 });
+
+describe('DebateList for mentors', () => {
+  it('says the mentor is not on a roster yet', () => {
+    render(<MemoryRouter><DebateList items={[]} filter="upcoming" page={1} onFilter={() => {}} onPage={() => {}} isMentor /></MemoryRouter>);
+    expect(screen.getByText('You are not on a debate roster yet.')).toBeTruthy();
+  });
+});

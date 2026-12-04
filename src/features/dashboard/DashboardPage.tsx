@@ -2,7 +2,24 @@ import { useQuery } from '@tanstack/react-query';
 import { getSupabase } from '../../lib/supabase';
 import { freezeThisWeek, loadMyProgress } from '../engagement/api';
 import { loadViewer } from '../session/viewer';
+import { loadDebates, loadMyId } from '../debates/list';
+import { listMyDossiers, trackerKind } from '../dossier/submit';
+import { submitStrings } from '../dossier/submitStrings';
 import { Dashboard, type NextDebate } from './Dashboard';
+import { MentorHome } from './MentorHome';
+
+async function loadMentorHome() {
+  const [rows, me] = await Promise.all([loadDebates('upcoming', 1), loadMyId()]);
+  const mine = me ? await listMyDossiers(me) : [];
+  return {
+    debates: rows.map((r) => ({ id: r.id, startsAt: r.starts_at, motion: r.motion_text })),
+    dossiers: mine.map((d) => ({
+      id: d.id,
+      motion: d.motion || '(untitled)',
+      statusWord: submitStrings.status[trackerKind(d.status, d.latest)],
+    })),
+  };
+}
 
 async function loadNextDebate(): Promise<NextDebate | null> {
   const { data, error } = await getSupabase()
@@ -26,12 +43,14 @@ export function DashboardPage() {
   const q = useQuery({ queryKey: ['next-debate'], queryFn: loadNextDebate, retry: false });
   const viewer = useQuery({ queryKey: ['viewer-role'], queryFn: () => loadViewer(getSupabase()), retry: false });
   const role = viewer.data?.role;
+  const mentor = useQuery({ queryKey: ['mentor-home'], queryFn: loadMentorHome, retry: false, enabled: role === 'mentor' });
   const progress = useQuery({
     queryKey: ['my-progress'],
     queryFn: () => loadMyProgress(getSupabase()),
     retry: false,
     enabled: role === 'student',
   });
+  if (role === 'mentor') return <MentorHome debates={mentor.data?.debates ?? []} dossiers={mentor.data?.dossiers ?? []} />;
   return (
     <Dashboard
       nextDebate={q.data ?? null}

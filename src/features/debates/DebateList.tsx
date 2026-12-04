@@ -13,6 +13,8 @@ export interface DebateListProps {
   page: number;
   onFilter: (f: DebateFilter) => void;
   onPage: (p: number) => void;
+  // Mentors only see debates they are rostered on, so an empty list says that.
+  isMentor?: boolean;
 }
 
 function chipStatus(status: DebateRow['status']) {
@@ -42,7 +44,7 @@ function DebateCard({ d }: { d: DebateRow }) {
   );
 }
 
-export function DebateList({ items, filter, page, onFilter, onPage }: DebateListProps) {
+export function DebateList({ items, filter, page, onFilter, onPage, isMentor = false }: DebateListProps) {
   const [query, setQuery] = useState('');
   const total = items[0]?.total ?? 0;
   const pages = Math.max(1, Math.ceil(total / DEBATE_PAGE_SIZE));
@@ -72,7 +74,7 @@ export function DebateList({ items, filter, page, onFilter, onPage }: DebateList
       </div>
       {shown.length === 0 ? (
         <Card className="space-y-2 text-center">
-          <p>{items.length === 0 ? s.empty[filter] : s.noMatch}</p>
+          <p>{items.length === 0 ? (isMentor && filter === 'upcoming' ? s.mentorEmpty : s.empty[filter]) : s.noMatch}</p>
           <Link to="/topics" className="inline-flex min-h-11 items-center font-semibold underline">
             {s.exploreTopics}
           </Link>

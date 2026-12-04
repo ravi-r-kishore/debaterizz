@@ -10,6 +10,7 @@ export const listStrings = {
     cancelled: 'Cancelled',
   },
   empty: { upcoming: 'No upcoming debates yet. Check back soon.', live: 'No debate is live right now.', past: 'No past debates yet.' },
+  mentorEmpty: 'You are not on a debate roster yet.',
   searchLabel: 'Search debates',
   noMatch: 'No debate on this page matches your search.',
   exploreTopics: 'Explore topics',
