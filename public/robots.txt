@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /me
+Disallow: /queue
+Disallow: /council
+Disallow: /operator
+Disallow: /enrol-authenticator
+Disallow: /verify-authenticator
+Disallow: /set-password
+Disallow: /forgot-password
+
+Sitemap: https://debaterizz.pages.dev/sitemap.xml

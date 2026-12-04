@@ -30,6 +30,11 @@ const html = readFileSync(join(dist, 'index.html'), 'utf8');
 for (const ref of findExternalRefs(html)) errors.push(`external reference in built HTML: ${ref}`);
 for (const tag of findImgsWithoutAlt(html)) errors.push(`img without alt in built HTML: ${tag}`);
 
+if (!html.includes('https://debaterizz.pages.dev/images/share-og.jpg')) errors.push('built HTML lacks the absolute share image URL');
+for (const f of ['robots.txt', 'sitemap.xml', 'favicon.ico']) {
+  if (!existsSync(join(dist, f))) errors.push(`dist/${f} missing`);
+}
+
 const assets = join(dist, 'assets');
 let js = 0;
 let css = 0;

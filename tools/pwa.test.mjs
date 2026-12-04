@@ -51,8 +51,8 @@ describe('web app manifest (PRD 12.10)', () => {
 describe('share image meta tags (T-167)', () => {
   const html = read('index.html');
   it('uses share-og.jpg for og:image and twitter:image with size meta and a large card', () => {
-    expect(html).toContain('property="og:image" content="/images/share-og.jpg"');
-    expect(html).toContain('name="twitter:image" content="/images/share-og.jpg"');
+    expect(html).toContain('property="og:image" content="https://debaterizz.pages.dev/images/share-og.jpg"');
+    expect(html).toContain('name="twitter:image" content="https://debaterizz.pages.dev/images/share-og.jpg"');
     expect(html).toContain('property="og:image:width" content="1200"');
     expect(html).toContain('property="og:image:height" content="630"');
     expect(html).toContain('name="twitter:card" content="summary_large_image"');
