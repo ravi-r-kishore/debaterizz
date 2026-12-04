@@ -15,17 +15,17 @@ How to read this: each row is one criterion from PRD section 14, in the PRD's or
 | 9 | Wrong password 3 times shows CAPTCHA, 6 times locks 15 minutes | supabase/functions/_shared/childLogin.test.ts (full 3 / 6 sequence, same text for unknown user), supabase/tests/child_login.test.sql (15-minute window), src/features/auth/authApi.test.ts (CAPTCHA flag) | Covered (T-146). Numbers 3, 6 and 15 are CONFIRM settings; they are constants in childLogin.ts, not yet editable settings |
 | 10 | No ad or analytics script | tools/guards.test.mjs, tools/headers.test.mjs (npm run guards) | Covered |
 | 11 | Parent can export and delete a child's data from the dashboard | supabase/tests/parent_dashboard.test.sql | Partly: database and client library only; the dashboard screen and a browser run do not exist yet |
-| 12 | Lighthouse accessibility 90+, no horizontal scroll at 375 px | src/app/a11y.test.tsx (axe in jsdom) | Gap: Lighthouse not run; 375 px layout has no test |
+| 12 | Lighthouse accessibility 90+, no horizontal scroll at 375 px | src/app/a11y.test.tsx (axe in jsdom) | Partly: e2e/criteria.spec.ts checks 10 public pages at 375 px (pass); Lighthouse ran on Home only (T-150); other pages not audited |
 | 13 | Colour pairs meet WCAG AA in light and dark | src/styles/tokens.test.ts | Covered (token pairs) |
-| 14 | Reduced motion: no animation, counters final | src/app/a11y.test.tsx (CSS rule present) | Partly: rule checked in css; counters not tested in a browser |
+| 14 | Reduced motion: no animation, counters final | src/app/a11y.test.tsx (CSS rule present) | Covered for public pages: e2e/criteria.spec.ts runs Home with reduced motion and finds no running animation. Signed-in counters not browser-tested |
 | 15 | No third-party font, script or tracker | tools/guards.test.mjs, tools/headers.test.mjs | Covered |
-| 16 | Top bar collapses below 1024 px, one line | src/features/shell/shell.test.tsx (slide-out menu) | Partly: no real-browser width test |
+| 16 | Top bar collapses below 1024 px, one line | src/features/shell/shell.test.tsx (slide-out menu) | Covered: e2e/criteria.spec.ts at 1024 px, header under 100 px tall, no sideways scroll |
 | 17 | Insights: no names, counts under 5 hidden, from metrics_daily only | supabase/tests/metrics_insights.test.sql; src/features/insights tests | Covered |
 | 18 | First-load JS under 256 KB, CSS under 40 KB | tools/perf.test.mjs, npm run guards | Covered |
 | 19 | Council can hide and mute (24 h max) but is denied account actions and parent contacts | supabase/tests/council_tools.test.sql, council_access.test.sql | Covered |
 | 20 | Hides and mutes appear in the Operator's list; no acting on own item | supabase/tests/operator_hidden.test.sql, review_queue.test.sql | Covered |
 | 21 | Council flag refused without parent's council consent | supabase/tests/council_access.test.sql, operator_base.test.sql | Covered |
-| 22 | Dossier draft survives closing the browser; keyboard only | src/features/dossier tests, supabase/tests/dossier_submit.test.sql | Partly: saving tested; keyboard-only run is in jsdom, no real browser |
+| 22 | Dossier draft survives closing the browser; keyboard only | src/features/dossier tests, supabase/tests/dossier_submit.test.sql | Partly: saving tested; e2e only checks Tab reaches focusable items on Home; a keyboard-only debate page run needs a signed-in session (live Supabase) |
 | 23 | Pasted Word or Docs passage keeps structure, removes scripts | src/features/dossier/paste.test.ts | Covered |
 | 24 | Edited approved dossier unchanged for readers until approved | supabase/tests/dossier_versions.test.sql | Covered |
 | 25 | Bootstrap refuses if an Operator exists; no family approved without a Deputy | tools/bootstrap-admin.test.mjs, supabase/tests/admin_bootstrap.test.sql | Covered |
