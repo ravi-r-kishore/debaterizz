@@ -74,3 +74,4 @@ N1 parent dashboard and consent records, N2 review queue, N3 judge scoring, N4 h
 | # | Question | You said | Result |
 |---|---|---|---|
 | R4 | T-163 (Home restyle) was 98 bytes over the 250 KB JavaScript budget and autobuild stopped. What now? | Raise the budget to 256 KB. | `JS_BUDGET_BYTES` is 256 * 1024 (262144 bytes) in `tools/guards-lib.mjs`; PRD 12.9 and the acceptance table say 256 KB. T-163, T-142d and T-143 are open again. CSS stays at 40 KB. Still far below Debatrix (about 400 KB). |
+| R5 | The combined budget filled up again (about 2 KB left) with new screens still to build. | Split it. | First-load JavaScript stays at 256 KB (`JS_BUDGET_BYTES`, about 230 KB used). A second budget of 400 KB (`JS_TOTAL_BUDGET_BYTES`) covers all route chunks together. Both are checked by `npm run guards`. Only a human changes either number. |

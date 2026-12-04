@@ -13,6 +13,7 @@ import { checkSplit, firstLoadScripts } from './perf-lib.mjs';
 import {
   CSS_BUDGET_BYTES,
   JS_BUDGET_BYTES,
+  JS_TOTAL_BUDGET_BYTES,
   checkBudget,
   findExternalRefs,
   findImgsWithoutAlt,
@@ -37,7 +38,7 @@ for (const f of existsSync(assets) ? readdirSync(assets) : []) {
   if (f.endsWith('.js')) js += size;
   if (f.endsWith('.css')) css += size;
 }
-// T-113: the 256 KB budget is for the first load (what index.html loads at once), and routes must be split.
+// T-113: the 256 KB budget is for the first load (the total across all routes has its own 400 KB budget, R5) (what index.html loads at once), and routes must be split.
 const firstLoad = firstLoadScripts(html).reduce((sum, src) => {
   const file = join(dist, src.replace(/^\//, ''));
   return sum + (existsSync(file) ? gzipSize(readFileSync(file)) : 0);
@@ -47,7 +48,7 @@ const splitErr = checkSplit({ chunks });
 if (splitErr) errors.push(splitErr);
 const firstErr = checkBudget('First-load JavaScript', firstLoad, JS_BUDGET_BYTES);
 if (firstErr) errors.push(firstErr);
-const jsErr = checkBudget('JavaScript', js, JS_BUDGET_BYTES);
+const jsErr = checkBudget('Total JavaScript (all routes)', js, JS_TOTAL_BUDGET_BYTES);
 const cssErr = checkBudget('CSS', css, CSS_BUDGET_BYTES);
 if (jsErr) errors.push(jsErr);
 if (cssErr) errors.push(cssErr);

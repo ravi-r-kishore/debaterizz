@@ -2,7 +2,8 @@
 // check can be tested with a passing and a failing example.
 import { gzipSync } from 'node:zlib';
 
-export const JS_BUDGET_BYTES = 256 * 1024; // raised from 250 KB on 2026-12-04 (DECISIONS R4)
+export const JS_BUDGET_BYTES = 256 * 1024; // first load only (what index.html loads at once); raised from 250 KB on 2026-12-04 (DECISIONS R4)
+export const JS_TOTAL_BUDGET_BYTES = 400 * 1024; // all route chunks together; split from the first-load budget on 2026-12-04 (DECISIONS R5)
 export const CSS_BUDGET_BYTES = 40 * 1024;
 
 export const gzipSize = (buf) => gzipSync(buf).length;

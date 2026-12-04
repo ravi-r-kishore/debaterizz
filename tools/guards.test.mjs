@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CSS_BUDGET_BYTES,
   JS_BUDGET_BYTES,
+  JS_TOTAL_BUDGET_BYTES,
   checkBudget,
   countH1,
   findExternalRefs,
@@ -24,6 +25,11 @@ describe('size budgets', () => {
   it('passes under budget', () => {
     expect(checkBudget('JavaScript', JS_BUDGET_BYTES, JS_BUDGET_BYTES)).toBeNull();
     expect(checkBudget('CSS', 1000, CSS_BUDGET_BYTES)).toBeNull();
+  });
+  it('keeps first load at 256 KB and the all-routes total at 400 KB, checked separately', () => {
+    expect(JS_BUDGET_BYTES).toBe(256 * 1024);
+    expect(JS_TOTAL_BUDGET_BYTES).toBe(400 * 1024);
+    expect(checkBudget('Total JavaScript', JS_TOTAL_BUDGET_BYTES + 1, JS_TOTAL_BUDGET_BYTES)).toMatch(/over/);
   });
   it('fails over budget', () => {
     expect(checkBudget('JavaScript', JS_BUDGET_BYTES + 1, JS_BUDGET_BYTES)).toMatch(/over/);

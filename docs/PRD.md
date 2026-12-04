@@ -560,7 +560,7 @@ Dropped: marquee ticker, orb drift, float, gradient shift, CTA shimmer, line dra
 - Subtitles are not available in Phase 1 (Meet captions can be turned on by the viewer).
 
 ### 12.9 Performance budget (design side)
-- First load: JavaScript under 256 KB compressed, CSS under 40 KB compressed (Debatrix ships about 400 KB of JavaScript and 110 KB of CSS).
+- First load: JavaScript under 256 KB compressed (all route chunks together under 400 KB), CSS under 40 KB compressed (Debatrix ships about 400 KB of JavaScript and 110 KB of CSS).
 - Split code by route. The debate page loads its realtime code only on that page.
 - Fonts: Inter variable subset (Latin), one file under 100 KB, preloaded.
 - Images: WebP or SVG, `width` and `height` set, lazy-loaded below the fold. No stock photo heroes.
