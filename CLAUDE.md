@@ -55,12 +55,12 @@ npm run e2e            Playwright journeys
 ## Current state (actuals)
 Keep this section true. It records what exists now, not what is planned (plans live in `PROGRESS.md`). Facts only, checked against the repo before writing. Never put secrets, keys, passwords, real names or real email addresses here. Update it in the same commit as any task that changes routes, migrations, functions, settings names, commands, test counts or live steps. Change the date line each time.
 
-_Last updated: 2026-12-04, through T-145 (written by hand from the repo; later sessions maintain it). The site is dark only (neon tokens, no theme toggle)._
+_Last updated: 2026-12-04, through T-143b (written by hand from the repo; later sessions maintain it). The site is dark only (neon tokens, no theme toggle)._
 
 **Live setup (set up by humans)**
 - Site: https://debaterizz.pages.dev (Cloudflare Pages, built from GitHub `main` by Cloudflare; repo `ravi-r-kishore/debaterizz`, public). CI: `.github/workflows/deploy.yml` runs `npm run check`; the optional wrangler deploy step runs only if Cloudflare secrets exist.
 - Dev Supabase project `debaterizz-dev` (ref `fjymrzfvllwiwiqpktsn`, Mumbai). No prod project yet.
-- Dev database: migrations up to 70 applied. **Migration 71 (recovery code) and the `use-recovery-code` function are not live yet.** A human runs `supabase db push --remote` and `supabase functions deploy use-recovery-code`; you must not.
+- Dev database: migrations up to 70 applied. **Migrations 71 (recovery code) and 72 (XP hooks for sign-up, approved motion and approved dossier) and the `use-recovery-code` function are not live yet.** A human runs `supabase db push --remote` and `supabase functions deploy use-recovery-code`; you must not.
 - Edge functions in the repo: `child-login`, `create-child`, `reset-child-password`, `nightly-job`, `send-weekly-invite`, `use-recovery-code`. On 2026-12-03 five were deployed to dev (all except `use-recovery-code`).
 - Function secret names set on dev (values are never in the repo): `SITE_URL`, `ALLOWED_ORIGIN`, `TURNSTILE_SECRET_KEY`, `SCHEDULER_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`.
 - Pages build variables: `NODE_VERSION`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_TURNSTILE_SITE_KEY`, `VITE_EMAIL_SIGNUP_ENABLED=true`. Local values live in `.env.local` (never read it).
@@ -74,7 +74,7 @@ Public: `about`, `how-it-works`, `contact`, `help`, `terms`, `privacy`, `code-of
 
 **Checks (last run 2026-12-04)**
 - `npm run check` passes: 106 test files, 1097 tests. `npm run e2e` (16 Playwright tests: smoke plus PRD criteria 12, 14, 16 on public pages; passes) and `npm run lighthouse` run locally after `npx playwright install chromium`. `vite.config.ts` gives tests fake public Supabase values so CI needs no `.env.local`.
-- `npm run db:test` passes locally: 58 files, 1852 checks (needs Docker).
+- `npm run db:test` passes locally: 59 files, 1861 checks (needs Docker).
 - Not run yet: signed-in Playwright journeys, Lighthouse on pages other than home, live Realtime timings (T-114).
 
 **Not built yet (see `PROGRESS.md`)**

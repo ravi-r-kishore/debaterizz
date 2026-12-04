@@ -182,7 +182,7 @@ select is((select count(*)::int from public.chat_messages), 1, 's1 (chat consent
 select lives_ok($$insert into public.chat_messages (debate_id, user_id, text) values ('30000000-0000-0000-0000-000000000001', tests.u('a1'), 'fake hi')$$, 's1 can chat when allowed');
 select throws_ok($$insert into public.chat_messages (debate_id, user_id, text) values ('30000000-0000-0000-0000-000000000002', tests.u('a1'), 'fake late')$$, '42501', null, 's1 cannot chat in a locked debate');
 select throws_ok($$insert into public.chat_messages (debate_id, user_id, text) values ('30000000-0000-0000-0000-000000000001', tests.u('a2'), 'fake spoof')$$, '42501', null, 's1 cannot chat as s2');
-select is((select count(*)::int from public.xp_events), 2, 's1 sees own XP (fixture result is published, so debate XP was awarded too)');
+select is((select count(*)::int from public.xp_events), 5, 's1 sees own XP (fake row, debate XP from the published fixture result, and sign-up awards)');
 select throws_ok($$insert into public.xp_events (user_id, kind, points) values (tests.u('a1'), 'cheat', 999)$$, '42501', null, 's1 cannot award own XP');
 select is((select count(*)::int from public.user_badges), 1, 's1 sees own badges');
 select lives_ok($$insert into public.topic_votes (motion_id, user_id) values ('10000000-0000-0000-0000-000000000001', tests.u('a1'))$$, 's1 can vote for a topic');
@@ -198,7 +198,7 @@ select is((select count(*)::int from public.profiles where id = tests.u('a1')), 
 select is((select count(*)::int from public.families), 1, 's2 sees only own family');
 select is((select count(*)::int from public.consents), 0, 's2 cannot see s1 consent');
 select is((select count(*)::int from public.scores), 0, 's2 sees no scores of others');
-select is((select count(*)::int from public.xp_events), 0, 's2 cannot see s1 XP');
+select is((select count(*)::int from public.xp_events where user_id = tests.u('a1')), 0, 's2 cannot see s1 XP');
 select is((select count(*)::int from public.polls), 0, 's2 cannot see s1 poll');
 select is((select count(*)::int from public.signups), 1, 's2 sees only own signup');
 select is((select count(*)::int from public.chat_messages), 0, 's2 (chat consent off) sees no chat');
@@ -218,7 +218,7 @@ select is(tests.n($q$update public.families set consent_scope = '{"photo": false
   1, 'p1 can change own child consent');
 select is(tests.n($q$update public.families set consent_scope = '{"photo": true, "chat": true, "leaderboard": true}' where parent_id = tests.u('b2')$q$),
   0, 'p1 cannot change another family consent');
-select is((select count(*)::int from public.xp_events), 2, 'p1 sees own child XP (includes debate XP from the published fixture result)');
+select is((select count(*)::int from public.xp_events), 5, 'p1 sees own child XP (includes debate XP and sign-up XP)');
 select is((select count(*)::int from public.scores), 1, 'p1 sees own child score once published');
 select is((select count(*)::int from public.chat_messages), 0, 'p1 sees no debate chat');
 select throws_ok($$insert into public.motions (text, submitted_by) values ('This house is a parent motion', tests.u('b1'))$$, '42501', null, 'parents cannot propose motions');

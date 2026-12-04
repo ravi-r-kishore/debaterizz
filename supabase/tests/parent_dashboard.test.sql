@@ -69,7 +69,7 @@ select is((select count(*)::int from public.parent_children() where display_name
 select ok((select (consent ->> 'chat')::boolean from public.parent_children() where child_id = tests.u('21')), 'consent switches are shown');
 
 -- XP history only
-select is((select count(*)::int from public.parent_child_xp(tests.u('21'))), 3, 'XP history lists all XP rows (two seeded plus the publish award)');
+select is((select count(*)::int from public.parent_child_xp(tests.u('21'))), 4, 'XP history lists all XP rows (two seeded, the publish award and the sign-up award)');
 select throws_ok($$select * from public.parent_child_xp('00000000-0000-0000-0000-000000000022')$$, '42501', null, 'XP of another family''s child is refused');
 
 -- another parent, a student, a mentor and anon are refused
@@ -91,7 +91,7 @@ select tests.as_user('11');
 create temp table exp as select public.parent_export_child(tests.u('21')) as j;
 grant select on exp to public;
 select is((select j -> 'profile' ->> 'display_name' from exp), 'Zed Fake', 'export has the profile');
-select is((select jsonb_array_length(j -> 'xp_events') from exp), 3, 'export has the XP rows');
+select is((select jsonb_array_length(j -> 'xp_events') from exp), 4, 'export has the XP rows');
 select is((select jsonb_array_length(j -> 'chat_messages') from exp), 1, 'export has only the child''s chat');
 select is((select jsonb_array_length(j -> 'feedback_received') from exp), 1, 'export has their own feedback only');
 select ok((select j::text from exp) not like '%Other child feedback%' and (select j::text from exp) not like '%Hi from 31%', 'no other child''s text in the export');
@@ -129,7 +129,7 @@ select is((select count(*)::int from public.chat_messages where text like '%Zed%
 select is((select count(*)::int from public.dossiers where body_md like '%Zed%'), 0, 'their draft is gone');
 select is((select count(*)::int from public.motions where id = tests.u('a2')), 0, 'their unapproved motion is gone');
 select is((select count(*)::int from public.motions where id = tests.u('a1')), 1, 'other people''s content is untouched');
-select is((select count(*)::int from public.xp_events where user_id = tests.u('31')), 2, 'the other child keeps their XP');
+select is((select count(*)::int from public.xp_events where user_id = tests.u('31')), 3, 'the other child keeps their XP');
 select is((select count(*)::int from public.profiles where id = tests.u('23')), 1, 'the sibling is untouched');
 select is((select count(*)::int from public.audit_log where action = 'delete_child'), 1, 'the deletion is audited');
 select is((select count(*)::int from public.audit_log where target ilike '%Zed%' or action ilike '%Zed%'), 0, 'the audit entry holds no name');
