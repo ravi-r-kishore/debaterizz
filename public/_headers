@@ -1,9 +1,9 @@
 # Cloudflare Pages response headers (PRD 10.4). tools/headers.test.mjs and `npm run guards` check this file.
 # The CSP allows our own origin only, plus our Supabase project for data (https) and realtime (wss).
-# No inline scripts, no third-party scripts, fonts, styles or frames. The wildcard host is narrowed to the
+# No inline scripts, no third-party fonts or styles. The one third-party host is Cloudflare Turnstile (T-181, student login captcha: script, frame, connect). The wildcard host is narrowed to the
 # real project address when the live project exists (HUMAN-TODO H-3).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   X-Content-Type-Options: nosniff

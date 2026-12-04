@@ -87,3 +87,6 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 ## From T-180 (Edge Function CORS)
 - Set the Supabase function secret `ALLOWED_ORIGIN` on the dev project to `https://debaterizz.pages.dev,http://localhost:5173` (comma list; no spaces needed). With no match the functions now send no allow-origin header, so the browser blocks the call: the secret must be set.
 - Redeploy all four browser-called functions to dev: `child-login`, `create-child`, `reset-child-password`, `use-recovery-code` (the last for the first time). Then run the live student login check.
+
+## From T-181 (student login captcha)
+- Put the Turnstile site key in the Cloudflare Pages build settings as `VITE_TURNSTILE_SITE_KEY`, then redeploy. Without it, a student who is asked for a check sees "Please wait 15 minutes and try again." instead of a box.

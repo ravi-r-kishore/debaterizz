@@ -29,6 +29,9 @@ function directives(csp) {
 
 /** The only hosts a script, style or default source may name: our own origin. */
 const SELF_ONLY = new Set(["'self'"]);
+/** T-181: Cloudflare Turnstile (student login captcha) is the one allowed third-party host. */
+const TURNSTILE = 'https://challenges.cloudflare.com';
+const WITH_TURNSTILE = new Set(["'self'", TURNSTILE]);
 
 export function checkCsp(csp) {
   const errors = [];
@@ -40,7 +43,8 @@ export function checkCsp(csp) {
     if (bad.length) errors.push(`CSP ${name} allows ${bad.join(' ')}; only ${[...allowed].join(' ')} is permitted`);
   };
   only('default-src', SELF_ONLY);
-  only('script-src', SELF_ONLY); // no inline, no eval, no other host
+  only('script-src', WITH_TURNSTILE); // no inline, no eval, no other host
+  if (d.has('frame-src')) only('frame-src', new Set([TURNSTILE]));
   only('style-src', SELF_ONLY);
   only('font-src', SELF_ONLY);
   only('base-uri', SELF_ONLY);
