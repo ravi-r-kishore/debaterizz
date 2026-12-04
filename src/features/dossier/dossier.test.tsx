@@ -81,6 +81,12 @@ describe('dossier model', () => {
 });
 
 describe('DossierView', () => {
+  it('header carries a decorative cover', () => {
+    const { container } = render(<DossierView motion="This house bans homework" body="x" authorName={null} facultyVerified={false} />);
+    const img = container.querySelector('img');
+    expect(img?.getAttribute('alt')).toBe('');
+    expect(img?.getAttribute('src')).toContain('motion-homework');
+  });
   it('shows the Faculty Verified badge only when set', () => {
     const base = { motion: 'This house would fake it', body: '## Weighing\n\nWhy it matters', authorName: 'Student One' };
     const { rerender } = render(<DossierView {...base} facultyVerified={false} />);

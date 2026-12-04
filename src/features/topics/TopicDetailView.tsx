@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/ui';
+import { Art } from '../../components/art/Art';
+import { motionCover } from '../../components/art/artMap';
 import { ReportButton } from '../reports/ReportButton';
 import { safeSourceUrl, type TopicDetail, type TopicPoint } from './topics';
 import { topicStrings as s } from './strings';
@@ -96,6 +98,7 @@ export function TopicDetailView({ topic, children }: { topic: TopicDetail; child
           {topic.category ? <li aria-hidden="true">/ {topic.category}</li> : null}
         </ol>
       </nav>
+      <Art name={motionCover(topic.category ?? topic.text)} className="h-32 w-full rounded-card object-cover" />
       <h1>{topic.text}</h1>
       {children}
       <div>

@@ -67,6 +67,13 @@ describe('TopicDetailView', () => {
       { id: 'p2', side: 'opp' as const, point: 'Against one', counterpoint: null, sourceLabel: 'Bad', sourceUrl: 'javascript:alert(1)' },
     ],
   };
+  it('header carries a decorative cover chosen from the category', () => {
+    const { container } = wrap(<TopicDetailView topic={topic} />);
+    const img = container.querySelector('img');
+    expect(img?.getAttribute('alt')).toBe('');
+    expect(img?.getAttribute('src')).toContain('motion-homework');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('This house would fake it');
+  });
   it('shows context as inert text and opens all points', () => {
     const { container } = wrap(<TopicDetailView topic={topic} />);
     expect(container.querySelector('script')).toBeNull();

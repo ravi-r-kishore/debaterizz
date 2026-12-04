@@ -1,3 +1,5 @@
+import { Art } from '../../components/art/Art';
+import { motionCover } from '../../components/art/artMap';
 import { DossierMarkdown } from './DossierMarkdown';
 import { dossierStrings as s } from './strings';
 
@@ -12,6 +14,7 @@ export interface DossierViewProps {
 export function DossierView({ motion, body, authorName, facultyVerified }: DossierViewProps) {
   return (
     <article className="dossier-print mx-auto max-w-[720px] space-y-4 text-[18px] leading-relaxed">
+      <Art name={motionCover(motion)} className="h-32 w-full rounded-card object-cover" />
       <h1>{motion}</h1>
       <p className="flex flex-wrap items-center gap-2 text-muted">
         {authorName ? <span>{s.by(authorName)}</span> : null}
