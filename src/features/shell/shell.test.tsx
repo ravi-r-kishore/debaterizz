@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '../../app/App';
@@ -79,6 +79,28 @@ describe('app shell', () => {
     expect(group.textContent).toContain('Council');
     expect(screen.getByText('Log out')).toBeTruthy();
     expect(screen.queryByText('Log in')).toBeNull();
+  });
+  it.each([
+    ['operator', 'Operator', 'Operator tools'],
+    ['council', 'Council', 'Council tools'],
+  ] as const)(
+    'T-174: %s with display name equal to the role word shows it once',
+    (role, word, linkLabel) => {
+      renderAt('/nope', role, { name: word, onLogOut: vi.fn() });
+      const group = screen.getByRole('group', { name: 'Your account' });
+      const texts = Array.from(group.querySelectorAll('*'))
+        .filter((el) => el.children.length === 0)
+        .map((el) => el.textContent?.trim());
+      expect(texts.filter((t) => t === word)).toHaveLength(1);
+      const link = within(group).getByRole('link', { name: linkLabel });
+      expect(link.textContent).toBe(linkLabel);
+    },
+  );
+  it('T-174: a different display name keeps the role chip', () => {
+    renderAt('/nope', 'operator', { name: 'Asha', onLogOut: vi.fn() });
+    const group = screen.getByRole('group', { name: 'Your account' });
+    expect(group.textContent).toContain('Asha');
+    expect(group.textContent).toContain('Operator');
   });
   it('Log out calls the handler', () => {
     const onLogOut = vi.fn();

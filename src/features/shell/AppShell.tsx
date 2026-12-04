@@ -46,6 +46,11 @@ export function AppShell({
   const admin = adminLink(viewer);
   const menuButton = useRef<HTMLButtonElement>(null);
   const tabs = tabItems(viewer);
+  // T-174: when the display name is the role word, show it once (kept on phones too).
+  const sameAsRole =
+    viewer !== 'visitor' &&
+    !!account?.name &&
+    account.name.trim().toLowerCase() === s.roles[viewer].toLowerCase();
 
   return (
     <ToastProvider>
@@ -77,12 +82,18 @@ export function AppShell({
               </Link>
             ) : (
               <div aria-label={s.accountLabel} role="group" className="flex items-center gap-2">
-                {account?.name ? (
-                  <span className="hidden font-semibold sm:inline">{account.name}</span>
-                ) : null}
-                <span className="rounded-full bg-surface-2 px-2 py-1 text-sm">
-                  {s.roles[viewer]}
-                </span>
+                {sameAsRole ? (
+                  <span className="font-semibold">{account?.name}</span>
+                ) : (
+                  <>
+                    {account?.name ? (
+                      <span className="hidden font-semibold sm:inline">{account.name}</span>
+                    ) : null}
+                    <span className="rounded-full bg-surface-2 px-2 py-1 text-sm">
+                      {s.roles[viewer]}
+                    </span>
+                  </>
+                )}
                 {admin ? (
                   <NavLink to={admin.to} className={`${linkClass} hidden lg:inline-flex`}>
                     {admin.label}
