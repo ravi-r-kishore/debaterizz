@@ -21,7 +21,19 @@ export const authStrings = {
   loginFailed: 'That did not work. Check your details and try again.',
   signupTitle: 'Create a parent account',
   signupIntro: 'You need an invite code from the DebateRizz council.',
-  noAccount: 'New here? Create a parent account',
+  collectTitle: 'What we collect',
+  collect: [
+    'A parent email address, held by the parent',
+    'A username for each child, with no email address',
+    'Debate activity such as speeches, scores and badges',
+  ],
+  neverTitle: 'What we never do',
+  never: [
+    'Show ads or use trackers',
+    'Allow private messages between users',
+    'Make photos, chat or leaderboards public without a parent saying yes',
+  ],
+  noAccount:'New here? Create a parent account',
   forgotTitle: 'Reset your password',
   forgotIntro:
     'This is for parents and adults. Students: please ask your parent to reset your password.',

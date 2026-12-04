@@ -5,6 +5,8 @@ import { getSupabase } from '../../lib/supabase';
 import { registerParent, emailSignupEnabled } from '../register-parent/registerParent';
 import { strings as registerStrings } from '../register-parent/strings';
 import { Button } from '../../components/ui/Button';
+import { Card } from '../../components/ui/Card';
+import { Art } from '../../components/art/Art';
 import { Field } from './Field';
 import {
   adultLogin,
@@ -76,93 +78,96 @@ export function LoginPage() {
   }
 
   return (
-    <div className="space-y-4">
-      <h1>{s.loginTitle}</h1>
-      <div role="tablist" aria-label={s.tabsLabel} className="flex flex-wrap gap-2">
-        {tabs.map((t, i) => (
-          <button
-            key={t}
-            id={`tab-${t}`}
-            role="tab"
-            type="button"
-            aria-selected={tab === t}
-            aria-controls="login-panel"
-            className={`min-h-11 rounded-full border px-4 font-semibold ${
-              tab === t
-                ? 'border-transparent bg-brand text-on-brand'
-                : 'border-border bg-surface text-text'
-            }`}
-            tabIndex={tab === t ? 0 : -1}
-            onClick={() => {
-              setTab(t);
-              setErrors({});
-              setFormError(null);
-            }}
-            onKeyDown={(e) => onTabKey(e, i)}
-          >
-            {s.tabs[t]}
-          </button>
-        ))}
+    <div className="grid items-center gap-8 md:grid-cols-2">
+      <div className="space-y-4">
+        <h1>{s.loginTitle}</h1>
+        <div role="tablist" aria-label={s.tabsLabel} className="flex flex-wrap gap-2">
+          {tabs.map((t, i) => (
+            <button
+              key={t}
+              id={`tab-${t}`}
+              role="tab"
+              type="button"
+              aria-selected={tab === t}
+              aria-controls="login-panel"
+              className={`min-h-11 rounded-full border px-4 font-semibold ${
+                tab === t
+                  ? 'border-transparent bg-brand text-on-brand'
+                  : 'border-border bg-surface text-text'
+              }`}
+              tabIndex={tab === t ? 0 : -1}
+              onClick={() => {
+                setTab(t);
+                setErrors({});
+                setFormError(null);
+              }}
+              onKeyDown={(e) => onTabKey(e, i)}
+            >
+              {s.tabs[t]}
+            </button>
+          ))}
+        </div>
+        <div id="login-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+          <form onSubmit={onSubmit} noValidate className="space-y-4">
+            {tab === 'student' ? (
+              <>
+                <p className="text-muted">{s.studentHelp}</p>
+                <Field
+                  id="username"
+                  label={s.username}
+                  value={username}
+                  onChange={setUsername}
+                  error={errors.username}
+                  autoComplete="username"
+                />
+              </>
+            ) : (
+              <>
+                <p className="text-muted">{s.adultHelp}</p>
+                <Field
+                  id="email"
+                  label={s.email}
+                  type="email"
+                  value={email}
+                  onChange={setEmail}
+                  error={errors.email}
+                  autoComplete="email"
+                />
+              </>
+            )}
+            <Field
+              id="password"
+              label={s.password}
+              type="password"
+              value={password}
+              onChange={setPassword}
+              error={errors.password}
+              autoComplete="current-password"
+            />
+            {captcha ? <p role="status">{s.captchaNeeded}</p> : null}
+            {formError ? (
+              <p role="alert" className="text-danger">
+                {formError}
+              </p>
+            ) : null}
+            <Button type="submit" loading={busy}>
+              {busy ? s.submitting : s.submit}
+            </Button>
+          </form>
+        </div>
+        {tab === 'student' ? <p className="text-muted">{s.studentForgot}</p> : null}
+        <p>
+          <Link to="/forgot-password" className={linkClass}>
+            {s.forgot}
+          </Link>
+        </p>
+        <p>
+          <Link to="/signup" className={linkClass}>
+            {s.noAccount}
+          </Link>
+        </p>
       </div>
-      <div id="login-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-        <form onSubmit={onSubmit} noValidate className="space-y-4">
-          {tab === 'student' ? (
-            <>
-              <p className="text-muted">{s.studentHelp}</p>
-              <Field
-                id="username"
-                label={s.username}
-                value={username}
-                onChange={setUsername}
-                error={errors.username}
-                autoComplete="username"
-              />
-            </>
-          ) : (
-            <>
-              <p className="text-muted">{s.adultHelp}</p>
-              <Field
-                id="email"
-                label={s.email}
-                type="email"
-                value={email}
-                onChange={setEmail}
-                error={errors.email}
-                autoComplete="email"
-              />
-            </>
-          )}
-          <Field
-            id="password"
-            label={s.password}
-            type="password"
-            value={password}
-            onChange={setPassword}
-            error={errors.password}
-            autoComplete="current-password"
-          />
-          {captcha ? <p role="status">{s.captchaNeeded}</p> : null}
-          {formError ? (
-            <p role="alert" className="text-danger">
-              {formError}
-            </p>
-          ) : null}
-          <Button type="submit" loading={busy}>
-            {busy ? s.submitting : s.submit}
-          </Button>
-        </form>
-      </div>
-      {tab === 'student' ? <p className="text-muted">{s.studentForgot}</p> : null}
-      <p>
-        <Link to="/forgot-password" className={linkClass}>
-          {s.forgot}
-        </Link>
-      </p>
-      <p>
-        <Link to="/signup" className={linkClass}>
-          {s.noAccount}
-        </Link>
-      </p>
+      <Art name="hero-mobile" className="hidden h-auto w-full rounded-panel md:block" />
     </div>
   );
 }
@@ -308,6 +313,23 @@ export function SignupPage() {
           {s.loginTitle}
         </Link>
       </p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {[
+          { title: s.collectTitle, items: s.collect },
+          { title: s.neverTitle, items: s.never },
+        ].map((g) => (
+          <Card key={g.title} className="space-y-2">
+            <h2 className="text-lg">{g.title}</h2>
+            <ul className="list-disc space-y-1 pl-5">
+              {g.items.map((x) => (
+                <li key={x} data-testid="promise-item">
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ))}
+      </div>
     </div>
   );
 }

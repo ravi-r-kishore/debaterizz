@@ -74,3 +74,26 @@ describe('other auth screens', () => {
     expect(container.querySelectorAll('button.bg-brand')).toHaveLength(1);
   });
 });
+
+describe('T-164 restyle', () => {
+  it('login shows a decorative art panel, sized and lazy', () => {
+    const { container } = wrap(<LoginPage />);
+    const img = container.querySelector('img');
+    expect(img?.getAttribute('alt')).toBe('');
+    expect(img?.getAttribute('width')).not.toBeNull();
+    expect(img?.getAttribute('loading')).toBe('lazy');
+  });
+
+  it('sign-up shows what we collect and what we never do', () => {
+    wrap(<SignupPage />);
+    expect(screen.getByRole('heading', { name: s.collectTitle })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: s.neverTitle })).toBeTruthy();
+    expect(screen.getAllByTestId('promise-item')).toHaveLength(s.collect.length + s.never.length);
+  });
+
+  it('sign-up keeps its h1 and the login link', () => {
+    wrap(<SignupPage />);
+    expect(screen.getByRole('heading', { level: 1, name: s.signupTitle })).toBeTruthy();
+    expect(screen.getByRole('link', { name: s.loginTitle })).toBeTruthy();
+  });
+});
