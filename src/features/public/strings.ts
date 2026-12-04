@@ -1,6 +1,22 @@
 export const publicStrings = {
   home: {
-    heading: 'DebateRizz',
+    heading: 'Pick a side. Win the room.',
+    eyebrow: 'Free WSDC debating for Grades 6 to 12',
+    closingTitle: 'Ready to pick a side?',
+    closingLabel: 'Get started again',
+    xpTitle: 'Earn XP as you speak',
+    badges: [
+      { art: 'badge-first-speech', title: 'First speech' },
+      { art: 'badge-rebuttal', title: 'Rebuttal' },
+      { art: 'badge-streak', title: 'Streak' },
+    ],
+    stepArt: ['step-pick', 'step-prep', 'step-level'],
+    safetyTitle: 'Safe by design',
+    safety: [
+      'Parents hold the email and every setting.',
+      'No private messages. No friend lists.',
+      'No ads. No trackers. Free.',
+    ],
     sub: 'Free debating practice for students in Grades 6 to 12.',
     rotating: ['argue', 'listen', 'think', 'speak up'],
     rotatingLead: 'Come and',
@@ -13,20 +29,20 @@ export const publicStrings = {
     how: [
       { title: 'Parents sign up', text: 'A parent creates an account and adds their child.' },
       { title: 'The council checks', text: 'The council checks and approves each family.' },
-      { title: 'Students debate', text: 'You join a weekly debate and get kind, useful feedback.' },
+      { title: 'Students debate', text: 'You join a weekly debate and get kind feedback.' },
     ],
     forTitle: 'Who it is for',
     forStudents: {
       title: 'Students',
-      text: 'You are in Grades 6 to 12. You want to practise speaking and thinking on your feet.',
+      text: 'You are in Grades 6 to 12 and want to practise speaking.',
     },
     forMentors: {
       title: 'Mentors',
-      text: 'You are a teacher or an older student. You help run debates and give feedback.',
+      text: 'You are a teacher or older student who helps run debates.',
     },
     upcomingTitle: 'Upcoming debates',
     upcomingNote: 'Details show after you log in.',
-    upcomingEmpty: 'No debates are announced yet. Check back soon.',
+    upcomingEmpty: 'No debates announced yet.',
     totalsLabel: 'So far',
     debatesHeld: 'debates held',
     dossiersPublished: 'dossiers shared',

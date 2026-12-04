@@ -98,9 +98,41 @@ describe('home page (PRD 12.6)', () => {
     expect(screen.getByText('17')).toBeTruthy();
   });
 
-  it('shows no photos and makes no external request', () => {
+  it('uses decorative art: the hero is the only eager image and every image is sized', () => {
     const { container } = renderHome();
-    expect(container.querySelectorAll('img')).toHaveLength(0);
+    const imgs = Array.from(container.querySelectorAll('img'));
+    expect(imgs.length).toBeGreaterThanOrEqual(8);
+    for (const img of imgs) {
+      expect(img.getAttribute('alt')).toBe('');
+      expect(img.getAttribute('width')).toBeTruthy();
+      expect(img.getAttribute('height')).toBeTruthy();
+    }
+    const eager = imgs.filter((i) => i.getAttribute('loading') !== 'lazy');
+    expect(eager.length).toBeGreaterThan(0);
+    for (const img of eager) expect(img.getAttribute('src')).toMatch(/hero-/);
+    expect(imgs.filter((i) => i.getAttribute('src')?.includes('step-'))).toHaveLength(3);
+  });
+
+  it('shows the eyebrow, the safety strip and the XP badges', () => {
+    renderHome();
+    expect(screen.getByText(s.home.eyebrow)).toBeTruthy();
+    expect(screen.getByRole('heading', { name: s.home.safetyTitle })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: s.home.xpTitle })).toBeTruthy();
+    expect(screen.getAllByTestId('badge-card')).toHaveLength(3);
+  });
+
+  it('repeats the three doors in the closing band without new routes', () => {
+    renderHome();
+    const band = within(screen.getByTestId('closing-band'));
+    expect(band.getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual([
+      '/signup?as=parent',
+      '/signup?as=invite',
+      '/login',
+    ]);
+  });
+
+  it('makes no external request and uses no gradient text', () => {
+    renderHome();
     const src = readFileSync('src/features/public/HomePage.tsx', 'utf8');
     expect(src).not.toMatch(/https?:\/\//);
     expect(src).not.toMatch(/bg-clip-text|backdrop-blur|text-transparent/);
