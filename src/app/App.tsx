@@ -15,6 +15,7 @@ const DashboardPage = lazyPage(
 );
 const ParentPage = lazyPage(() => import('../features/parent-dashboard/ParentPage'), 'ParentPage');
 const InviteCodePage = lazyPage(() => import('../features/invite-code/InviteCodePage'), 'InviteCodePage');
+const MentorApplyPage = lazyPage(() => import('../features/mentor-apply/MentorApplyPage'), 'MentorApplyPage');
 const FeedbackPage =lazyPage(() => import('../features/feedback/FeedbackPage'), 'FeedbackPage');
 const ForgotPasswordPage = lazyPage(() => import('../features/auth/pages'), 'ForgotPasswordPage');
 const LoginPage = lazyPage(() => import('../features/auth/pages'), 'LoginPage');
@@ -121,6 +122,7 @@ export function AppRoutes({
           <Route path="me" element={<DashboardPage />} />
           <Route path="parent" element={<ParentPage />} />
           <Route path="invite" element={<InviteCodePage />} />
+          <Route path="mentor/apply" element={<MentorApplyPage />} />
           <Route path="me/feedback" element={<FeedbackPage />} />
           <Route path="blog" element={<BlogPage />} />
           <Route path="blog/write" element={<WriteBlogPage />} />
