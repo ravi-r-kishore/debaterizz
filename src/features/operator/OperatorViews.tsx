@@ -93,6 +93,9 @@ export function OperatorTodayView({
       <p>
         <Link to="/operator/settings" className="inline-block min-h-11 rounded-full border border-border px-4 py-2 font-semibold">
           {t.settingsLink}
+        </Link>{' '}
+        <Link to="/operator/legal" className="inline-block min-h-11 rounded-full border border-border px-4 py-2 font-semibold">
+          {t.legalLink}
         </Link>
       </p>
 
