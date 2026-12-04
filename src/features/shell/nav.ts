@@ -7,16 +7,13 @@ export interface NavItem {
   label: string;
 }
 
-const base: NavItem[] = [
-  { to: '/', label: s.nav.home },
-  { to: '/debates', label: s.nav.debates },
-  { to: '/topics', label: s.nav.topics },
-];
-
-/** Links for the top bar and slide-out menu. */
+/** Links for the top bar and slide-out menu. Debates and Topics need an account, so visitors do not see them. */
 export function menuItems(role: ShellRole): NavItem[] {
-  const items = [...base];
-  if (role !== 'visitor') items.push({ to: '/me', label: s.nav.me });
+  const items: NavItem[] = [{ to: '/', label: s.nav.home }];
+  if (role !== 'visitor') {
+    items.push({ to: '/debates', label: s.nav.debates }, { to: '/topics', label: s.nav.topics });
+    items.push({ to: '/me', label: s.nav.me });
+  }
   if (role === 'parent') items.push({ to: '/parent', label: s.nav.children });
   if (role === 'operator') items.push({ to: '/operator', label: s.nav.operator });
   if (role === 'council') items.push({ to: '/council', label: s.nav.council });

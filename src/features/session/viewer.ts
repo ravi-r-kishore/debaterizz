@@ -41,8 +41,9 @@ export async function loadViewer(db: SupabaseClient): Promise<Viewer> {
 const VISITOR: Viewer = { role: 'visitor', name: null };
 
 /** Follows sign-in and sign-out for the life of the app. */
-export function useViewer(db: () => SupabaseClient): Viewer {
-  const [viewer, setViewer] = useState<Viewer>(VISITOR);
+export function useViewer(db: () => SupabaseClient): Viewer & { ready: boolean } {
+  const [state, setState] = useState<{ viewer: Viewer; ready: boolean }>({ viewer: VISITOR, ready: false });
+  const setViewer = (viewer: Viewer) => setState({ viewer, ready: true });
   useEffect(() => {
     let live = true;
     const client = db();
@@ -60,5 +61,5 @@ export function useViewer(db: () => SupabaseClient): Viewer {
       data.subscription.unsubscribe();
     };
   }, [db]);
-  return viewer;
+  return { ...state.viewer, ready: state.ready };
 }

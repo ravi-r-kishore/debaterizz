@@ -7,6 +7,7 @@ import { ComingSoonPage, NotFoundPage } from '../features/shell/pages';
 import type { ShellRole } from '../features/shell/nav';
 import { PublicHomePage } from '../features/public/HomePage';
 import { lazyPage } from './lazyPage';
+import { RequireSignIn } from './RequireSignIn';
 import { MaintenanceGate } from '../features/operator-concerns/MaintenanceGate';
 
 // Every page except the shell, the home page and the error pages loads on first visit (PRD 12.9).
@@ -112,9 +113,12 @@ const queryClient = new QueryClient();
 /** Routes only, so tests can wrap them in a MemoryRouter. Carries its own query provider. */
 export function AppRoutes({
   viewer = 'visitor',
+  ready = true,
   account,
 }: {
   viewer?: ShellRole;
+  /** False until the app knows whether anyone is signed in (so nobody is bounced early). */
+  ready?: boolean;
   account?: ShellAccount;
 }) {
   return (
@@ -133,6 +137,7 @@ export function AppRoutes({
           <Route path="signup" element={<SignupPage />} />
           <Route path="set-password" element={<SetPasswordPage />} />
           <Route path="forgot-password" element={<ForgotPasswordPage />} />
+          <Route element={<RequireSignIn viewer={viewer} ready={ready} />}>
           <Route path="me" element={<DashboardPage />} />
           <Route path="me/badges" element={<BadgesPage />} />
           <Route path="leaderboard" element={<LeaderboardPage />} />
@@ -187,6 +192,7 @@ export function AppRoutes({
               <Route key={p} path={p} element={<ComingSoonPage />} />
             ))}
           </Route>
+          </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
@@ -195,7 +201,7 @@ export function AppRoutes({
 }
 
 export function App() {
-  const { role, name } = useViewer(getSupabase);
+  const { role, name, ready } = useViewer(getSupabase);
   const logOut = () => {
     // Clears this device's session, then reloads the home page as a visitor.
     void getSupabase()
@@ -205,7 +211,7 @@ export function App() {
   return (
     <MaintenanceGate isStaff={role === 'operator'}>
       <BrowserRouter>
-        <AppRoutes viewer={role} account={{ name, onLogOut: logOut }} />
+        <AppRoutes viewer={role} ready={ready} account={{ name, onLogOut: logOut }} />
       </BrowserRouter>
     </MaintenanceGate>
   );
