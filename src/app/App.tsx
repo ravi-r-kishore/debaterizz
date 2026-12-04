@@ -7,12 +7,14 @@ import { ComingSoonPage, NotFoundPage } from '../features/shell/pages';
 import type { ShellRole } from '../features/shell/nav';
 import { PublicHomePage } from '../features/public/HomePage';
 import { lazyPage } from './lazyPage';
+import { MaintenanceGate } from '../features/operator-concerns/MaintenanceGate';
 
 // Every page except the shell, the home page and the error pages loads on first visit (PRD 12.9).
 const DashboardPage = lazyPage(
   () => import('../features/dashboard/DashboardPage'),
   'DashboardPage',
 );
+const ConcernsPage = lazyPage(() => import('../features/operator-concerns/ConcernsPage'), 'ConcernsPage');
 const AccountsPage = lazyPage(() => import('../features/operator-accounts/AccountsPage'), 'AccountsPage');
 const DataRequestsPage =lazyPage(() => import('../features/operator-requests/DataRequestsPage'), 'DataRequestsPage');
 const BadgesPage =lazyPage(() => import('../features/engagement/pages'), 'BadgesPage');
@@ -165,10 +167,10 @@ export function AppRoutes({
             <Route path="operator/mentors" element={<MentorQueuePage />} />
             <Route path="operator/requests" element={<DataRequestsPage />} />
             <Route path="operator/accounts" element={<AccountsPage />} />
+            <Route path="operator/concerns" element={<ConcernsPage />} />
             <Route path="operator/reports" element={<OperatorReportsPage />} />
             {[
               'council/codes',
-              'operator/concerns',
               'operator/hidden',
               'operator/council',
             ].map((p) => (
@@ -191,8 +193,10 @@ export function App() {
       .finally(() => window.location.assign('/'));
   };
   return (
-    <BrowserRouter>
-      <AppRoutes viewer={role} account={{ name, onLogOut: logOut }} />
-    </BrowserRouter>
+    <MaintenanceGate isStaff={role === 'operator'}>
+      <BrowserRouter>
+        <AppRoutes viewer={role} account={{ name, onLogOut: logOut }} />
+      </BrowserRouter>
+    </MaintenanceGate>
   );
 }
