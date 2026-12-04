@@ -16,17 +16,34 @@ export interface Standing {
   hasFactor: boolean;
 }
 
+/** T-177: test-only switch. The database decides (setting on AND sample email); an error means no bypass. */
+async function testBypass(db: SupabaseClient): Promise<boolean> {
+  try {
+    const { data, error } = await db.rpc('test_mfa_bypass');
+    return !error && data === true;
+  } catch {
+    return false;
+  }
+}
+
 export async function loadStanding(db: SupabaseClient): Promise<Standing> {
   const { data: s } = await db.auth.getSession();
   const id = s.session?.user.id;
   if (!id) return { role: null, aal: null, hasFactor: false };
-  const [{ data: p }, { data: a }] = await Promise.all([
+  const [{ data: p }, { data: a }, bypass] = await Promise.all([
     db.from('profiles').select('role').eq('id', id).maybeSingle(),
     db.auth.mfa.getAuthenticatorAssuranceLevel(),
+    testBypass(db),
   ]);
   return {
     role: (p as { role?: string } | null)?.role ?? null,
-    aal: a?.currentLevel === 'aal2' ? 'aal2' : a?.currentLevel === 'aal1' ? 'aal1' : null,
+    aal: bypass
+      ? 'aal2'
+      : a?.currentLevel === 'aal2'
+        ? 'aal2'
+        : a?.currentLevel === 'aal1'
+          ? 'aal1'
+          : null,
     hasFactor: a?.nextLevel === 'aal2',
   };
 }

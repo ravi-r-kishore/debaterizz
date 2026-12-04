@@ -14,6 +14,7 @@ interface Opts {
   next?: 'aal1' | 'aal2';
   verifyFails?: boolean;
   factors?: { id: string }[];
+  bypass?: boolean | 'error';
 }
 
 function fakeDb(o: Opts = {}) {
@@ -30,7 +31,13 @@ function fakeDb(o: Opts = {}) {
     },
     error: null,
   }));
+  const rpc = vi.fn(async () =>
+    o.bypass === 'error'
+      ? { data: null, error: { message: 'nope' } }
+      : { data: o.bypass === true, error: null },
+  );
   const db = {
+    rpc,
     auth: {
       getSession: vi.fn(async () => ({
         data: { session: o.role === null ? null : { user: { id: 'u1' } } },
@@ -50,7 +57,7 @@ function fakeDb(o: Opts = {}) {
       }),
     })),
   } as unknown as SupabaseClient;
-  return { db, challengeAndVerify, enroll };
+  return { db, challengeAndVerify, enroll, rpc };
 }
 
 function app(db: SupabaseClient, start: string) {
@@ -108,6 +115,26 @@ describe('guard', () => {
     const { db } = fakeDb({ role: null });
     app(db, '/council/today');
     expect(await screen.findByText('council page')).toBeTruthy();
+  });
+});
+
+describe('test-only bypass (T-177)', () => {
+  it('lets a council account through when the database says bypass', async () => {
+    const { db, rpc } = fakeDb({ role: 'council', level: 'aal1', next: 'aal1', bypass: true });
+    app(db, '/council/today');
+    expect(await screen.findByText('council page')).toBeTruthy();
+    expect(rpc).toHaveBeenCalledTimes(1);
+    expect(rpc).toHaveBeenCalledWith('test_mfa_bypass');
+  });
+  it('still redirects when bypass is false', async () => {
+    const { db } = fakeDb({ role: 'council', level: 'aal1', next: 'aal1', bypass: false });
+    app(db, '/council/today');
+    expect(await screen.findByRole('heading', { name: /set up your authenticator/i })).toBeTruthy();
+  });
+  it('still redirects when the bypass call errors', async () => {
+    const { db } = fakeDb({ role: 'operator', level: 'aal1', next: 'aal2', bypass: 'error' });
+    app(db, '/operator');
+    expect(await screen.findByRole('heading', { name: /enter your code/i })).toBeTruthy();
   });
 });
 

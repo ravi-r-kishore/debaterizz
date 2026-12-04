@@ -77,3 +77,6 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 
 ## From T-163 (JS budget)
 - DONE 2026-12-04: budget raised to 256 KB (DECISIONS R4). T-163 can now be checked and committed by autobuild.
+
+## From T-177 (test-only authenticator switch)
+- Before launch: make sure the settings row `test_mfa_bypass` is absent or false, and delete the sample accounts (`supabase/dev/remove-test-data.sql`). Migration 74 is not live yet; a human runs `supabase db push --remote`. `npm run db:test` for test_mfa_bypass.test.sql was not run in the autobuild session (no Docker access).

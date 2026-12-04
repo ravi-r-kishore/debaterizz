@@ -55,12 +55,12 @@ npm run e2e            Playwright journeys
 ## Current state (actuals)
 Keep this section true. It records what exists now, not what is planned (plans live in `PROGRESS.md`). Facts only, checked against the repo before writing. Never put secrets, keys, passwords, real names or real email addresses here. Update it in the same commit as any task that changes routes, migrations, functions, settings names, commands, test counts or live steps. Change the date line each time.
 
-_Last updated: 2026-12-04, through T-171 (written by hand from the repo; later sessions maintain it). The site is dark only (neon tokens, no theme toggle)._
+_Last updated: 2026-12-04, through T-177 (written by hand from the repo; later sessions maintain it). The site is dark only (neon tokens, no theme toggle)._
 
 **Live setup (set up by humans)**
 - Site: https://debaterizz.pages.dev (Cloudflare Pages, built from GitHub `main` by Cloudflare; repo `ravi-r-kishore/debaterizz`, public). CI: `.github/workflows/deploy.yml` runs `npm run check`; the optional wrangler deploy step runs only if Cloudflare secrets exist.
 - Dev Supabase project `debaterizz-dev` (ref `fjymrzfvllwiwiqpktsn`, Mumbai). No prod project yet.
-- Dev database: migrations up to 70 applied. **Migrations 71 (recovery code), 72 (XP hooks for sign-up, approved motion and approved dossier) and 73 (admin seats list for the hand-over screen) and the `use-recovery-code` function are not live yet.** A human runs `supabase db push --remote` and `supabase functions deploy use-recovery-code`; you must not.
+- Dev database: migrations up to 70 applied. **Migrations 71 (recovery code), 72 (XP hooks for sign-up, approved motion and approved dossier), 73 (admin seats list for the hand-over screen) and 74 (test-only authenticator switch, off by default) and the `use-recovery-code` function are not live yet.** A human runs `supabase db push --remote` and `supabase functions deploy use-recovery-code`; you must not.
 - Edge functions in the repo: `child-login`, `create-child`, `reset-child-password`, `nightly-job`, `send-weekly-invite`, `use-recovery-code`. On 2026-12-03 five were deployed to dev (all except `use-recovery-code`).
 - Function secret names set on dev (values are never in the repo): `SITE_URL`, `ALLOWED_ORIGIN`, `TURNSTILE_SECRET_KEY`, `SCHEDULER_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`.
 - Pages build variables: `NODE_VERSION`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_TURNSTILE_SITE_KEY`, `VITE_EMAIL_SIGNUP_ENABLED=true`. Local values live in `.env.local` (never read it).
