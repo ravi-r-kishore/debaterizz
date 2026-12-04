@@ -29,6 +29,14 @@ describe('T-136 dashboard', () => {
     expect(container.querySelectorAll('.shadow-card').length).toBeGreaterThanOrEqual(3);
     expect(container.querySelector('ul.list-disc')).toBeNull();
   });
+  it('has a badges card with the three badge pictures, each named in words', () => {
+    const { container } = wrap(<Dashboard nextDebate={null} xp={0} streakWeeks={0} />);
+    const region = screen.getByRole('region', { name: 'Badges to earn' });
+    expect(region.querySelectorAll('img').length).toBe(3);
+    for (const img of Array.from(region.querySelectorAll('img'))) expect(img.getAttribute('alt')).toBe('');
+    for (const name of ['First speech', 'Rebuttal', 'Streak']) expect(within(region).getByText(name)).toBeTruthy();
+    expect(container.querySelector('ul.list-disc')).toBeNull();
+  });
   it('empty state has a next action', () => {
     wrap(<Dashboard nextDebate={null} xp={0} streakWeeks={0} />);
     expect(screen.getByRole('link', { name: 'Browse debates' }).getAttribute('href')).toBe('/debates');

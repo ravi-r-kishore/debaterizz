@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight, Flame, Star } from 'lucide-react';
+import { Art } from '../../components/art/Art';
 import { Card } from '../../components/ui';
 import { dashboardStrings as s } from './strings';
 
@@ -74,6 +75,17 @@ export function Dashboard({ nextDebate, xp, streakWeeks, isParent = false }: Das
             <dd>{streakWeeks > 0 ? s.streakWeeks(streakWeeks) : s.streakNone}</dd>
           </div>
         </dl>
+      </Card>
+      <Card role="region" aria-labelledby="badges" className="space-y-2">
+        <p id="badges" className="text-xl font-bold">{s.badges}</p>
+        <ul className="flex flex-wrap gap-6">
+          {s.badgeList.map((b) => (
+            <li key={b.art} className="flex flex-col items-center gap-1">
+              <Art name={b.art} className="h-16 w-16" />
+              <span className="text-sm font-semibold">{b.label}</span>
+            </li>
+          ))}
+        </ul>
       </Card>
       <Card role="region" aria-labelledby="todo" className="space-y-2">
         <h2 id="todo">{s.todo}</h2>
