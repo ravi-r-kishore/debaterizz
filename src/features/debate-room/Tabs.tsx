@@ -1,3 +1,4 @@
+import { Circle, Square } from 'lucide-react';
 import { useState } from 'react';
 import type { ChatMessage, SourceLink } from '../chat/chat';
 import { agreePercent, type PollSummary } from '../poll/debatePoll';
@@ -143,9 +144,13 @@ function Bar({ label, counts }: { label: string; counts: { prop: number; opp: nu
   const pct = agreePercent(counts);
   if (pct === null) return <p className="text-muted">{label}: {s.poll.hidden}</p>;
   return (
-    <div>
-      <p>{label}: <span className="font-semibold">{pct}% {s.poll.agree.toLowerCase()}</span></p>
-      <div aria-hidden="true" className="h-3 overflow-hidden rounded-full bg-opp"><div className="h-3 bg-prop" style={{ width: `${pct}%` }} /></div>
+    <div className="space-y-1 rounded-card border border-border bg-surface p-3">
+      <p className="font-semibold">{label}</p>
+      <div aria-hidden="true" className="flex h-3 overflow-hidden rounded-full bg-opp"><div className="h-3 bg-prop" style={{ width: `${pct}%` }} /></div>
+      <p className="flex flex-wrap gap-x-4 text-sm">
+        <span className="inline-flex items-center gap-1 text-prop"><Square aria-hidden="true" size={14} fill="currentColor" />{pct}% {s.poll.agree.toLowerCase()}</span>
+        <span className="inline-flex items-center gap-1 text-opp"><Circle aria-hidden="true" size={14} fill="currentColor" />{100 - pct}% {s.poll.disagree.toLowerCase()}</span>
+      </p>
     </div>
   );
 }

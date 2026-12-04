@@ -7,7 +7,7 @@ import { QueuePanel } from './QueuePanel';
 import { RoomLayout } from './RoomLayout';
 import { SidePanel } from './SidePanel';
 import { SpeakerStrip } from './SpeakerStrip';
-import { ChatTab } from './Tabs';
+import { ChatTab, PollTab } from './Tabs';
 import { TimerCard } from './TimerCard';
 
 afterEach(cleanup);
@@ -109,5 +109,18 @@ describe('side panel keyboard and focus', () => {
     rerender(<ChatTab {...props} messages={[m('1'), m('2')]} />);
     expect(document.activeElement).toBe(box);
     expect((box as HTMLInputElement).value).toBe('draft');
+  });
+});
+
+describe('pre-vote bar', () => {
+  it('shows gold agree and red disagree shares with words and shapes, not colour alone', () => {
+    const { container } = render(
+      <PollTab summary={{ closed: false, before: { prop: 3, opp: 1 }, after: null, shift: null, mine_before: null, mine_after: null }} phase="before" canVote={false} canClose={false} message={null} onVote={noop} onClose={noop} />,
+    );
+    expect(screen.getByText(/75% agree/i)).toBeTruthy();
+    expect(screen.getByText(/25% disagree/i)).toBeTruthy();
+    expect(container.querySelectorAll('svg').length).toBe(2);
+    expect(container.querySelector('.bg-prop')).toBeTruthy();
+    expect(container.querySelector('.bg-opp')).toBeTruthy();
   });
 });
