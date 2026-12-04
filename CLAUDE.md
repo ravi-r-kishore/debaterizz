@@ -73,7 +73,7 @@ _Last updated: 2026-12-04, through T-162 (written by hand from the repo; later s
 Public: `about`, `how-it-works`, `contact`, `help`, `terms`, `privacy`, `code-of-conduct`, `login`, `signup`, `set-password`, `forgot-password`. Signed in: `me`, `me/feedback`, `blog` (`blog/write`, `blog/:id`), `topics` (`topics/propose`, `topics/:id`), `resources` (`resources/share`), `dossiers` (`dossiers/:id`, `dossiers/mine`, `dossiers/:id/edit`), `debates` (`debates/:id`), `insights`. Admin: `enrol-authenticator`, `verify-authenticator`, then behind the authenticator guard `queue`, `council` (`schedule`, `decisions`, `start`, `handbook`, `practice`, `settings`) and `operator` (`keys`, `access-log`). Other paths show a "coming soon" page.
 
 **Checks (last run 2026-12-04)**
-- `npm run check` passes: 96 test files, 1014 tests. `npm run e2e` (2 Playwright smoke tests) and `npm run lighthouse` run locally after `npx playwright install chromium`. `vite.config.ts` gives tests fake public Supabase values so CI needs no `.env.local`.
+- `npm run check` passes: 96 test files, 1017 tests. `npm run e2e` (2 Playwright smoke tests) and `npm run lighthouse` run locally after `npx playwright install chromium`. `vite.config.ts` gives tests fake public Supabase values so CI needs no `.env.local`.
 - `npm run db:test` passes locally: 58 files, 1852 checks (needs Docker).
 - Not run yet: Playwright journeys, Lighthouse on pages other than home, live Realtime timings (T-114, T-151).
 

@@ -20,13 +20,13 @@ describe('web app manifest (PRD 12.10)', () => {
     expect(m.display).toBe('standalone');
     expect(m.orientation).toBe('any');
     expect(m.start_url).toBe('/');
-    expect(m.theme_color).toBe('#ff3355'); // --brand
+    expect(m.theme_color).toBe('#000000'); // --bg (T-167)
     expect(m.background_color).toBe('#000000'); // --bg
   });
   it('theme and background match the tokens', () => {
     const css = read('src/styles/tokens.css');
     const m = manifest();
-    expect(css).toContain(`--accent-red: ${m.theme_color}`);
+    expect(css).toContain(`--bg: ${m.theme_color}`);
     expect(css).toContain(`--bg: ${m.background_color}`);
   });
   it('has 192 and 512 icons, including maskable, and the files are real PNGs of that size', () => {
@@ -45,6 +45,35 @@ describe('web app manifest (PRD 12.10)', () => {
     const html = read('index.html');
     expect(html).toContain('rel="manifest" href="/manifest.webmanifest"');
     expect(html).toContain('name="theme-color"');
+  });
+});
+
+describe('share image meta tags (T-167)', () => {
+  const html = read('index.html');
+  it('uses share-og.jpg for og:image and twitter:image with size meta and a large card', () => {
+    expect(html).toContain('property="og:image" content="/images/share-og.jpg"');
+    expect(html).toContain('name="twitter:image" content="/images/share-og.jpg"');
+    expect(html).toContain('property="og:image:width" content="1200"');
+    expect(html).toContain('property="og:image:height" content="630"');
+    expect(html).toContain('name="twitter:card" content="summary_large_image"');
+  });
+  it('the image exists, is 1200 by 630 and is at most 300 KB', () => {
+    const buf = readFileSync('public/images/share-og.jpg');
+    expect(buf.length).toBeLessThanOrEqual(300 * 1024);
+    let i = 2;
+    while (i < buf.length) {
+      const marker = buf[i + 1];
+      if (marker >= 0xc0 && marker <= 0xc3) {
+        expect([buf.readUInt16BE(i + 7), buf.readUInt16BE(i + 5)]).toEqual([1200, 630]);
+        return;
+      }
+      i += 2 + buf.readUInt16BE(i + 2);
+    }
+    throw new Error('no JPEG size header');
+  });
+  it('the icon files exist at the sizes named', () => {
+    expect(pngSize('public/icons/apple-touch-icon.png')).toEqual([180, 180]);
+    expect(pngSize('public/icons/favicon-32.png')).toEqual([32, 32]);
   });
 });
 

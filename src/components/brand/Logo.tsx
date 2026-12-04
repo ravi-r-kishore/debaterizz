@@ -1,7 +1,7 @@
 import { strings } from '../../app/strings';
 
-// Two overlapping speech bubbles. Proposition: blue, square corners, a square cut-out.
-// Opposition: orange, round corners, a round cut-out. The cues are shapes, not only colour.
+// Two overlapping speech bubbles. Proposition: gold, square corners, a square cut-out.
+// Opposition: red, round corners, a round cut-out. The cues are shapes, not only colour.
 const PROP_PATH =
   'M12 8H30a8 8 0 0 1 8 8V28a8 8 0 0 1-8 8H22L10 48L12 36a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Z' +
   'M14 16h10v10H14Z';
