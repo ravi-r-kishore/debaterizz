@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Markdown } from '../public/markdown';
 import { ReviewCard } from './ReviewCard';
+import { ExtrasPanel, type ReviewComment } from './ExtrasPanel';
 import { ageChip, ageLabel, stepIndex, type Preview, type QueueRow } from './queue';
 import { queueStrings as q } from './queueStrings';
 import { reviewStrings as rs } from './strings';
@@ -23,6 +24,13 @@ export interface QueueViewProps {
   onRelease: (id: string) => void;
   onDecide: (id: string, decision: ReviewDecision, reason: string) => void | Promise<void>;
   onUndo: (id: string) => void | Promise<void>;
+  // Comment, Fix typos and "I'm not sure" (T-145). Left out in the old tests.
+  extras?: {
+    comments: ReviewComment[];
+    onComment: (id: string, section: string, body: string) => void | Promise<void>;
+    onFixTypos: (id: string, body: string) => void | Promise<void>;
+    onEscalate: (id: string, note: string) => void | Promise<void>;
+  };
 }
 
 const chipClass = {
@@ -197,6 +205,18 @@ export function QueueView(p: QueueViewProps) {
                 preview={<PreviewBody preview={p.preview} />}
                 onDecide={(d, reason) => p.onDecide(selected.id, d, reason)}
               />
+              {p.extras ? (
+                <ExtrasPanel
+                  key={`x-${selected.id}`}
+                  type={selected.type}
+                  body={p.preview?.body ?? ''}
+                  comments={p.extras.comments}
+                  disabled={selected.isOwn || selected.claimedByOther || p.readOnly === true}
+                  onComment={(s, b) => p.extras!.onComment(selected.id, s, b)}
+                  onFixTypos={(b) => p.extras!.onFixTypos(selected.id, b)}
+                  onEscalate={(n) => p.extras!.onEscalate(selected.id, n)}
+                />
+              ) : null}
               <section aria-label={q.checklistTitle}>
                 <h2 className="text-base">{q.checklistTitle}</h2>
                 <ul className="space-y-1">

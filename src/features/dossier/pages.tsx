@@ -5,6 +5,8 @@ import { getSupabase } from '../../lib/supabase';
 import { ErrorState } from '../shell/States';
 import { DossierEditor, type DossierDraft } from './DossierEditor';
 import { MyDossiersList } from './MyDossiersList';
+import { AuthorFeedback } from '../review/AuthorFeedback';
+import { loadMyFeedback, undoCouncilEdit } from '../review/extras';
 import { SaveNote } from './SaveNote';
 import { SubmitPanel } from './SubmitPanel';
 import { fromMarkdown, toMarkdown } from './model';
@@ -104,6 +106,7 @@ function EditBody({ loaded }: { loaded: Loaded }) {
   const qc = useQueryClient();
   const nav = useNavigate();
   const body = toMarkdown(draft.sections);
+  const feedback = useQuery({ queryKey: ['dossier-feedback', loaded.id], queryFn: () => loadMyFeedback(loaded.id), retry: false });
 
   const change = (next: DossierDraft) => {
     setDraft(next);
@@ -116,6 +119,7 @@ function EditBody({ loaded }: { loaded: Loaded }) {
       <p className="font-semibold">{loaded.motion}</p>
       <DossierEditor value={draft} onChange={change} />
       <SaveNote status={status} />
+      <AuthorFeedback feedback={feedback.data ?? []} onUndo={() => undoCouncilEdit(loaded.id)} />
       <SubmitPanel
         motion={draft.motion}
         sections={draft.sections}

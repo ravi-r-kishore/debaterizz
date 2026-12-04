@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ErrorState } from '../shell/States';
 import { QueueView } from './QueueView';
+import { addComment, escalateItem, fixTypos, loadComments } from './extras';
 import { claimItem, loadPreview, loadQueue, releaseItem, undoApproval, UNDO_SECONDS } from './queue';
 import { queueStrings as q } from './queueStrings';
 import { decideReview, type ReviewDecision, type ReviewItemType } from './review';
@@ -34,7 +35,32 @@ export function QueuePage({ readOnly = false }: { readOnly?: boolean }) {
     return () => clearTimeout(t);
   }, [undoItem]);
 
+  const comments = useQuery({
+    queryKey: ['review-comments', selected],
+    queryFn: () => loadComments(selected!),
+    enabled: selected !== null,
+    retry: false,
+  });
+
   const refresh = () => client.invalidateQueries({ queryKey: ['review-queue'] });
+
+  // These throw on failure so the panel can show its own kind message.
+  const extras = {
+    comments: comments.data ?? [],
+    onComment: async (id: string, section: string, body: string) => {
+      await addComment(id, section, body);
+      await client.invalidateQueries({ queryKey: ['review-comments', id] });
+    },
+    onFixTypos: async (id: string, body: string) => {
+      await fixTypos(id, body);
+      await client.invalidateQueries({ queryKey: ['review-preview', id] });
+    },
+    onEscalate: async (id: string, note: string) => {
+      await escalateItem(id, note);
+      setSelected(null);
+      await refresh();
+    },
+  };
 
   const onClaim = async (id: string) => {
     try {
@@ -87,6 +113,7 @@ export function QueuePage({ readOnly = false }: { readOnly?: boolean }) {
       message={message}
       readOnly={readOnly}
       undoItem={undoItem}
+      extras={extras}
       onFilter={(t, s) => {
         setType(t);
         setSearch(s);
