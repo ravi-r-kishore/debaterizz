@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { loadViewer, postLoginPath } from '../session/viewer';
 import { getSupabase } from '../../lib/supabase';
@@ -12,10 +12,11 @@ import { TurnstileBox } from './TurnstileBox';
 import {
   adultLogin,
   requestPasswordReset,
+  loginKind,
   studentLogin,
   validateEmailLogin,
+  validateLogin,
   validateSignup,
-  validateStudentLogin,
   type FieldErrors,
 } from './authApi';
 import { authStrings as s } from './strings';
@@ -68,42 +69,25 @@ function PendingNotice({ email }: { email: string }) {
   );
 }
 
-type Tab = 'student' | 'parent' | 'adult';
-const tabs: Tab[] = ['student', 'parent', 'adult'];
-
 export function LoginPage() {
   const nav = useNavigate();
   const [params] = useSearchParams();
   const pendingEmail = usePendingEmail();
-  const [tab, setTab] = useState<Tab>('student');
-  const [username, setUsername] = useState('');
-  const [email, setEmail] = useState('');
+  const [id, setId] = useState('');
   const [password, setPassword] = useState('');
-  const [errors, setErrors] = useState<FieldErrors<'username' | 'email' | 'password'>>({});
+  const [errors, setErrors] = useState<FieldErrors<'id' | 'password'>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [captcha, setCaptcha] = useState(false);
   const [captchaToken, setCaptchaToken] = useState<string>();
   const [captchaReset, setCaptchaReset] = useState(0);
   const siteKey = (import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined) || undefined;
-
-  function onTabKey(e: KeyboardEvent, i: number) {
-    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (!step) return;
-    e.preventDefault();
-    const next = tabs[(i + step + tabs.length) % tabs.length]!;
-    setTab(next);
-    setErrors({});
-    setFormError(null);
-    document.getElementById(`tab-${next}`)?.focus();
-  }
+  // One box for everyone (Ravi, 2026-12-05): an @ means an email account, otherwise a student username.
+  const kind = loginKind(id);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    const found =
-      tab === 'student'
-        ? validateStudentLogin({ username, password })
-        : validateEmailLogin({ email, password });
+    const found = validateLogin({ id, password });
     setErrors(found);
     setFormError(null);
     if (Object.keys(found).length) return;
@@ -111,9 +95,9 @@ export function LoginPage() {
     const db = getSupabase();
     try {
       const r =
-        tab === 'student'
-          ? await studentLogin(db, { username, password, captchaToken })
-          : await adultLogin(db, { email, password });
+        kind === 'student'
+          ? await studentLogin(db, { username: id, password, captchaToken })
+          : await adultLogin(db, { email: id.trim(), password });
       if (r.ok) {
         const { role } = await loadViewer(db);
         nav(postLoginPath(role, params.get('next')), { replace: true });
@@ -143,102 +127,50 @@ export function LoginPage() {
             </Link>
           </div>
         ) : null}
-        <div role="tablist" aria-label={s.tabsLabel} className="flex flex-wrap gap-2">
-          {tabs.map((t, i) => (
-            <button
-              key={t}
-              id={`tab-${t}`}
-              role="tab"
-              type="button"
-              aria-selected={tab === t}
-              aria-controls="login-panel"
-              className={`min-h-11 rounded-full border px-4 font-semibold ${
-                tab === t
-                  ? 'border-transparent bg-brand text-on-brand'
-                  : 'border-border bg-surface text-text'
-              }`}
-              tabIndex={tab === t ? 0 : -1}
-              onClick={() => {
-                setTab(t);
-                setErrors({});
-                setFormError(null);
-              }}
-              onKeyDown={(e) => onTabKey(e, i)}
-            >
-              {s.tabs[t]}
-            </button>
-          ))}
-        </div>
-        <div id="login-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-          <form onSubmit={onSubmit} noValidate className="space-y-4">
-            {tab === 'student' ? (
-              <>
-                <p className="text-muted">{s.studentHelp}</p>
-                <Field
-                  id="username"
-                  label={s.username}
-                  value={username}
-                  onChange={setUsername}
-                  error={errors.username}
-                  autoComplete="username"
-                />
-              </>
+        <p className="text-muted">{s.loginIntro}</p>
+        <form onSubmit={onSubmit} noValidate className="space-y-4">
+          <Field
+            id="login-id"
+            label={s.loginId}
+            value={id}
+            onChange={setId}
+            error={errors.id}
+            autoComplete="username"
+          />
+          <Field
+            id="password"
+            label={s.password}
+            type="password"
+            value={password}
+            onChange={setPassword}
+            error={errors.password}
+            autoComplete="current-password"
+          />
+          {captcha && kind === 'student' ? (
+            siteKey ? (
+              <div className="space-y-2">
+                <p role="status">{s.captchaNeeded}</p>
+                <TurnstileBox siteKey={siteKey} onToken={setCaptchaToken} resetKey={captchaReset} />
+              </div>
             ) : (
-              <>
-                <p className="text-muted">{tab === 'parent' ? s.parentHelp : s.adultHelp}</p>
-                <Field
-                  id="email"
-                  label={s.email}
-                  type="email"
-                  value={email}
-                  onChange={setEmail}
-                  error={errors.email}
-                  autoComplete="email"
-                />
-              </>
-            )}
-            <Field
-              id="password"
-              label={s.password}
-              type="password"
-              value={password}
-              onChange={setPassword}
-              error={errors.password}
-              autoComplete="current-password"
-            />
-            {captcha && tab === 'student' ? (
-              siteKey ? (
-                <div className="space-y-2">
-                  <p role="status">{s.captchaNeeded}</p>
-                  <TurnstileBox
-                    siteKey={siteKey}
-                    onToken={setCaptchaToken}
-                    resetKey={captchaReset}
-                  />
-                </div>
-              ) : (
-                <p role="status">{s.captchaWait}</p>
-              )
-            ) : null}
-            {formError ? (
-              <p role="alert" className="text-danger">
-                {formError}
-              </p>
-            ) : null}
-            <Button type="submit" loading={busy}>
-              {busy ? s.submitting : s.submit}
-            </Button>
-          </form>
-        </div>
-        {tab === 'student' ? (
-          <p className="text-muted">{s.studentForgot}</p>
-        ) : (
-          <p>
-            <Link to="/forgot-password" className={linkClass}>
-              {s.forgot}
-            </Link>
-          </p>
-        )}
+              <p role="status">{s.captchaWait}</p>
+            )
+          ) : null}
+          {formError ? (
+            <p role="alert" className="text-danger">
+              {formError}
+            </p>
+          ) : null}
+          <Button type="submit" loading={busy}>
+            {busy ? s.submitting : s.submit}
+          </Button>
+        </form>
+        <p>
+          <Link to="/forgot-password" className={linkClass}>
+            {s.forgot}
+          </Link>
+        </p>
+        <p className="text-sm text-muted">{s.studentForgot}</p>
         <p>
           <Link to="/signup" className={linkClass}>
             {s.noAccount}

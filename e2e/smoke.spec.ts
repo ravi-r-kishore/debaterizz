@@ -12,5 +12,5 @@ test('a public page and the login page open', async ({ page }) => {
   await page.goto('/about');
   await expect(page.locator('h1')).toBeVisible();
   await page.goto('/login');
-  await expect(page.getByRole('tab').first()).toBeVisible();
+  await expect(page.getByLabel('Username or email')).toBeVisible();
 });

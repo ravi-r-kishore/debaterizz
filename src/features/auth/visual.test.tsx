@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ForgotPasswordPage, LoginPage, SignupPage } from './pages';
 import { authStrings as s } from './strings';
@@ -19,38 +19,18 @@ function everyInputHasVisibleLabel(root: HTMLElement) {
 }
 
 describe('login page visual pass', () => {
-  for (const tab of ['Parent', 'Mentor or council']) {
-    it(`${tab} tab: labelled fields and a Forgot password link`, () => {
-      const { container } = wrap(<LoginPage />);
-      fireEvent.click(screen.getByRole('tab', { name: tab }));
-      everyInputHasVisibleLabel(container);
-      const link = screen.getByRole('link', { name: s.forgot });
-      expect(link.getAttribute('href')).toBe('/forgot-password');
-    });
-  }
-
-  it('Student tab: labelled fields and no email reset link (a parent resets it)', () => {
+  it('one box for username or email, labelled, with a Forgot password link', () => {
     const { container } = wrap(<LoginPage />);
     everyInputHasVisibleLabel(container);
-    expect(screen.queryByRole('link', { name: s.forgot })).toBeNull();
+    expect(screen.queryByRole('tab')).toBeNull();
+    expect(screen.getByLabelText(s.loginId)).toBeTruthy();
+    expect(screen.getByRole('link', { name: s.forgot }).getAttribute('href')).toBe('/forgot-password');
   });
 
-  it('the parent tab has its own help line', () => {
+  it('says who uses which, and that a parent resets a student password', () => {
     wrap(<LoginPage />);
-    fireEvent.click(screen.getByRole('tab', { name: 'Parent' }));
-    expect(screen.getByText(s.parentHelp)).toBeTruthy();
-    expect(screen.queryByText(s.adultHelp)).toBeNull();
-  });
-
-  it('the student tab says a parent resets the password', () => {
-    wrap(<LoginPage />);
+    expect(screen.getByText(s.loginIntro)).toBeTruthy();
     expect(screen.getByText(s.studentForgot)).toBeTruthy();
-  });
-
-  it('the other tabs do not show the student note', () => {
-    wrap(<LoginPage />);
-    fireEvent.click(screen.getByRole('tab', { name: 'Parent' }));
-    expect(screen.queryByText(s.studentForgot)).toBeNull();
   });
 
   it('has one primary button and it is a 44 px kit button', () => {
@@ -60,17 +40,11 @@ describe('login page visual pass', () => {
     expect(submit.className).toContain('bg-brand');
   });
 
-  it('tabs and the show-password eye are 44 px targets', () => {
+  it('the show-password eye is a 44 px target', () => {
     wrap(<LoginPage />);
-    for (const t of screen.getAllByRole('tab')) expect(t.className).toContain('min-h-11');
     expect(screen.getByRole('button', { name: s.show }).className).toContain('min-h-11');
   });
 
-  it('says what the adult tab is for', () => {
-    wrap(<LoginPage />);
-    fireEvent.click(screen.getByRole('tab', { name: 'Mentor or council' }));
-    expect(screen.getByText(s.adultHelp)).toBeTruthy();
-  });
 });
 
 describe('other auth screens', () => {

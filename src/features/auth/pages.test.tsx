@@ -13,16 +13,22 @@ describe('login page', () => {
   it('ties each field error to its input', () => {
     renderPage(<LoginPage />);
     fireEvent.click(screen.getByRole('button', { name: 'Log in' }));
-    const input = screen.getByLabelText('Username');
+    const input = screen.getByLabelText('Username or email');
     expect(input.getAttribute('aria-invalid')).toBe('true');
     const errId = input.getAttribute('aria-describedby')!;
-    expect(document.getElementById(errId)?.textContent).toMatch(/3 to 20/);
+    expect(document.getElementById(errId)?.textContent).toMatch(/username or email/i);
   });
-  it('switches tabs with the arrow keys', () => {
+  it('an email address in the box is checked as an email, a username as a username', () => {
     renderPage(<LoginPage />);
-    fireEvent.keyDown(screen.getByRole('tab', { name: 'Student' }), { key: 'ArrowRight' });
-    expect(screen.getByRole('tab', { name: 'Parent' }).getAttribute('aria-selected')).toBe('true');
-    expect(screen.getByLabelText('Email')).toBeTruthy();
+    const box = screen.getByLabelText('Username or email');
+    fireEvent.change(box, { target: { value: 'parent@nowhere' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Log in' }));
+    let errId = box.getAttribute('aria-describedby')!;
+    expect(document.getElementById(errId)?.textContent).toMatch(/valid email/);
+    fireEvent.change(box, { target: { value: 'a!' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Log in' }));
+    errId = box.getAttribute('aria-describedby')!;
+    expect(document.getElementById(errId)?.textContent).toMatch(/3 to 20/);
   });
   it('shows and hides the password', () => {
     renderPage(<LoginPage />);

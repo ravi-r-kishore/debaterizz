@@ -1,7 +1,8 @@
 export const authStrings = {
   loginTitle: 'Log in',
-  tabsLabel: 'Who is logging in',
-  tabs: { student: 'Student', parent: 'Parent', adult: 'Mentor or council' },
+  loginIntro: 'Students: use the username your parent set up. Parents, mentors and council: use your email address.',
+  loginId: 'Username or email',
+  idRequired: 'Please enter your username or email address.',
   username: 'Username',
   password: 'Password',
   email: 'Email',
@@ -10,11 +11,7 @@ export const authStrings = {
   submit: 'Log in',
   submitting: 'Logging in…',
   forgot: 'Forgot your password?',
-  studentHelp:
-    'Students use the username and password their parent set up. If you forgot, ask your parent.',
-  studentForgot: 'Forgot your password? Ask your parent. A parent resets it for you.',
-  parentHelp: 'Parents log in with the email address they signed up with.',
-  adultHelp: 'Mentors and council members log in with their email address.',
+  studentForgot: 'Students: if you forgot your password, ask your parent. A parent resets it for you.',
   captchaNeeded: 'Please finish the check below, then try again.',
   captchaWait: 'Please wait 15 minutes and try again.',
   usernameInvalid: 'Usernames are 3 to 20 letters, numbers or underscores.',

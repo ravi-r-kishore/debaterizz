@@ -93,7 +93,7 @@ Each has a desktop (1280) and a mobile (390) artboard. All sample text is placeh
 
 - **Home** shows one "Start debating" button. The app keeps the three doors from T-133 (parent registers, invite code, log in).
 - **Sign up** shows a child sending a parent's email. The built flow is parent first (family account, parent creates the child account, consent before activation, lockout). Restyle it; do not change it.
-- **Login** keeps the Student and Parent tabs and the visible Forgot password link.
+- **Login** is one "Username or email" box (no tabs, owner decision 2026-12-05): an `@` means an adult email sign-in, anything else is a student username. It keeps the visible Forgot password link.
 - **Review queue** keeps the council permissions and the PENDING_REVIEW rules as built.
 
 Navigation: desktop top bar with Debates, Topics, Dashboard (plus Review for council), Log in, Sign up. Phones: sticky bottom tab bar (Home, Debates, Topics, Me; Review replaces Home for council).

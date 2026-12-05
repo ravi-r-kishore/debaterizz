@@ -25,6 +25,23 @@ export function validateEmailLogin(v: {
   return e;
 }
 
+/** One login box for everyone: an @ means an email account (parent, mentor, council, operator); otherwise a student username. */
+export function loginKind(id: string): 'email' | 'student' {
+  return id.includes('@') ? 'email' : 'student';
+}
+
+export function validateLogin(v: { id: string; password: string }): FieldErrors<'id' | 'password'> {
+  const e: FieldErrors<'id' | 'password'> = {};
+  const found =
+    loginKind(v.id) === 'email'
+      ? validateEmailLogin({ email: v.id, password: v.password })
+      : validateStudentLogin({ username: v.id, password: v.password });
+  const idError = 'email' in found ? found.email : 'username' in found ? found.username : undefined;
+  if (idError) e.id = v.id.trim() === '' ? s.idRequired : idError;
+  if (found.password) e.password = found.password;
+  return e;
+}
+
 export function validateSignup(v: {
   code: string;
   name: string;
