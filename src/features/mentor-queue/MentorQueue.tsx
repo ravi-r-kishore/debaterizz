@@ -1,3 +1,4 @@
+// View: the Operator's list of mentor applications, with recommend and decide buttons.
 import { useState } from 'react';
 import type { PendingMentor } from './api';
 

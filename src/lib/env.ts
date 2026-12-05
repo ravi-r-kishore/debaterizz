@@ -1,3 +1,5 @@
+// Checks the browser's VITE_ settings at start-up with zod, so a missing URL or key fails loudly instead
+// of half-working. Only public values may appear here: never a server-only key or any other secret.
 import { z } from 'zod';
 
 const schema = z.object({

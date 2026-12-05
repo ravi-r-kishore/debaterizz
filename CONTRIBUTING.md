@@ -3,7 +3,7 @@
 DebateRizz is a free debating portal run by students, for students in Grades 6 to 12. Everyone who uses it is under 18, so **child safety and privacy come before every feature**. Thank you for helping.
 
 ## Before you start
-1. Read `docs/ARCHITECTURE.md` (10 minutes) and skim `docs/GLOSSARY.md`.
+1. Read `docs/ARCHITECTURE.md` (10 minutes) and skim `docs/GLOSSARY.md`. Then open the developer guide, [`docs/guide/README.md`](docs/guide/README.md): it has a reading order by experience and a worked example of a first change.
 2. Read the "Hard rules" in `CLAUDE.md`. They apply to people as well as to the AI tool.
 3. Ask the Operator or Deputy before you start. They will give you a task from `PROGRESS.md`.
 
@@ -17,7 +17,7 @@ DebateRizz is a free debating portal run by students, for students in Grades 6 t
 - **Don't weaken a check to make it pass.** If a test or lint rule seems wrong, say so in the pull request. Don't delete or skip it.
 
 ## Set up
-See `docs/runbooks/dev-setup.md`. In short: Node 22, Docker Desktop, then `npm install`, `npm run db:start`, `npm run db:reset`, `npm run dev`.
+See [`docs/guide/LOCAL-SETUP.md`](docs/guide/LOCAL-SETUP.md) (step by step) or `docs/runbooks/dev-setup.md` (short). In short: Node 22, Docker Desktop, then `npm install`, `npm run db:start`, `npm run db:reset`, `npm run dev`.
 
 ## How to work
 1. Take one task. Make a branch from `main`.

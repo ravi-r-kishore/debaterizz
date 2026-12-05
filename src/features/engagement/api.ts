@@ -1,3 +1,4 @@
+// Data side of badges, leaderboard, XP and streaks.
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export interface BadgeRow {

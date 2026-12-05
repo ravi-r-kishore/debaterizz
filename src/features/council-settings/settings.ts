@@ -1,3 +1,4 @@
+// Data side of the council settings page. The database enforces each setting's allowed range.
 import { getSupabase } from '../../lib/supabase';
 
 export interface CouncilSetting {

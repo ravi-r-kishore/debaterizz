@@ -1,3 +1,4 @@
+// A simple rich-text box that stores Markdown. Cleans pasted text and drops links to blocked domains.
 import { useEffect, useRef, useState } from 'react';
 import { domToMd, mdToDom } from './richtext';
 import { urlProblem, type UrlProblem } from './evidence';

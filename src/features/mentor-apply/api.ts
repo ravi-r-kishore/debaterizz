@@ -1,3 +1,4 @@
+// Data side of the mentor application (apply_mentor).
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { mentorStrings } from './strings';
 

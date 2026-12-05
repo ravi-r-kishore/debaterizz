@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 export const strings = {
   title: 'Register as a parent or guardian',
   intro: 'A parent or guardian registers first, then adds their child. Your child never needs an email address.',

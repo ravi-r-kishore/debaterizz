@@ -1,3 +1,4 @@
+// View: draft, compare and publish legal text. The adult who drafts cannot publish; the other one does.
 import { useState } from 'react';
 import { Button, Card } from '../../components/ui';
 import type { DiffRow, LegalKind, VersionRow } from './api';

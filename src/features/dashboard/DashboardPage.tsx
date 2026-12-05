@@ -1,3 +1,4 @@
+// Page: /me. Loads what the signed-in person needs and shows the student dashboard or the mentor home.
 import { useQuery } from '@tanstack/react-query';
 import { getSupabase } from '../../lib/supabase';
 import { freezeThisWeek, loadMyProgress } from '../engagement/api';

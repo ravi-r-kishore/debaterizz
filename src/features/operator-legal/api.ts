@@ -1,3 +1,4 @@
+// Data side of versioned legal documents.
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export type LegalKind = 'privacy' | 'conduct' | 'parent_consent' | 'council_handbook';

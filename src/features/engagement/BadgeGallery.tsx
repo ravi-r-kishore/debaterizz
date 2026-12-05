@@ -1,3 +1,4 @@
+// View: the badge gallery on /me/badges.
 import { Lock, Award } from 'lucide-react';
 import { Card } from '../../components/ui';
 import type { BadgeRow } from './api';

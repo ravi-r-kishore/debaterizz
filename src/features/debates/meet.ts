@@ -1,3 +1,4 @@
+// Data side of the Meet link: read through get_meet_link, saved through set_meet_link.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getSupabase } from '../../lib/supabase';
 

@@ -1,3 +1,5 @@
+// Authenticator app (TOTP) screens for council and operator accounts, and AdminGuard, the layout route
+// that sends an admin below aal2 to enrol or verify first. The database checks aal2 again on every call.
 import { useEffect, useState, type FormEvent } from 'react';
 import { Navigate, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import type { SupabaseClient } from '@supabase/supabase-js';

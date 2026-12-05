@@ -1,3 +1,4 @@
+// Short pop-up messages ("Saved"). Use useToast() inside ToastProvider.
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { shellStrings as s } from './strings';
 

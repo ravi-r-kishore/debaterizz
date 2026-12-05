@@ -1,3 +1,6 @@
+// Data side of profile photos: check, crop and shrink in the browser, upload to the person's folder
+// in the private bucket, then register it with set_my_photo. The council approves it before others see
+// it, and the database refuses all of this unless the parent's photo consent is on.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { strings } from './strings';
 

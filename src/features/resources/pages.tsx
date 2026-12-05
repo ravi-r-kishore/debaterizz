@@ -1,3 +1,4 @@
+// Pages: /resources and /resources/share.
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
 import { ErrorState } from '../shell/States';

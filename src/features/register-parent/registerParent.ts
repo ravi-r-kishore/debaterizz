@@ -1,3 +1,4 @@
+// Data side of parent sign-up (register_parent). Step 2 of docs/guide/CONSENT-FLOW.md.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { strings } from './strings';
 

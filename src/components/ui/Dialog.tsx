@@ -1,3 +1,4 @@
+// Design kit: modal dialogs built on Radix, including the "are you sure?" ConfirmDialog.
 import * as RadixDialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import type { ReactNode } from 'react';

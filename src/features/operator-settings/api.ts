@@ -1,3 +1,4 @@
+// Data side of operator settings. Each change needs a reason and is logged.
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export interface SettingRow {

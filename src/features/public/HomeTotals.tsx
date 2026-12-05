@@ -1,3 +1,4 @@
+// The totals strip on the home page, from public_totals (counts only, no names).
 import { useQuery } from '@tanstack/react-query';
 import { getSupabase } from '../../lib/supabase';
 import { publicStrings as s } from './strings';

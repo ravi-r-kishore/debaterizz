@@ -1,3 +1,4 @@
+// View: the checklist and button that send a dossier to the review queue.
 import { useId, useState } from 'react';
 import type { DossierSections } from './model';
 import { allChecked, checklist, type CheckKey } from './submit';

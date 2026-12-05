@@ -1,3 +1,4 @@
+// View: the shared speech timer and the moderator's controls. Timing rules are in src/lib/wsdc/timer.ts.
 import { useEffect, useRef, useState } from 'react';
 import { Button, SideBadge } from '../../components/ui';
 import type { TimerView } from '../../lib/wsdc/timer';

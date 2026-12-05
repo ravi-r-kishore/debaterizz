@@ -1,3 +1,4 @@
+// Catches a page that crashes so the rest of the app keeps working.
 import { Component, type ReactNode } from 'react';
 import { ErrorState, HomeLink } from './States';
 

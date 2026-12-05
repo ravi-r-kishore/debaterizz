@@ -1,3 +1,4 @@
+// Design kit: a text input with its label, hint and error wired together for screen readers.
 import { useId, type InputHTMLAttributes } from 'react';
 
 export interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> {

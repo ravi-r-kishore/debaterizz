@@ -1,3 +1,4 @@
+// Links from the dashboard to badges and the leaderboard.
 import { Link } from 'react-router-dom';
 import { engagementStrings as s } from './strings';
 

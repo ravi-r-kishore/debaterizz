@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 import { chatStrings } from '../chat/chat';
 import { pollStrings } from '../poll/debatePoll';
 import { poiStrings } from '../timer/poi';

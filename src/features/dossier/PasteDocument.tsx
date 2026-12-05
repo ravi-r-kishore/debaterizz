@@ -1,3 +1,4 @@
+// View: "paste a whole document", which splits pasted text into dossier sections for the student to check.
 import { useState } from 'react';
 import { cleanPastedHtml, splitByHeadings, type Chunk } from './paste';
 import { SECTIONS, type SectionKey } from './model';

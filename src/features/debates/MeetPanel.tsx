@@ -1,3 +1,4 @@
+// View: the Google Meet link. Only rostered people and the council ever receive the link.
 import { useState } from 'react';
 import { meetStrings as s } from './meet';
 

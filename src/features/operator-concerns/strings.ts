@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 export const concernStrings = {
   title: 'Serious concerns',
   intro: 'Only the Operator and Deputy see this page. Keep notes short and factual. Never paste anything into a note that is not needed.',

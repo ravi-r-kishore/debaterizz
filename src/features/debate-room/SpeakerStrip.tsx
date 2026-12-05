@@ -1,3 +1,4 @@
+// View: the strip of WSDC speeches showing whose turn it is.
 import { Circle, Square } from 'lucide-react';
 import { speechOrder, type PresetName } from '../../lib/wsdc/presets';
 import { roomStrings as s } from './strings';

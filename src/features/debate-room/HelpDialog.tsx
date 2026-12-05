@@ -1,3 +1,4 @@
+// The keyboard help dialog in the debate room.
 import { useEffect, useRef } from 'react';
 import { roomStrings as s } from './strings';
 

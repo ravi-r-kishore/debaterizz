@@ -1,3 +1,4 @@
+// The shape of a dossier: its sections and limits, and how sections become one Markdown body and back.
 import { getSupabase } from '../../lib/supabase';
 
 export const MAX_WORDS = 4000;

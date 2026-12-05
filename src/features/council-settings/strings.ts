@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 export const settingsStrings = {
   title: 'Settings',
   intro: 'You can change these values inside the limits shown. Every change is saved with your name in the log.',

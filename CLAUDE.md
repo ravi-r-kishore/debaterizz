@@ -81,7 +81,7 @@ Public: `about`, `how-it-works`, `contact`, `help`, `terms`, `privacy`, `code-of
 the visual design to PRD 12 (M13); many screens whose data layers exist (M14); browser checks and scheduled jobs (M15). Placeholder legal text stays a draft until H-8.
 
 ## Where things are
-`docs/PRD.md` requirements, `docs/BUILD-PLAN.md` tasks, `docs/FEASIBILITY.md` why and risks, `docs/COUNCIL-CONSOLE.md` the council's screens and powers, `docs/OPERATOR-CONSOLE.md` the Operator and Deputy's tools and procedures, `docs/FEATURE-DECISIONS.md` the 125 sheet rows, `docs/DECISIONS.md` the owner's answers, `PROGRESS.md` status, `HUMAN-TODO.md` human steps.
+`docs/PRD.md` requirements, `docs/BUILD-PLAN.md` tasks, `docs/FEASIBILITY.md` why and risks, `docs/COUNCIL-CONSOLE.md` the council's screens and powers, `docs/OPERATOR-CONSOLE.md` the Operator and Deputy's tools and procedures, `docs/FEATURE-DECISIONS.md` the 125 sheet rows, `docs/DECISIONS.md` the owner's answers, `PROGRESS.md` status, `HUMAN-TODO.md` human steps. `docs/guide/` explains how the code works for contributors (roles, review states, consent, data model, feature map); when a task changes something a guide page describes, update that page in the same commit.
 
 ## Finishing
 When no open tasks remain, run everything once more (`npm run check`, `npm run db:test`, `npm run e2e`), complete `docs/RELEASE-NOTES.md`, and stop. Say clearly which items are waiting on a human.

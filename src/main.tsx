@@ -1,3 +1,5 @@
+// Entry point. Registers the service worker, loads the global CSS and draws <App />. In dev builds only,
+// /design shows the token gallery instead of the app.
 import { StrictMode, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
