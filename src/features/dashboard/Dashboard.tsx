@@ -21,6 +21,8 @@ export interface DashboardProps {
   streakWeeks: number;
   // Parents get one extra link, to their children's page.
   isParent?: boolean;
+  // Parents: names of children still waiting for consent (live check 2026-12-05).
+  waitingForConsent?: string[];
   // When given, students see the one-tap exam-week pause.
   onFreeze?: () => Promise<boolean>;
   // The same list the badges page shows (T-183).
@@ -33,12 +35,24 @@ export function Dashboard({
   xp,
   streakWeeks,
   isParent = false,
+  waitingForConsent = [],
   onFreeze,
   badges = [],
 }: DashboardProps) {
   return (
     <div className="space-y-6">
       <h1>{s.title}</h1>
+      {isParent && waitingForConsent.length > 0 ? (
+        <Card role="status" className="space-y-2 border-brand">
+          <p className="font-semibold">{s.waitingForConsent(waitingForConsent.join(', '))}</p>
+          <Link
+            to="/parent"
+            className="inline-flex min-h-11 items-center rounded-full bg-brand px-6 font-semibold text-on-brand"
+          >
+            {s.giveConsent}
+          </Link>
+        </Card>
+      ) : null}
       {isParent ? (
         // Parents do not earn XP or badges, so their dashboard skips the student widgets (UX review).
         <Card className="space-y-2">

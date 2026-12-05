@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { getSupabase } from '../../lib/supabase';
 import { freezeThisWeek, loadBadges, loadMyProgress } from '../engagement/api';
 import { loadViewer } from '../session/viewer';
+import { listChildren } from '../parent-dashboard/api';
 import { loadDebates, loadMyId } from '../debates/list';
 import { listMyDossiers, trackerKind } from '../dossier/submit';
 import { submitStrings } from '../dossier/submitStrings';
@@ -57,6 +58,13 @@ export function DashboardPage() {
     retry: false,
     enabled: role === 'student',
   });
+  const children = useQuery({
+    queryKey: ['parent-children'],
+    queryFn: () => listChildren(getSupabase()),
+    retry: false,
+    enabled: role === 'parent',
+  });
+  const waiting = (children.data?.rows ?? []).filter((c) => c.status === 'pending').map((c) => c.display_name);
   if (role === 'mentor') return <MentorHome debates={mentor.data?.debates ?? []} dossiers={mentor.data?.dossiers ?? []} />;
   return (
     <Dashboard
@@ -65,6 +73,7 @@ export function DashboardPage() {
       streakWeeks={progress.data?.streakWeeks ?? 0}
       badges={badges.data ?? []}
       isParent={role === 'parent'}
+      waitingForConsent={waiting}
       onFreeze={role === 'student' ? () => freezeThisWeek(getSupabase()) : undefined}
     />
   );
