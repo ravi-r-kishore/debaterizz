@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { ChevronDown } from 'lucide-react';
 import { Button } from '../../components/ui';
-import { Art } from '../../components/art/Art';
-import { motionCover } from '../../components/art/artMap';
+import { CoverBanner } from '../../components/art/CoverBanner';
 import { ReportButton } from '../reports/ReportButton';
 import { safeSourceUrl, type TopicDetail, type TopicPoint } from './topics';
 import { topicStrings as s } from './strings';
@@ -16,9 +16,14 @@ function PointItem({ p, open, onToggle }: { p: TopicPoint; open: boolean; onTogg
         type="button"
         aria-expanded={open}
         onClick={onToggle}
-        className="w-full text-left font-semibold"
+        className="flex min-h-11 w-full items-center justify-between gap-3 text-left font-semibold"
       >
-        {p.point}
+        <span>{p.point}</span>
+        <ChevronDown
+          aria-hidden="true"
+          size={20}
+          className={`shrink-0 text-brand transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+        />
       </button>
       {open ? (
         <div className="mt-2 space-y-2">
@@ -98,7 +103,7 @@ export function TopicDetailView({ topic, children }: { topic: TopicDetail; child
           {topic.category ? <li aria-hidden="true">/ {topic.category}</li> : null}
         </ol>
       </nav>
-      <Art name={motionCover(topic.category ?? topic.text)} className="h-32 w-full rounded-card object-cover" />
+      <CoverBanner category={topic.category ?? topic.text} />
       <h1>{topic.text}</h1>
       {children}
       <div>

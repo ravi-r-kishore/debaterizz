@@ -1,6 +1,6 @@
 export const inboxStrings = {
   title: 'Reports',
-  intro: 'Oldest first. Open a report to read the case notes.',
+  intro: 'New reports first, oldest at the top. Open a report to read the case notes.',
   empty: 'No reports right now.',
   loading: 'Loading reports…',
   status: {

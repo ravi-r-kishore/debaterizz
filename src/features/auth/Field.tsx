@@ -50,7 +50,7 @@ export function Field({
             type="button"
             aria-pressed={shown}
             onClick={() => setShown(!shown)}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-input border border-border bg-surface px-3 text-text"
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-input border border-border bg-surface px-3 text-text"
           >
             <Icon size={20} aria-hidden="true" />
             <span>{shown ? s.hide : s.show}</span>
@@ -62,11 +62,10 @@ export function Field({
           {hint}
         </p>
       ) : null}
-      {error ? (
-        <p id={`${id}-error`} role="alert" className="text-sm text-danger">
-          {error}
-        </p>
-      ) : null}
+      {/* The error line keeps its height when empty, so fields below never jump (UX review 2026-12-05). */}
+      <p id={`${id}-error`} role={error ? 'alert' : undefined} className="min-h-5 text-sm text-danger">
+        {error ?? ''}
+      </p>
     </div>
   );
 }

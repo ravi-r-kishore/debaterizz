@@ -4,6 +4,7 @@ import { Art } from '../../components/art/Art';
 import { Card } from '../../components/ui';
 import { EngagementLinks } from '../engagement/EngagementLinks';
 import { FreezeCard } from '../engagement/FreezeCard';
+import { formatIst } from '../debates/ist';
 import { dashboardStrings as s } from './strings';
 
 export interface NextDebate {
@@ -23,14 +24,27 @@ export interface DashboardProps {
 }
 
 /** Student dashboard (PRD 12): next debate, then XP and streak, then things to do. No unread-count badges. */
-export function Dashboard({ nextDebate, xp, streakWeeks, isParent = false, onFreeze }: DashboardProps) {
+export function Dashboard({
+  nextDebate,
+  xp,
+  streakWeeks,
+  isParent = false,
+  onFreeze,
+}: DashboardProps) {
   return (
     <div className="space-y-6">
       <h1>{s.title}</h1>
       {isParent ? (
-        <Link to="/parent" className="inline-flex min-h-11 items-center font-semibold underline">
-          {s.parentLink}
-        </Link>
+        // Parents do not earn XP or badges, so their dashboard skips the student widgets (UX review).
+        <Card className="space-y-2">
+          <p>{s.parentIntro}</p>
+          <Link
+            to="/parent"
+            className="inline-flex min-h-11 items-center rounded-full bg-brand px-6 font-semibold text-on-brand"
+          >
+            {s.parentLink}
+          </Link>
+        </Card>
       ) : null}
       <Card role="region" aria-labelledby="next-debate" className="space-y-2">
         <h2 id="next-debate">{s.nextDebate}</h2>
@@ -39,10 +53,8 @@ export function Dashboard({ nextDebate, xp, streakWeeks, isParent = false, onFre
             <p className="text-lg font-bold">{nextDebate.motion ?? s.motionTbc}</p>
             <p className="text-muted">
               <time dateTime={nextDebate.startsAt}>
-                {new Date(nextDebate.startsAt).toLocaleString('en-IN', {
-                  dateStyle: 'full',
-                  timeStyle: 'short',
-                })}
+                {/* Same IST time and label as the Debates pages, whatever the device's time zone (UX review). */}
+                {formatIst(nextDebate.startsAt)}
               </time>
             </p>
             <Link
@@ -55,57 +67,69 @@ export function Dashboard({ nextDebate, xp, streakWeeks, isParent = false, onFre
         ) : (
           <div className="space-y-2">
             <p className="text-muted">{s.noDebate}</p>
-            <Link to="/debates" className="inline-flex min-h-11 items-center font-semibold underline">
+            <Link
+              to="/debates"
+              className="inline-flex min-h-11 items-center font-semibold underline"
+            >
               {s.browse}
             </Link>
           </div>
         )}
       </Card>
-      <Card role="region" aria-labelledby="progress" className="space-y-2">
-        <h2 id="progress">{s.progress}</h2>
-        <dl className="flex flex-wrap gap-8">
-          <div>
-            <dt className="flex items-center gap-2 text-muted">
-              <Star aria-hidden="true" size={20} className="text-brand" />
-              {s.xp}
-            </dt>
-            <dd className="text-2xl font-bold">{xp}</dd>
-          </div>
-          <div>
-            <dt className="flex items-center gap-2 text-muted">
-              <Flame aria-hidden="true" size={20} className="text-brand" />
-              {s.streak}
-            </dt>
-            <dd>{streakWeeks > 0 ? s.streakWeeks(streakWeeks) : s.streakNone}</dd>
-          </div>
-        </dl>
-        <EngagementLinks />
-      </Card>
-      {onFreeze ? <FreezeCard onFreeze={onFreeze} /> : null}
-      <Card role="region" aria-labelledby="badges" className="space-y-2">
-        <p id="badges" className="text-xl font-bold">{s.badges}</p>
-        <ul className="flex flex-wrap gap-6">
-          {s.badgeList.map((b) => (
-            <li key={b.art} className="flex flex-col items-center gap-1">
-              <Art name={b.art} className="h-16 w-16" />
-              <span className="text-sm font-semibold">{b.label}</span>
-            </li>
-          ))}
-        </ul>
-      </Card>
-      <Card role="region" aria-labelledby="todo" className="space-y-2">
-        <h2 id="todo">{s.todo}</h2>
-        <ul className="divide-y divide-border">
-          {s.todoItems.map((t) => (
-            <li key={t.label}>
-              <Link to={t.to} className="flex min-h-11 items-center justify-between font-medium">
-                {t.label}
-                <ChevronRight aria-hidden="true" size={20} />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Card>
+      {isParent ? null : (
+        <>
+          <Card role="region" aria-labelledby="progress" className="space-y-2">
+            <h2 id="progress">{s.progress}</h2>
+            <dl className="flex flex-wrap gap-8">
+              <div>
+                <dt className="flex items-center gap-2 text-muted">
+                  <Star aria-hidden="true" size={20} className="text-brand" />
+                  {s.xp}
+                </dt>
+                <dd className="text-2xl font-bold">{xp}</dd>
+              </div>
+              <div>
+                <dt className="flex items-center gap-2 text-muted">
+                  <Flame aria-hidden="true" size={20} className="text-brand" />
+                  {s.streak}
+                </dt>
+                <dd>{streakWeeks > 0 ? s.streakWeeks(streakWeeks) : s.streakNone}</dd>
+              </div>
+            </dl>
+            <EngagementLinks />
+          </Card>
+          {onFreeze ? <FreezeCard onFreeze={onFreeze} /> : null}
+          <Card role="region" aria-labelledby="badges" className="space-y-2">
+            <p id="badges" className="text-xl font-bold">
+              {s.badges}
+            </p>
+            <ul className="flex flex-wrap gap-6">
+              {s.badgeList.map((b) => (
+                <li key={b.art} className="flex flex-col items-center gap-1">
+                  <Art name={b.art} className="h-16 w-16" />
+                  <span className="text-sm font-semibold">{b.label}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+          <Card role="region" aria-labelledby="todo" className="space-y-2">
+            <h2 id="todo">{s.todo}</h2>
+            <ul className="divide-y divide-border">
+              {s.todoItems.map((t) => (
+                <li key={t.label}>
+                  <Link
+                    to={t.to}
+                    className="flex min-h-11 items-center justify-between font-medium"
+                  >
+                    {t.label}
+                    <ChevronRight aria-hidden="true" size={20} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </>
+      )}
     </div>
   );
 }

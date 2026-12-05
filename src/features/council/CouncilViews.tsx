@@ -13,12 +13,12 @@ export function CouncilGateView({ access, children }: { access: CouncilAccess; c
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-input bg-brand px-4 py-2 text-on-brand">
           <strong>{s.stripCouncil}</strong>
           <nav aria-label={s.stripCouncil} className="flex flex-wrap gap-4">
-            <Link to="/council" className="min-h-11 py-2 underline">{s.navToday}</Link>
-            <Link to="/queue" className="min-h-11 py-2 underline">{s.navQueue}</Link>
-            <Link to="/council/decisions" className="min-h-11 py-2 underline">{s.navDecisions}</Link>
-            <Link to="/council/handbook" className="min-h-11 py-2 underline">{s.navHandbook}</Link>
+            <Link to="/council" className="inline-flex min-h-11 items-center underline">{s.navToday}</Link>
+            {/* Queue is already in the top bar and tab bar, so it is not repeated here. */}
+            <Link to="/council/decisions" className="inline-flex min-h-11 items-center underline">{s.navDecisions}</Link>
+            <Link to="/council/handbook" className="inline-flex min-h-11 items-center underline">{s.navHandbook}</Link>
           </nav>
-          <Link to="/me" className="min-h-11 underline">
+          <Link to="/me" className="inline-flex min-h-11 items-center underline">
             {s.toStudent}
           </Link>
         </div>

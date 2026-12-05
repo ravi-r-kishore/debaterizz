@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Art } from '../../components/art/Art';
-import { motionCover } from '../../components/art/artMap';
+import { CoverBanner } from '../../components/art/CoverBanner';
 import { isPoiShortcut } from '../timer/poi';
 import { HelpDialog } from './HelpDialog';
 import { roomStrings as s } from './strings';
@@ -50,7 +49,7 @@ export function RoomLayout({ debateId, motion, statusLabel, meet, timer, strip, 
         <p className="text-muted">
           <span className="font-semibold">{statusLabel}</span>
         </p>
-        <Art name={motionCover(motion)} className="h-24 w-full rounded-card object-cover" />
+        <CoverBanner category={motion} />
         <h1 className="text-2xl md:text-3xl">{motion}</h1>
         <div className="flex flex-wrap items-center gap-3">
           {meet}

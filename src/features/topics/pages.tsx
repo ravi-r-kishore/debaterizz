@@ -3,10 +3,12 @@ import { TopicPoll, TopicVote } from './TopicVoting';
 import { castPoll, loadPoll, loadVoteInfo, setTopicVote } from './voting';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ErrorState } from '../shell/States';
+import { MyMotions } from './MyMotions';
 import { ProposeMotion } from './ProposeMotion';
+import { Spinner } from '../../components/ui';
 import { TopicDetailView } from './TopicDetailView';
 import { TopicList } from './TopicList';
-import { loadCategories, loadTopic, loadTopics, proposeMotion } from './topics';
+import { loadCategories, loadMyMotions, loadTopic, loadTopics, proposeMotion } from './topics';
 import { topicStrings as s } from './strings';
 
 /** Filters live in the URL (?q=&cat=&page=) so back, refresh and sharing all work. */
@@ -26,6 +28,7 @@ export function TopicsPage() {
   if (list.isError) return <ErrorState onRetry={() => void list.refetch()} />;
   return (
     <TopicList
+      loading={list.isLoading}
       topics={list.data?.topics ?? []}
       total={list.data?.total ?? 0}
       page={page}
@@ -95,4 +98,11 @@ function TopicEngagement({ id }: { id: string }) {
 
 export function ProposeMotionPage() {
   return <ProposeMotion onSubmit={proposeMotion} />;
+}
+
+export function MyMotionsPage() {
+  const q = useQuery({ queryKey: ['my-motions'], queryFn: loadMyMotions, retry: false });
+  if (q.isError) return <ErrorState onRetry={() => void q.refetch()} />;
+  if (q.isLoading) return <Spinner label={s.loading} />;
+  return <MyMotions items={q.data ?? []} />;
 }

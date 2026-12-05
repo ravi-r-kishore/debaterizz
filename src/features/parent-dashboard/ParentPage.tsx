@@ -65,6 +65,12 @@ export function ParentPage({ db, download = saveZip }: { db?: Db; download?: (zi
     if (result === 'ok') load();
   };
 
+  const onGiveConsent = async (childId: string) => {
+    const result = await saveConsent(client, childId, defaultScope);
+    setNote(result === 'ok' ? s.results.ok : s.results.error);
+    if (result === 'ok') load();
+  };
+
   const onExport = async (childId: string) => {
     const { zip, result } = await exportChild(client, childId);
     if (zip) download(zip);
@@ -90,7 +96,13 @@ export function ParentPage({ db, download = saveZip }: { db?: Db; download?: (zi
       {rows.length === 0 ? <EmptyState body={s.noChildren} /> : null}
       {rows.map((c) => (
         <div key={c.child_id} className="space-y-3">
-          <ChildPanel child={c} onToggle={onToggle} onExport={onExport} onDelete={onDelete} />
+          <ChildPanel
+            child={c}
+            onToggle={onToggle}
+            onExport={onExport}
+            onDelete={onDelete}
+            onGiveConsent={onGiveConsent}
+          />
           <Card>
             <h3>{s.xpTitle}</h3>
             <p className="text-sm text-muted">{s.xpNote}</p>

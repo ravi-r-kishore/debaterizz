@@ -28,9 +28,16 @@ interface Note {
   is_mine: boolean;
 }
 
-/** Oldest first, whatever order the server used. */
+const isOpen = (r: InboxRow) => r.status === 'open' || r.status === 'in_review';
+
+/** Open and in-review reports first (UX review), then oldest first, whatever order the server used. */
 export const oldestFirst = (rows: InboxRow[]) =>
-  [...rows].sort((a, b) => a.created_at.localeCompare(b.created_at) || b.age_hours - a.age_hours);
+  [...rows].sort(
+    (a, b) =>
+      Number(isOpen(b)) - Number(isOpen(a)) ||
+      a.created_at.localeCompare(b.created_at) ||
+      b.age_hours - a.age_hours,
+  );
 
 function Notes({ db, report, canAct, onAdded }: { db: Db; report: string; canAct: boolean; onAdded: () => void }) {
   const [notes, setNotes] = useState<Note[] | null>(null);
@@ -95,7 +102,8 @@ function Notes({ db, report, canAct, onAdded }: { db: Db; report: string; canAct
   );
 }
 
-export function ReportsInbox({ db, canAct }: { db?: Db; canAct: boolean }) {
+/** showReporter is for the Operator and Deputy only. Council members are students and never see who reported. */
+export function ReportsInbox({ db, canAct, showReporter = false }: { db?: Db; canAct: boolean; showReporter?: boolean }) {
   const client: Db = db ?? getSupabase();
   const [rows, setRows] = useState<InboxRow[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -136,7 +144,7 @@ export function ReportsInbox({ db, canAct }: { db?: Db; canAct: boolean }) {
               <p className="text-lg">{r.item_text}</p>
               <p className="text-sm text-muted">
                 <span>{s.waiting(r.age_hours)}</span>
-                {r.reporter_name ? ` · ${s.reportedBy(r.reporter_name)}` : ''}
+                {showReporter && r.reporter_name ? ` · ${s.reportedBy(r.reporter_name)}` : ''}
                 {r.note_count > 0 ? ` · ${s.notes(r.note_count)}` : ''}
               </p>
               {r.must_escalate ? <p className="font-semibold">{s.mustEscalate}</p> : null}

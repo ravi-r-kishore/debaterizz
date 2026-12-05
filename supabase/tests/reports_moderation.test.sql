@@ -77,8 +77,8 @@ select throws_ok($$select * from public.reports_inbox(null)$$, '42501', null, 'c
 -- 2. The inbox
 select tests.as_user('d1');
 select is((select count(*)::int from public.reports_inbox(null)), 5, 'the council sees all reports');
-select is((select reporter_name from public.reports_inbox(null) where id = '00000000-0000-0000-0000-0000000e0001'), 'Student Two',
-  'the inbox names the reporter to the council');
+select is((select reporter_name from public.reports_inbox(null) where id = '00000000-0000-0000-0000-0000000e0001'), null,
+  'UX review (safety): the inbox does not name the reporter to the council');
 select is((select item_text from public.reports_inbox(null) where id = '00000000-0000-0000-0000-0000000e0002'), 'fake rude message',
   'the inbox shows the reported text');
 select is((select must_escalate from public.reports_inbox(null) where id = '00000000-0000-0000-0000-0000000e0003'), true,

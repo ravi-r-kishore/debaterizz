@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Card, Chip, StatusChip } from '../../components/ui';
-import { Art } from '../../components/art/Art';
-import { motionCover } from '../../components/art/artMap';
+import { Card, Chip, StatusChip, inputLook } from '../../components/ui';
+import { CoverBanner } from '../../components/art/CoverBanner';
 import { formatIst } from './ist';
 import { DEBATE_FILTERS, DEBATE_PAGE_SIZE, type DebateFilter, type DebateRow } from './list';
 import { listStrings as s } from './listStrings';
@@ -27,7 +26,7 @@ function DebateCard({ d }: { d: DebateRow }) {
   return (
     <li>
       <Card className="space-y-2 overflow-hidden transition-shadow duration-150 motion-safe:hover:shadow-md">
-        <Art name={motionCover(null)} className="h-24 w-full rounded-card object-cover" />
+        <CoverBanner category={d.motion_text} />
         <div className="flex flex-wrap items-center gap-2">
           <StatusChip status={chipStatus(d.status)} />
           <span className="font-semibold">{s.status[d.status]}</span>
@@ -60,7 +59,7 @@ export function DebateList({ items, filter, page, onFilter, onPage, isMentor = f
           </Chip>
         ))}
       </div>
-      <div role="search">
+      <div role="search" className="max-w-xl">
         <label htmlFor="debate-search" className="sr-only">
           {s.searchLabel}
         </label>
@@ -70,6 +69,7 @@ export function DebateList({ items, filter, page, onFilter, onPage, isMentor = f
           value={query}
           placeholder={s.searchLabel}
           onChange={(e) => setQuery(e.target.value)}
+          className={inputLook}
         />
       </div>
       {shown.length === 0 ? (
@@ -88,11 +88,11 @@ export function DebateList({ items, filter, page, onFilter, onPage, isMentor = f
       )}
       {pages > 1 ? (
         <nav aria-label={s.pageLabel} className="flex items-center gap-3">
-          <button type="button" disabled={page <= 1} onClick={() => onPage(page - 1)} className="min-h-11 rounded-full border border-border px-4 disabled:opacity-50">
+          <button type="button" disabled={page <= 1} onClick={() => onPage(page - 1)} className="min-h-11 rounded-full border border-border px-4 font-semibold disabled:cursor-not-allowed disabled:opacity-40">
             {s.previous}
           </button>
           <span>{s.pageOf(page, pages)}</span>
-          <button type="button" disabled={page >= pages} onClick={() => onPage(page + 1)} className="min-h-11 rounded-full border border-border px-4 disabled:opacity-50">
+          <button type="button" disabled={page >= pages} onClick={() => onPage(page + 1)} className="min-h-11 rounded-full border border-border px-4 font-semibold disabled:cursor-not-allowed disabled:opacity-40">
             {s.next}
           </button>
         </nav>

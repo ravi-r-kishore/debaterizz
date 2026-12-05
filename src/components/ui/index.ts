@@ -4,6 +4,7 @@ export { Chip } from './Chip';
 export { ConfirmDialog, Dialog } from './Dialog';
 export { Eyebrow } from './Eyebrow';
 export { Field } from './Field';
+export { inputLook } from './inputLook';
 export { Menu } from './Menu';
 export { TextArea } from './TextArea';
 export { ProgressBar } from './ProgressBar';

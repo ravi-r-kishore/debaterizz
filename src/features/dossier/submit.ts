@@ -52,16 +52,21 @@ export interface MyDossier {
   replaces_id: string | null;
   latest: LatestReview | null;
   position: number | null;
+  /** A mentor or council member marked it Faculty Verified. */
+  verified?: boolean;
 }
 
-type Row = Omit<MyDossier, 'motion' | 'latest' | 'position'> & { motions: { text: string } | null };
+type Row = Omit<MyDossier, 'motion' | 'latest' | 'position' | 'verified'> & {
+  motions: { text: string } | null;
+  faculty_verified_by?: string | null;
+};
 type ReviewRow = { id: string; item_id: string } & LatestReview;
 
 export async function listMyDossiers(authorId: string): Promise<MyDossier[]> {
   const sb = getSupabase();
   const { data, error } = await sb
     .from('dossiers')
-    .select('id, motion_id, status, updated_at, replaces_id, motions(text)')
+    .select('id, motion_id, status, updated_at, replaces_id, faculty_verified_by, motions(text)')
     .eq('author_id', authorId)
     .order('updated_at', { ascending: false });
   if (error) throw error;
@@ -98,6 +103,7 @@ export async function listMyDossiers(authorId: string): Promise<MyDossier[]> {
         replaces_id: r.replaces_id,
         latest: l ? { state: l.state, reason: l.reason } : null,
         position,
+        verified: !!r.faculty_verified_by,
       };
     }),
   );
