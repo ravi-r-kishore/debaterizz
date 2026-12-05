@@ -1,3 +1,5 @@
+// Route guard for role-only areas (parent, council, operator). Friendly only: the database refuses
+// every request from the wrong role anyway. See docs/guide/ROLES-AND-PERMISSIONS.md.
 import { Link, Outlet } from 'react-router-dom';
 import type { ShellRole } from '../features/shell/nav';
 import { roleStrings as s } from './roleStrings';

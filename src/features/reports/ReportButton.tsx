@@ -1,3 +1,4 @@
+// The Report button shown on every user-written item. Sends submit_report; the server does the rest.
 import { useId, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Check, Flag } from 'lucide-react';

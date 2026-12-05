@@ -1,3 +1,4 @@
+// Draws a dossier's Markdown safely: a small subset, and no raw HTML is ever passed through.
 import type { ReactNode } from 'react';
 
 /**

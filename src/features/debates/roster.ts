@@ -1,3 +1,4 @@
+// Data side of debate sign-up and roster changes. The database decides who may apply or assign.
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 type Db = Pick<SupabaseClient, 'rpc'>;

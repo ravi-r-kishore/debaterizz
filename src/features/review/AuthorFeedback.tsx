@@ -1,3 +1,4 @@
+// View: council comments on the author's own dossier, with undo for a council typo fix.
 import { useState } from 'react';
 import { extrasStrings as x } from './extrasStrings';
 

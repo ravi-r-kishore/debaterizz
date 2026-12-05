@@ -1,3 +1,4 @@
+// Writing prompts and sentence starters for each dossier section, fuller for juniors.
 import type { SectionKey } from './model';
 
 export type Level = 'junior' | 'senior';

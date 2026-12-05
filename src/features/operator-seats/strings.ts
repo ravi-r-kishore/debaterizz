@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 export const seatStrings = {
   title: 'Operator and Deputy seats',
   intro: 'Handing over: add the new adult first, then remove the old one. At least two adults, an Operator and a Deputy, must always remain.',

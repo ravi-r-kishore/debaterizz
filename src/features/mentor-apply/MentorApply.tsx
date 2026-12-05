@@ -1,3 +1,4 @@
+// View: the adult mentor application form.
 import { useState } from 'react';
 import { Button, Field } from '../../components/ui';
 import { mentorStrings as s } from './strings';

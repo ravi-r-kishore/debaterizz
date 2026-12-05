@@ -1,3 +1,4 @@
+// Page: /operator/seats, and the loader for the "no Deputy yet" banner.
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getSupabase } from '../../lib/supabase';
 import { addSeat, listSeats, needsDeputy, removeSeat } from './api';

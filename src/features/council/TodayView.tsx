@@ -1,3 +1,4 @@
+// Views for the council's Today screen (what needs doing, oldest first) and the decisions list.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { reviewStrings } from '../review/strings';

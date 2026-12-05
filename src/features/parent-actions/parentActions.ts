@@ -1,3 +1,4 @@
+// Parent actions on a child: rename, and reset the password through the reset-child-password function.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { strings } from './strings';
 

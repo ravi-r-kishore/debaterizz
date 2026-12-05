@@ -1,3 +1,4 @@
+// Views for the blog: public list, one post, and the write form. No author names on public pages.
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Button, Field, TextArea } from '../../components/ui';

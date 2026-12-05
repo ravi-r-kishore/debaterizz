@@ -1,3 +1,4 @@
+// Shared empty, error and "go home" states. Use these instead of a blank screen.
 import { Link } from 'react-router-dom';
 import { shellStrings as s } from './strings';
 

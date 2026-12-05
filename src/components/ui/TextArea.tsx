@@ -1,3 +1,4 @@
+// Design kit: multi-line text box, the long-text twin of Field.
 import { useId, type TextareaHTMLAttributes } from 'react';
 
 export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'id'> {

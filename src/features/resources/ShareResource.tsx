@@ -1,3 +1,4 @@
+// View: the form to share a resource link. It goes to the review queue.
 import { useState } from 'react';
 import { Button } from '../../components/ui';
 import { Field } from '../auth/Field';

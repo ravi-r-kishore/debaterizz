@@ -1,3 +1,4 @@
+// Pages: About, How it works, Help, Contact and the legal pages (draft text until HUMAN-TODO H-8).
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { getSupabase } from '../../lib/supabase';

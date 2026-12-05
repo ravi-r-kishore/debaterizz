@@ -1,3 +1,5 @@
+// Data side of the parent dashboard: children, XP history, export and delete. Every call checks the
+// family link in the database.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { makeZip } from './zip';
 import type { parentStrings } from './strings';

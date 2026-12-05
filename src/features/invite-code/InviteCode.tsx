@@ -1,3 +1,4 @@
+// View: enter an invite code.
 import { useState } from 'react';
 import { Button, Field } from '../../components/ui';
 import { inviteStrings as s } from './strings';

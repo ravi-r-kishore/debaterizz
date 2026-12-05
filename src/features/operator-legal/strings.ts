@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 export const legalStrings = {
   title: 'Legal documents',
   intro: 'Drafts need the other adult to publish them. A published version never changes.',

@@ -1,3 +1,4 @@
+// View and page: /insights. Aggregate totals only (PRD 13.1).
 import { useQuery } from '@tanstack/react-query';
 import { ErrorState } from '../shell/States';
 import { groupInsights, loadInsights, metricLabel, valueText, type InsightRow } from './insights';

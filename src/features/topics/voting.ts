@@ -1,3 +1,4 @@
+// Data side of topic voting (which topic to debate next) and the per-topic Agree/Disagree poll.
 import { getSupabase } from '../../lib/supabase';
 
 export type PollPhase = 'before' | 'after';

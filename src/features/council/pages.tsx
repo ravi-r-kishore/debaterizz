@@ -1,3 +1,5 @@
+// Pages for the council area (/council, /council/start, handbook, practice, decisions), and CouncilGate,
+// which shows the area read-only until onboarding is done.
 import { useState, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ErrorState } from '../shell/States';

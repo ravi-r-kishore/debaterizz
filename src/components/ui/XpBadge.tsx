@@ -1,3 +1,4 @@
+// Design kit: the gold XP pill.
 import { Zap } from 'lucide-react';
 import { uiStrings as s } from './strings';
 

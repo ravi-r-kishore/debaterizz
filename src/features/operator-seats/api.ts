@@ -1,3 +1,4 @@
+// Data side of admin seats.
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export type SeatName = 'operator' | 'deputy';

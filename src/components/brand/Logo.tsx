@@ -1,3 +1,4 @@
+// The DebateRizz logo: the mark as inline SVG, and the mark with the wordmark as real text.
 import { strings } from '../../app/strings';
 
 // Two overlapping speech bubbles. Proposition: gold, square corners, a square cut-out.

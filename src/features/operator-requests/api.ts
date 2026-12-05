@@ -1,3 +1,4 @@
+// Data side of data requests.
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export interface RequestRow {

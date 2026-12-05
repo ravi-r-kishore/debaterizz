@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 export const editorStrings = {
   outlineLabel: 'Dossier outline',
   stepOf: (n: number, total: number) => `Step ${n} of ${total}`,

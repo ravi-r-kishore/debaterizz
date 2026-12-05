@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 export const strings = {
   title: 'Profile photo',
   noConsent: 'Ask your parent to turn on profile photos in their settings. Until then you have a built-in avatar.',
