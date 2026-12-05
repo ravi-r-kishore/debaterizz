@@ -1,5 +1,7 @@
 export const dashboardStrings = {
   parentLink: 'Go to your children’s page',
+  waitingForConsent: (names: string) => `${names} cannot log in until you give consent.`,
+  giveConsent: 'Give consent',
   parentIntro: 'Consent, privacy switches and points history for each child are on your children’s page.',
   title: 'Your dashboard',
   nextDebate: 'Next debate',

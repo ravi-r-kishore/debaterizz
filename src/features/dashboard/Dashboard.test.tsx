@@ -50,4 +50,13 @@ describe('Dashboard', () => {
     expect(screen.queryByText('XP')).toBeNull();
     expect(screen.queryByText('Badges to earn')).toBeNull();
   });
+  it('live check: a parent with a child waiting for consent sees it on the dashboard', () => {
+    wrap(<Dashboard nextDebate={null} xp={0} streakWeeks={0} isParent waitingForConsent={['Test Waiting']} />);
+    const note = screen.getByRole('status');
+    expect(note.textContent).toContain('Test Waiting');
+    expect(screen.getByRole('link', { name: 'Give consent' }).getAttribute('href')).toBe('/parent');
+    cleanup();
+    wrap(<Dashboard nextDebate={null} xp={0} streakWeeks={0} isParent />);
+    expect(screen.queryByRole('link', { name: 'Give consent' })).toBeNull();
+  });
 });
