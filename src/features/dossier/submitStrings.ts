@@ -29,6 +29,7 @@ export const submitStrings = {
     rejected: 'Not accepted',
     replaced: 'Replaced by a newer version',
   },
+  facultyVerified: 'Faculty Verified',
   queuePlace: (n: number) => (n === 1 ? 'You are next in line' : `You are number ${n} in line`),
   reasonPrefix: 'The council said:',
   editTitle: 'Write your dossier',

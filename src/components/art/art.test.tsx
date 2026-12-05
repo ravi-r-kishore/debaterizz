@@ -2,6 +2,7 @@ import { cleanup, render } from '@testing-library/react';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { Art } from './Art';
+import { CoverBanner } from './CoverBanner';
 import { artFiles, artNames, DEFAULT_COVER, motionCover } from './artMap';
 
 afterEach(cleanup);
@@ -88,6 +89,21 @@ describe('motionCover', () => {
   ])('%s gets %s', (category, cover) => expect(motionCover(category)).toBe(cover));
   it.each([null, undefined, '', 'Sport', 'zzz'])('unknown category %s gets the default cover', (c) => {
     expect(motionCover(c)).toBe(DEFAULT_COVER);
-    expect(DEFAULT_COVER).toBe('hero-mobile');
+    expect(DEFAULT_COVER).toBe('hero-desktop');
+  });
+});
+
+describe('CoverBanner', () => {
+  it('keeps the whole picture on wider screens and crops only a little on phones', () => {
+    const { container } = render(<CoverBanner category="Economics & Business" />);
+    const img = container.querySelector('img')!;
+    expect(img.getAttribute('src')).toBe('/images/hero-desktop.webp');
+    expect(img.className).toContain('aspect-[2/1]');
+    expect(img.className).toContain('md:object-contain');
+    expect(img.className).not.toMatch(/(^| )h-(24|32)( |$)/);
+  });
+  it('uses the motion cover for a known category', () => {
+    const { container } = render(<CoverBanner category="Education" />);
+    expect(container.querySelector('img')!.getAttribute('src')).toBe('/images/motion-homework.webp');
   });
 });

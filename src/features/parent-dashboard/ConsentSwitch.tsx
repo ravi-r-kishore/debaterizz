@@ -27,11 +27,23 @@ export function ConsentSwitch({ label, help, checked, disabled = false, onChange
         aria-describedby={helpId}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={`inline-flex min-h-11 min-w-20 items-center justify-center rounded-full border px-4 font-semibold disabled:opacity-60 ${
-          checked ? 'border-transparent bg-brand text-on-brand' : 'border-border bg-surface text-text'
-        }`}
+        className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-1 font-semibold disabled:cursor-not-allowed disabled:opacity-40"
       >
-        {checked ? 'On' : 'Off'}
+        {/* A real switch shape: a track that turns red with the knob on the right when on (UX review). */}
+        <span
+          data-switch-track
+          aria-hidden="true"
+          className={`relative inline-block h-7 w-12 rounded-full border transition-colors duration-150 ${
+            checked ? 'border-transparent bg-brand' : 'border-border bg-surface-2'
+          }`}
+        >
+          <span
+            className={`absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full transition-all duration-150 ${
+              checked ? 'left-6 bg-on-brand' : 'left-1 bg-muted'
+            }`}
+          />
+        </span>
+        <span className="w-8 text-left">{checked ? 'On' : 'Off'}</span>
       </button>
     </div>
   );

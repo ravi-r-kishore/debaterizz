@@ -36,7 +36,8 @@ describe('T-140 parent page', () => {
     await screen.findByRole('heading', { name: 'Fake One' });
     expect(screen.getByRole('heading', { name: 'Fake Two' })).toBeTruthy();
     const called = new Set(db.rpc.mock.calls.map((c) => c[0]));
-    expect([...called].every((n) => ['parent_children', 'parent_child_xp'].includes(n as string))).toBe(true);
+    // weekly_invite_on reads the parent's own email setting only (UX review), nothing about the child.
+    expect([...called].every((n) => ['parent_children', 'parent_child_xp', 'weekly_invite_on'].includes(n as string))).toBe(true);
   });
   it('shows points history only, with no activity trail', async () => {
     render(<ParentPage db={fakeDb()} download={() => {}} />);

@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueueView, type QueueViewProps } from './QueueView';
-import { ageChip, ageLabel, stepIndex, type QueueRow } from './queue';
+import { ageChip, ageLabel, nextAfter, stepIndex, type QueueRow } from './queue';
+import { queueStrings as qs } from './queueStrings';
 
 afterEach(cleanup);
 
@@ -133,5 +134,32 @@ describe('QueueView', () => {
     expect(screen.getByRole('dialog')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+});
+
+describe('UX review: queue states', () => {
+  it('claimed and escalated items carry chips in the list', () => {
+    setup({ rows: [row(1, { claimedByOther: true }), row(2, { escalated: true }), row(3, { claimedByMe: true }), row(4)] });
+    expect(screen.getByText(qs.chipOther)).toBeTruthy();
+    expect(screen.getByText(qs.chipEscalated)).toBeTruthy();
+    expect(screen.getByText(qs.chipMine)).toBeTruthy();
+  });
+  it('an escalated item says the Operator decides it, and offers no claim', () => {
+    setup({ rows: [row(2, { escalated: true })], selectedId: 'i2' });
+    expect(screen.getByText(qs.escalatedNote)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: qs.claim })).toBeNull();
+  });
+  it('the decision message is a fixed toast that stays in view', () => {
+    setup({ message: qs.approvedToast, undoItem: 'i1' });
+    const toast = screen.getByRole('status');
+    expect(toast.className).toContain('fixed');
+    expect(toast.textContent).toContain(qs.undo);
+  });
+  it('after a decision the next item opens', () => {
+    const rows = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+    expect(nextAfter(rows, 'a')).toBe('b');
+    expect(nextAfter(rows, 'c')).toBe('b');
+    expect(nextAfter([{ id: 'a' }], 'a')).toBeNull();
+    expect(nextAfter(rows, 'zz')).toBeNull();
   });
 });

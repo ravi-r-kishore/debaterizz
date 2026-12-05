@@ -1,6 +1,10 @@
 // T-090: every parent-area string in one place (so Hindi or Telugu can be added later).
 export const parentStrings = {
   title: 'Your children',
+  pendingTitle: 'Waiting for your consent',
+  pendingBody:
+    'Your child cannot log in yet. Give consent to turn on their account. Chat, photo and leaderboard stay off until you turn them on below.',
+  giveConsent: 'Give consent',
   noChildren: 'No children are linked to your account yet.',
   switches: {
     photo: 'Show a profile photo after the council has checked it.',

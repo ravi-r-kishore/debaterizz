@@ -87,3 +87,8 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 ## From T-180 (Edge Function CORS)
 - Set the Supabase function secret `ALLOWED_ORIGIN` on the dev project to `https://debaterizz.pages.dev,http://localhost:5173` (comma list; no spaces needed). With no match the functions now send no allow-origin header, so the browser blocks the call: the secret must be set.
 - Redeploy all four browser-called functions to dev: `child-login`, `create-child`, `reset-child-password`, `use-recovery-code` (the last for the first time). Then run the live student login check.
+
+## From T-184 (UX review fixes)
+- Push migrations 75 (`weekly_invite_on`, the parent weekly-invite state) and 76 (reports inbox: reporter name for the Operator only, open reports first) to dev with `supabase db push`. Until 76 is live, the council's inbox still receives the reporter name from the server (the UI hides it). Until 75 is live, the weekly invite card assumes it is on.
+- Run `npm run db:test` with Docker: the pgTAP checks for 75 and 76 were written without Docker and have not run.
+

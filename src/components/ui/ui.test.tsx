@@ -46,6 +46,17 @@ describe('Button', () => {
     expect(b.getAttribute('aria-busy')).toBe('true');
     expect(screen.getByRole('status')).toBeTruthy();
   });
+  it('UX review: danger is an outline, never the filled primary look', () => {
+    render(<Button variant="danger">Delete</Button>);
+    const b = screen.getByRole('button', { name: 'Delete' });
+    expect(b.className).toContain('border-danger');
+    expect(b.className).toContain('bg-transparent');
+    expect(b.className).not.toContain('bg-brand');
+  });
+  it('UX review: disabled buttons look disabled', () => {
+    render(<Button disabled>Previous</Button>);
+    expect(screen.getByRole('button', { name: 'Previous' }).className).toContain('disabled:opacity-40');
+  });
 });
 
 describe('Field', () => {

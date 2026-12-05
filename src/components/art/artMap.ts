@@ -24,8 +24,12 @@ export const artFiles = {
 export type ArtName = keyof typeof artFiles;
 export const artNames = Object.keys(artFiles) as ArtName[];
 
-/** Used for any motion whose category matches none of the six covers. */
-export const DEFAULT_COVER: ArtName = 'hero-mobile';
+/**
+ * Used for any motion whose category matches none of the six covers. The wide desktop hero
+ * (2000x849) fits a banner strip with little cropping; the 4:3 mobile hero lost most of the
+ * microphone (UX review 2026-12-05).
+ */
+export const DEFAULT_COVER: ArtName = 'hero-desktop';
 
 const covers: [RegExp, ArtName][] = [
   [/\bai\b|artificial|chatgpt/i, 'motion-ai-school'],

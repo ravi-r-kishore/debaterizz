@@ -24,13 +24,15 @@ export function Hidden(a: HiddenActions) {
       <Card className="space-y-3">
         <h2>{s.hiddenTitle}</h2>
         {a.hidden.length === 0 ? <p className="text-muted">{s.none}</p> : null}
-        <ul className="space-y-4">
+        <ul className="divide-y divide-border">
           {a.hidden.map((h) => (
-            <li key={h.id} className="space-y-2">
-              <p className="text-muted">
-                {h.item_type}. {s.hiddenLine(h.council_name, h.days_waiting)}. {s.reasonLabel(h.reason)}
+            <li key={h.id} className="space-y-2 py-4 first:pt-0 last:pb-0">
+              {/* Title first, then one metadata line under it (UX review). */}
+              {h.item_text ? <p className="whitespace-pre-wrap font-semibold">{h.item_text}</p> : null}
+              <p className="text-sm text-muted">
+                {s.typeLabel(h.item_type)} · {s.hiddenLine(h.council_name, h.days_waiting)}
               </p>
-              {h.item_text ? <p className="whitespace-pre-wrap">{h.item_text}</p> : null}
+              {h.reason ? <p className="text-sm">{s.reasonLabel(h.reason)}</p> : null}
               <div className="flex flex-wrap gap-2">
                 <Button onClick={() => void go(() => a.onReview(h.id, 'confirm'))}>{s.confirm}</Button>
                 <Button variant="secondary" onClick={() => void go(() => a.onReview(h.id, 'restore'))}>
@@ -50,7 +52,7 @@ export function Hidden(a: HiddenActions) {
         <ul className="space-y-3">
           {a.takedowns.map((t) => (
             <li key={t.id} className="space-y-2">
-              <p>{s.takedownLine(t.item_type, t.reason)}</p>
+              <p>{s.takedownLine(s.typeLabel(t.item_type), t.reason)}</p>
               {t.mine ? <p className="text-muted">{s.yourRequest}</p> : null}
               <div className="flex flex-wrap gap-2">
                 <Button disabled={t.mine} onClick={() => void go(() => a.onConfirmTakedown(t.id))}>
@@ -70,7 +72,7 @@ export function Hidden(a: HiddenActions) {
         <ul className="space-y-2">
           {a.over48.map((r) => (
             <li key={r.id}>
-              {s.overLine(r.item_type, r.category, r.age_hours)}
+              {s.overLine(s.typeLabel(r.item_type), r.category, r.age_hours)}
               {r.must_escalate ? <strong> {s.mustEscalate}</strong> : null}
             </li>
           ))}

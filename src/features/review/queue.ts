@@ -10,6 +10,8 @@ export interface QueueRow {
   isOwn: boolean;
   claimedByOther: boolean;
   claimedByMe: boolean;
+  /** Sent to the Operator with "I'm not sure". Only the Operator can decide it. */
+  escalated?: boolean;
 }
 export interface Preview {
   type: ReviewItemType;
@@ -53,6 +55,7 @@ export async function loadQueue(type: ReviewItemType | null, search: string): Pr
     isOwn: Boolean(r.is_own),
     claimedByOther: Boolean(r.claimed_by_other),
     claimedByMe: Boolean(r.claimed_by_me),
+    escalated: Boolean(r.escalated),
   }));
 }
 
@@ -82,4 +85,11 @@ export async function releaseItem(item: string): Promise<void> {
 export async function undoApproval(item: string): Promise<void> {
   const { error } = await getSupabase().rpc('review_undo', { p_item: item });
   if (error) throw error;
+}
+
+/** The row to open after a decision: the next one down, else the one above, else none. */
+export function nextAfter(rows: { id: string }[], id: string): string | null {
+  const i = rows.findIndex((r) => r.id === id);
+  if (i < 0) return null;
+  return rows[i + 1]?.id ?? rows[i - 1]?.id ?? null;
 }

@@ -108,6 +108,7 @@ const SchedulePage = lazyPage(() => import('../features/debates/SchedulePage'), 
 const DebatesPage =lazyPage(() => import('../features/debates/pages'), 'DebatesPage');
 const ProposeMotionPage = lazyPage(() => import('../features/topics/pages'), 'ProposeMotionPage');
 const TopicPage = lazyPage(() => import('../features/topics/pages'), 'TopicPage');
+const MyMotionsPage = lazyPage(() => import('../features/topics/pages'), 'MyMotionsPage');
 const TopicsPage = lazyPage(() => import('../features/topics/pages'), 'TopicsPage');
 
 const queryClient = new QueryClient();
@@ -156,6 +157,7 @@ export function AppRoutes({
           <Route path="blog/:id" element={<BlogPostPage />} />
           <Route path="topics" element={<TopicsPage />} />
           <Route path="topics/propose" element={<ProposeMotionPage />} />
+          <Route path="topics/mine" element={<MyMotionsPage />} />
           <Route path="topics/:id" element={<TopicPage />} />
           <Route path="resources" element={<ResourcesPage />} />
           <Route path="resources/share" element={<ShareResourcePage />} />

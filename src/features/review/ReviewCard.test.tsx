@@ -55,4 +55,11 @@ describe('ReviewCard', () => {
     expect(screen.getByText(/your own item/i)).toBeTruthy();
     expect(onDecide).not.toHaveBeenCalled();
   });
+  it('UX review: Reject is a danger outline, unlike Request changes', () => {
+    card();
+    const reject = screen.getByRole('button', { name: 'Reject' });
+    const changes = screen.getByRole('button', { name: 'Request changes' });
+    expect(reject.className).toContain('border-danger');
+    expect(changes.className).not.toContain('border-danger');
+  });
 });

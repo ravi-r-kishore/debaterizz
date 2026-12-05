@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '../../components/ui';
 import { agreePercent, type PollPhase, type PollSide, type PollSummary, type VoteInfo } from './voting';
 import { voteStrings as s } from './votingStrings';
 
@@ -21,9 +22,14 @@ export function TopicVote({ info, onChange }: { info: VoteInfo; onChange: (on: b
     <section aria-labelledby="topic-vote" className="space-y-2 rounded-panel border border-border bg-surface p-3">
       <h2 id="topic-vote">{s.voteTitle}</h2>
       <p aria-live="polite">{s.votes(info.votes)}</p>
-      <button type="button" disabled={busy} aria-pressed={info.mine} onClick={() => void toggle()}>
+      <Button
+        variant={info.mine ? 'secondary' : 'primary'}
+        disabled={busy}
+        aria-pressed={info.mine}
+        onClick={() => void toggle()}
+      >
         {info.mine ? s.withdraw : s.voteButton}
-      </button>
+      </Button>
       {info.mine ? <p className="text-muted">{s.voted}</p> : null}
       {failed ? <p role="alert">{s.voteError}</p> : null}
     </section>
@@ -55,12 +61,12 @@ function Phase({
         <p className="text-muted">{s.needBefore}</p>
       ) : (
         <div className="flex gap-2" role="group" aria-label={label}>
-          <button type="button" onClick={() => onVote(phase, 'prop')}>
+          <Button variant="secondary" onClick={() => onVote(phase, 'prop')}>
             {s.agree}
-          </button>
-          <button type="button" onClick={() => onVote(phase, 'opp')}>
+          </Button>
+          <Button variant="secondary" onClick={() => onVote(phase, 'opp')}>
             {s.disagree}
-          </button>
+          </Button>
         </div>
       )}
       {pct === null ? (

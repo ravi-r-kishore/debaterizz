@@ -19,18 +19,37 @@ describe('setWeeklyInvite', () => {
 });
 
 describe('WeeklyInviteCard', () => {
+  const rpcWith = (on: boolean | null, fail = false) =>
+    vi.fn((name: string) =>
+      Promise.resolve(
+        name === 'weekly_invite_on'
+          ? on === null
+            ? { data: null, error: { code: '42883' } }
+            : { data: on, error: null }
+          : { error: fail ? { code: 'x' } : null },
+      ),
+    );
+
+  it('UX review: shows the current state and only one action', async () => {
+    render(<WeeklyInviteCard db={{ rpc: rpcWith(false) } as never} />);
+    await waitFor(() => expect(screen.getByRole('button', { name: /start/i })).toBeTruthy());
+    expect(screen.queryByRole('button', { name: /stop/i })).toBeNull();
+    expect(screen.getByText('Stopped')).toBeTruthy();
+  });
   it('stops and restarts the weekly invite, saying what happened', async () => {
-    const rpc = vi.fn().mockResolvedValue({ error: null });
-    render(<WeeklyInviteCard db={{ rpc } as never} />);
-    fireEvent.click(screen.getByRole('button', { name: /stop/i }));
+    render(<WeeklyInviteCard db={{ rpc: rpcWith(true) } as never} />);
+    fireEvent.click(await screen.findByRole('button', { name: /stop/i }));
     await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/stopped/i));
     fireEvent.click(screen.getByRole('button', { name: /start/i }));
     await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/back on/i));
   });
+  it('assumes on when the state cannot be read', async () => {
+    render(<WeeklyInviteCard db={{ rpc: rpcWith(null) } as never} />);
+    expect(await screen.findByRole('button', { name: /stop/i })).toBeTruthy();
+  });
   it('shows a kind error when it fails', async () => {
-    const rpc = vi.fn().mockResolvedValue({ error: { code: 'x' } });
-    render(<WeeklyInviteCard db={{ rpc } as never} />);
-    fireEvent.click(screen.getByRole('button', { name: /stop/i }));
+    render(<WeeklyInviteCard db={{ rpc: rpcWith(true, true) } as never} />);
+    fireEvent.click(await screen.findByRole('button', { name: /stop/i }));
     await waitFor(() => expect(screen.getByRole('alert')).toBeTruthy());
   });
 });

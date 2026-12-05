@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ErrorState } from '../shell/States';
 import { QueueView } from './QueueView';
 import { addComment, escalateItem, fixTypos, loadComments } from './extras';
-import { claimItem, loadPreview, loadQueue, releaseItem, undoApproval, UNDO_SECONDS } from './queue';
+import { claimItem, loadPreview, loadQueue, nextAfter, releaseItem, undoApproval, UNDO_SECONDS } from './queue';
 import { queueStrings as q } from './queueStrings';
 import { decideReview, type ReviewDecision, type ReviewItemType } from './review';
 import { reviewStrings as rs } from './strings';
@@ -80,7 +80,8 @@ export function QueuePage({ readOnly = false }: { readOnly?: boolean }) {
       await refresh();
       return;
     }
-    setSelected(null);
+    // Open the next item straight away, so the detail pane is never left blank (UX review).
+    setSelected(nextAfter(list.data ?? [], id));
     if (decision === 'approve') {
       setUndoItem(id);
       setMessage(q.approvedToast);

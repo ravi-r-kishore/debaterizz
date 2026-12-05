@@ -31,17 +31,27 @@ function fakeDb(rows: unknown[]) {
 }
 
 describe('T-141 reports inbox', () => {
-  it('lists the oldest report first and shows each status as a word', async () => {
+  it('lists open reports first, oldest first, and shows each status as a word', async () => {
     const db = fakeDb([row('new', 2), row('old', 70, 'in_review'), row('mid', 20, 'actioned')]);
     render(<ReportsInbox db={db} canAct />);
     await screen.findByText('Item old');
     const items = screen.getAllByRole('listitem').map((li) => li.textContent ?? '');
     expect(items[0]).toContain('Item old');
-    expect(items[1]).toContain('Item mid');
-    expect(items[2]).toContain('Item new');
+    expect(items[1]).toContain('Item new');
+    expect(items[2]).toContain('Item mid');
     expect(items[0]).toContain(s.status.in_review);
-    expect(items[1]).toContain(s.status.actioned);
-    expect(items[2]).toContain(s.status.open);
+    expect(items[1]).toContain(s.status.open);
+    expect(items[2]).toContain(s.status.actioned);
+  });
+
+  it('UX review (safety): the council never sees who reported; the Operator does', async () => {
+    render(<ReportsInbox db={fakeDb([row('r1', 2)])} canAct />);
+    await screen.findByText('Item r1');
+    expect(document.body.textContent).not.toContain('Fake Reporter');
+    cleanup();
+    render(<ReportsInbox db={fakeDb([row('r1', 2)])} canAct showReporter />);
+    await screen.findByText('Item r1');
+    expect(document.body.textContent).toContain(s.reportedBy('Fake Reporter'));
   });
 
   it('flags a safety report for the Operator and shows how long it has waited', async () => {
