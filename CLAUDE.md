@@ -60,7 +60,7 @@ _Last updated: 2026-12-05, through T-184, T-183, T-182, T-181, T-180, T-179, T-1
 **Live setup (set up by humans)**
 - Site: https://debaterizz.pages.dev (Cloudflare Pages, built from GitHub `main` by Cloudflare; repo `ravi-r-kishore/debaterizz`, public). CI: `.github/workflows/deploy.yml` runs `npm run check`; the optional wrangler deploy step runs only if Cloudflare secrets exist.
 - Dev Supabase project `debaterizz-dev` (ref `fjymrzfvllwiwiqpktsn`, Mumbai). No prod project yet.
-- Dev database: migrations up to 70 applied. **Migrations 71 (recovery code), 72 (XP hooks for sign-up, approved motion and approved dossier), 73 (admin seats list for the hand-over screen), 74 (test-only authenticator switch, off by default), 75 (weekly invite state for parents), 76 (reports inbox: reporter name for the Operator only) and the `use-recovery-code` function are not live yet.** A human runs `supabase db push --remote` and `supabase functions deploy use-recovery-code`; you must not.
+- Dev database: migrations up to 76 applied (72 to 76 pushed by a human on 2026-12-05). The `use-recovery-code` function is not deployed yet: a human runs `supabase functions deploy use-recovery-code`; you must not.
 - Edge functions in the repo: `child-login`, `create-child`, `reset-child-password`, `nightly-job`, `send-weekly-invite`, `use-recovery-code`. On 2026-12-03 five were deployed to dev (all except `use-recovery-code`).
 - Function secret names set on dev (values are never in the repo): `SITE_URL`, `ALLOWED_ORIGIN`, `TURNSTILE_SECRET_KEY`, `SCHEDULER_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`.
 - Pages build variables: `NODE_VERSION`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_TURNSTILE_SITE_KEY`, `VITE_EMAIL_SIGNUP_ENABLED=true`. Local values live in `.env.local` (never read it).
@@ -74,7 +74,7 @@ Public: `about`, `how-it-works`, `contact`, `help`, `terms`, `privacy`, `code-of
 
 **Checks (last run 2026-12-04)**
 - `npm run check` passes (2026-12-05): 124 test files, 1287 tests. The built service worker gets a per-build cache name (`tools/sw-stamp.mjs`, run by `vite.config.ts`); `public/` now has `robots.txt`, `sitemap.xml` and `favicon.ico`, and `npm run guards` checks them in `dist/`. `npm run e2e` (16 Playwright tests: smoke plus PRD criteria 12, 14, 16 on public pages; passes) and `npm run lighthouse` run locally after `npx playwright install chromium`. `vite.config.ts` gives tests fake public Supabase values so CI needs no `.env.local`.
-- `npm run db:test` passes locally: 60 files, 1879 checks (needs Docker).
+- `npm run db:test` passes locally (2026-12-05): 61 files, 1888 checks (needs Docker). If `supabase start` asks for an image that does not exist after `supabase link`, delete the matching `supabase/.temp/*-version` file.
 - Not run yet: signed-in Playwright journeys, Lighthouse on pages other than home, live Realtime timings (T-114).
 
 **Not built yet (see `PROGRESS.md`)**
