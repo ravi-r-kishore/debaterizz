@@ -25,4 +25,11 @@ describe('UX review: Faculty Verified toggle', () => {
     fireEvent.click(screen.getByRole('button', { name: s.add }));
     expect((await screen.findByRole('alert')).textContent).toBe(s.failed);
   });
+  it('shows a tick only when the dossier is verified', () => {
+    const { container, rerender } = render(<FacultyVerifyToggle verified={false} onSet={vi.fn()} />);
+    expect(container.querySelector('[data-icon="verified"]')).toBeNull();
+    expect(container.querySelector('[data-icon="not-verified"]')).not.toBeNull();
+    rerender(<FacultyVerifyToggle verified onSet={vi.fn()} />);
+    expect(container.querySelector('[data-icon="verified"]')).not.toBeNull();
+  });
 });

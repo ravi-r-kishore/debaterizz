@@ -77,7 +77,10 @@ export function DossierReadPage() {
       <div className="mx-auto max-w-[720px]">
         <ReportButton type="dossier" id={d.id} label="Report this dossier" />
       </div>
-      <ReaderTools body={d.body} onReport={(url) => reportBrokenLink(d.id, url)} />
+      {/* Same column as the dossier, so the print button lines up with the text (live check 2026-12-05). */}
+      <div className="mx-auto max-w-[720px]">
+        <ReaderTools body={d.body} onReport={(url) => reportBrokenLink(d.id, url)} />
+      </div>
     </div>
   );
 }
