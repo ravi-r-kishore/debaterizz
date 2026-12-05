@@ -162,4 +162,18 @@ describe('UX review: queue states', () => {
     expect(nextAfter([{ id: 'a' }], 'a')).toBeNull();
     expect(nextAfter(rows, 'zz')).toBeNull();
   });
+  it('the checklist starts empty for each item, and the card says how long it has waited', () => {
+    const props: QueueViewProps = {
+      rows: [row(1), row(60)], selectedId: 'i1', preview: null, type: null, search: '', message: null,
+      undoItem: null, onFilter: vi.fn(), onSelect: vi.fn(), onClaim: vi.fn(), onRelease: vi.fn(),
+      onDecide: vi.fn(), onUndo: vi.fn(),
+    };
+    const { rerender } = render(<QueueView {...props} />);
+    for (const c of screen.getAllByRole('checkbox')) fireEvent.click(c);
+    rerender(<QueueView {...props} selectedId="i60" />);
+    expect(screen.getAllByRole('checkbox').every((c) => !(c as HTMLInputElement).checked)).toBe(true);
+    const card = screen.getByRole('article');
+    expect(card.textContent).toContain('Waiting 2 days');
+    expect(card.textContent).not.toMatch(/Sent waiting/i);
+  });
 });

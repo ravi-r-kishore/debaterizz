@@ -9,7 +9,6 @@ export const reviewStrings = {
     photo: 'Profile photo',
     recap: 'Debate recap',
   },
-  waitingSince: (when: string) => `Sent ${when}`,
   reasonLabel: 'Reason (one line)',
   reasonHint: 'Needed when you ask for changes or reject. Keep it kind and clear.',
   reasonNeeded: 'Please write a short reason first.',

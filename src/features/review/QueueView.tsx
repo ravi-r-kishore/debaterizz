@@ -220,9 +220,7 @@ export function QueueView(p: QueueViewProps) {
                 key={selected.id}
                 type={selected.type}
                 title={selected.title}
-                sentLabel={rs.waitingSince(
-                  q.ageLabelFor(ageLabel(selected.ageHours)).toLowerCase(),
-                )}
+                sentLabel={q.ageLabelFor(ageLabel(selected.ageHours))}
                 isOwnItem={selected.isOwn || selected.claimedByOther || p.readOnly === true}
                 cannedReasons={q.canned}
                 preview={<PreviewBody preview={p.preview} />}
@@ -240,7 +238,8 @@ export function QueueView(p: QueueViewProps) {
                   onEscalate={(n) => p.extras!.onEscalate(selected.id, n)}
                 />
               ) : null}
-              <section aria-label={q.checklistTitle}>
+              {/* Keyed by item so the ticks start empty for each new item (live check 2026-12-05). */}
+              <section key={`c-${selected.id}`} aria-label={q.checklistTitle}>
                 <h2 className="text-base">{q.checklistTitle}</h2>
                 <ul className="space-y-1">
                   {q.checklists[selected.type].map((c) => (
