@@ -1,3 +1,4 @@
+// Data side of judge scoring and audience ratings. Scores stay hidden until the result is published.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getSupabase } from '../../lib/supabase';
 

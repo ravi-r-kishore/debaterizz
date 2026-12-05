@@ -1,3 +1,4 @@
+// Data side of the hidden items and takedown screen. A takedown needs a second adult to confirm.
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export interface HiddenItem {

@@ -1,3 +1,4 @@
+// Pages: /dossiers/mine and /dossiers/:id/edit.
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';

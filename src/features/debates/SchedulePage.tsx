@@ -1,3 +1,4 @@
+// Page: /council/schedule. Loads approved motions and sends the form to schedule_debate.
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';

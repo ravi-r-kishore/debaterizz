@@ -1,3 +1,4 @@
+// Data side of Insights. Small counts arrive already hidden from the database.
 import { getSupabase } from '../../lib/supabase';
 import { insightsStrings as t } from './strings';
 

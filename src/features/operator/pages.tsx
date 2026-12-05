@@ -1,3 +1,4 @@
+// Pages: /operator, /operator/keys and /operator/access-log.
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ErrorState } from '../shell/States';

@@ -1,3 +1,4 @@
+// Design kit: loading indicator with a visible word.
 import { Loader2 } from 'lucide-react';
 import { uiStrings as s } from './strings';
 

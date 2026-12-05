@@ -1,3 +1,4 @@
+// Page: /me/feedback. Scores appear only after a debate's result is published.
 import { useQuery } from '@tanstack/react-query';
 import { getSupabase } from '../../lib/supabase';
 import { Feedback, type FeedbackItem } from './Feedback';

@@ -1,3 +1,5 @@
+// Views for the three side panel tabs: chat, source links and the audience poll. They only draw and
+// call back; the data and the rules live in features/chat and features/poll and in the database.
 import { Circle, Square } from 'lucide-react';
 import { useState } from 'react';
 import type { ChatMessage, SourceLink } from '../chat/chat';

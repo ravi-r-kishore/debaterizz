@@ -1,3 +1,4 @@
+// View: winner and recap of a debate.
 import { Link } from 'react-router-dom';
 import { Card } from '../../components/ui';
 import { resultsStrings as s } from './strings';

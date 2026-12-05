@@ -1,3 +1,4 @@
+// Views for the Operator's Today screen, the key rotation checklist and the break-glass access log.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { operatorStrings as t } from './strings';

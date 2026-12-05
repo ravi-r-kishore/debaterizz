@@ -7,6 +7,8 @@ A free, student-run WSDC debating portal. This folder is the code repository. Cl
 | File | What it is |
 |---|---|
 | `CLAUDE.md` | Rules Claude Code reads every session |
+| `docs/guide/` | **Developer guide.** How the code works: setup, roles, review states, consent, data model, testing. Start at `docs/guide/README.md` |
+| `CONTRIBUTING.md` | How to take a task, branch, test and open a pull request |
 | `docs/PRD.md` | What to build (requirements, design, safety rules) |
 | `docs/COUNCIL-CONSOLE.md` | What council members can see and do, and what they can never do |
 | `docs/OPERATOR-CONSOLE.md` | What the Operator and Deputy do, and the two-person rules |

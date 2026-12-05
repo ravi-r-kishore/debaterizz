@@ -1,3 +1,4 @@
+// Sets the page title and search-engine tags for public blog pages, and removes them on leave.
 import { useEffect } from 'react';
 
 export interface SeoInput {

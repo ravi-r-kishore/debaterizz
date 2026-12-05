@@ -1,3 +1,4 @@
+// View: the reviewer's extras on a queue item: section comments, fix typos and "I'm not sure".
 import { useState } from 'react';
 import { extrasStrings as x } from './extrasStrings';
 import type { ReviewItemType } from './review';

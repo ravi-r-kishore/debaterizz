@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 export const designStrings = {
   title: 'Design tokens and components',
   width375: 'Phone, 375 px',

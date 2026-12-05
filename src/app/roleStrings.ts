@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 export const roleStrings = {
   parent: 'This page is for parents',
   council: 'This page is for the council',

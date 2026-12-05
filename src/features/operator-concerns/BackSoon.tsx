@@ -1,3 +1,4 @@
+// The "back soon" page everyone else sees while maintenance mode is on.
 import { concernStrings as s } from './strings';
 
 /** Shown to everyone but the two adults while the maintenance switch is on. No technical text. */

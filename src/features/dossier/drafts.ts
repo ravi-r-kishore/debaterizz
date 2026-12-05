@@ -1,3 +1,4 @@
+// Data side of dossier drafts: create, save, list. The database limits each author to 10 drafts.
 import { getSupabase } from '../../lib/supabase';
 import type { DraftPayload } from './autosave';
 

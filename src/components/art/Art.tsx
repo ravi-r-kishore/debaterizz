@@ -1,3 +1,4 @@
+// One generated illustration from the art map. Decorative images get empty alt text.
 import { artFiles, type ArtName } from './artMap';
 
 /**

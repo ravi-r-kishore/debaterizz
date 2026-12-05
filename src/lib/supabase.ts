@@ -1,3 +1,5 @@
+// The single Supabase client the browser uses. Every feature's data file calls getSupabase(), so there
+// is one login session and one realtime connection. Row-level security in the database decides access.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { parseEnv } from './env';
 

@@ -1,3 +1,4 @@
+// Data side of invite codes.
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export type RedeemResult = 'ok' | 'invalid' | 'locked' | 'error';

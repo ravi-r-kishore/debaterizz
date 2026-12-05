@@ -1,3 +1,4 @@
+// Data side of scheduling a debate. Times are stored in UTC and shown in IST (see ist.ts).
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { istInputToIso } from './ist';
 import type { strings } from './strings';

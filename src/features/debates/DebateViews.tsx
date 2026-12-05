@@ -1,3 +1,4 @@
+// View: one debate's page (details, roster, sign-up). Re-exports DebateList for the list page.
 import { Link } from 'react-router-dom';
 import { formatIst } from './ist';
 import type { DebateRow, MySignup, RosterEntry } from './list';

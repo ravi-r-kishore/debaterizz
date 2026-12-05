@@ -1,3 +1,4 @@
+// Design kit: filter chip (a toggle button with aria-pressed).
 import { Check } from 'lucide-react';
 import type { ReactNode } from 'react';
 

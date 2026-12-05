@@ -1,3 +1,5 @@
+// View and page: /council/settings. Adjustable values (slow mode, XP), the word filter and blocked
+// domains. The council can add words and domains; only the Operator can remove them.
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ErrorState } from '../shell/States';

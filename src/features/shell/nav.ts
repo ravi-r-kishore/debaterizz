@@ -1,3 +1,5 @@
+// Which links each role sees in the top bar, slide-out menu and phone tab bar. Showing a link is not
+// permission: the routes and the database check again.
 import { shellStrings as s } from './strings';
 
 export type ShellRole = 'visitor' | 'student' | 'parent' | 'mentor' | 'council' | 'operator';

@@ -1,3 +1,6 @@
+// Data side of the review queue's two main steps: send an item in, and decide on it. The rules
+// (nobody decides their own item, a reason for anything but approve) live in the database.
+// See docs/guide/REVIEW-STATES.md.
 import { getSupabase } from '../../lib/supabase';
 
 export type ReviewItemType = 'motion' | 'dossier' | 'resource' | 'blog_post' | 'photo' | 'recap';

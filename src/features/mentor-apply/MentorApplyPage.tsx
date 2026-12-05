@@ -1,3 +1,4 @@
+// Page: /mentor/apply.
 import { getSupabase } from '../../lib/supabase';
 import { applyMentor } from './api';
 import { MentorApply } from './MentorApply';

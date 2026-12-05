@@ -1,3 +1,4 @@
+// Design kit: the small uppercase label above a headline.
 import type { ReactNode } from 'react';
 
 /** Small uppercase label above a headline, with the red square (one of the allowed glows). */

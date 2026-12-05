@@ -1,3 +1,4 @@
+// Data side of the Operator's account tools. Every lookup is logged with its reason.
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export interface AccountHit {

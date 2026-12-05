@@ -1,3 +1,4 @@
+// Wraps the whole app (see App.tsx): shows BackSoon to everyone but staff while maintenance is on.
 import { useEffect, useState, type ReactNode } from 'react';
 import { getSupabase } from '../../lib/supabase';
 import { isMaintenanceOn } from './api';

@@ -1,3 +1,4 @@
+// View: the resource library with filters and sorting.
 import { Link } from 'react-router-dom';
 import { Card, Chip } from '../../components/ui';
 import { ReportButton } from '../reports/ReportButton';

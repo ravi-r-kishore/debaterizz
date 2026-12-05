@@ -1,3 +1,4 @@
+// View: the Operator's account tools: search with a reason, lock and unlock, and two-adult requests.
 import { useState } from 'react';
 import { Button, Card, Field } from '../../components/ui';
 import type { AccountHit, AccountPageData, PendingAction, RequestArgs } from './api';

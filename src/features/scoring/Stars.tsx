@@ -1,3 +1,4 @@
+// A 1 to 5 rating input made of radio buttons.
 import { useId } from 'react';
 
 /** A 1 to 5 choice made of radio buttons, so it works by keyboard and screen reader. */

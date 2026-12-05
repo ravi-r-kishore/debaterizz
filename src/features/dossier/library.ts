@@ -1,3 +1,4 @@
+// Data side of the dossier library: filters in the URL, paging, approved dossiers only.
 import { getSupabase } from '../../lib/supabase';
 
 export const LIBRARY_PAGE_SIZE = 12;

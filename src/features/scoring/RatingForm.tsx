@@ -1,3 +1,4 @@
+// View: audience star ratings for each speaker. No free text.
 import { useState } from 'react';
 import { Button, Card } from '../../components/ui';
 import { scoringStrings as s, type RatingSummaryRow, type ScoreResult, type Side } from './scoring';

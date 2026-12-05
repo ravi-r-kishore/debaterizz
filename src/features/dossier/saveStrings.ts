@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 export const saveStrings = {
   saving: 'Saving...',
   saved: (d: Date) => `Saved at ${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`,

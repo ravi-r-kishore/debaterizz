@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 export const requestStrings = {
   title: 'Data requests',
   intro: 'Every request from a parent about their child’s data. Check who they are first, and write down how.',
