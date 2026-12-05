@@ -66,7 +66,7 @@ Step by step:
 - **Section comments** (`review_comment_add`): the council comments on parts of a dossier. The author reads them on `/me/feedback` through `my_dossier_feedback`, without the reviewer's name.
 - **Fix typos** (`review_fix_typos`): a council member may make a very small edit, saved as a new version marked as a council edit. The author can take it back with `dossier_undo_council_edit`. Size limits stop it from rewriting the author's argument.
 - **Editing a published dossier** makes a new draft with `replaces_id` pointing at the live one. The old one stays live until the new one is approved, then steps aside (status `hidden`). If the new one is rejected, the old one is untouched (migration 31).
-- **Faculty Verified**: after approval, a mentor or council member who is not the author can call `set_faculty_verified` (migration 28). Nobody can write that column directly.
+- **Faculty Verified**: after approval, a mentor or council member who is not the author can call `set_faculty_verified` (migration 28). Nobody can write that column directly. The toggle is on the dossier page (`FacultyVerifyToggle`).
 
 ## After publishing: reports and hiding
 

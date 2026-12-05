@@ -12,16 +12,11 @@ export const dashboardStrings = {
   streak: 'Weekly streak',
   streakNone: 'Join a debate to start your streak.',
   streakWeeks: (n: number) => (n === 1 ? '1 week' : `${n} weeks`),
-  badges: 'Badges to earn',
-  badgeList: [
-    { art: 'badge-first-speech', label: 'First speech' },
-    { art: 'badge-rebuttal', label: 'Rebuttal' },
-    { art: 'badge-streak', label: 'Streak' },
-  ],
+  badges: 'Your badges',
   todo: 'Things for you to do',
   todoItems: [
     { to: '/debates', label: 'Sign up for a debate' },
-    { to: '/topics', label: 'Write a dossier' },
+    { to: '/dossiers/mine', label: 'Write a dossier' },
     { to: '/topics', label: 'Vote on a topic' },
     { to: '/me/feedback', label: 'See your feedback' },
   ],

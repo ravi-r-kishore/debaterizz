@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight, Flame, Star } from 'lucide-react';
-import { Art } from '../../components/art/Art';
 import { Card } from '../../components/ui';
+import type { BadgeRow } from '../engagement/api';
+import { BadgeList } from '../engagement/BadgeList';
+import { engagementStrings as es } from '../engagement/strings';
 import { EngagementLinks } from '../engagement/EngagementLinks';
 import { FreezeCard } from '../engagement/FreezeCard';
 import { formatIst } from '../debates/ist';
@@ -21,6 +23,8 @@ export interface DashboardProps {
   isParent?: boolean;
   // When given, students see the one-tap exam-week pause.
   onFreeze?: () => Promise<boolean>;
+  // The same list the badges page shows (T-183).
+  badges?: BadgeRow[];
 }
 
 /** Student dashboard (PRD 12): next debate, then XP and streak, then things to do. No unread-count badges. */
@@ -30,6 +34,7 @@ export function Dashboard({
   streakWeeks,
   isParent = false,
   onFreeze,
+  badges = [],
 }: DashboardProps) {
   return (
     <div className="space-y-6">
@@ -103,14 +108,11 @@ export function Dashboard({
             <p id="badges" className="text-xl font-bold">
               {s.badges}
             </p>
-            <ul className="flex flex-wrap gap-6">
-              {s.badgeList.map((b) => (
-                <li key={b.art} className="flex flex-col items-center gap-1">
-                  <Art name={b.art} className="h-16 w-16" />
-                  <span className="text-sm font-semibold">{b.label}</span>
-                </li>
-              ))}
-            </ul>
+            {badges.length === 0 ? (
+              <p className="text-muted">{es.badges.none}</p>
+            ) : (
+              <BadgeList badges={badges} headingLevel="h3" />
+            )}
           </Card>
           <Card role="region" aria-labelledby="todo" className="space-y-2">
             <h2 id="todo">{s.todo}</h2>

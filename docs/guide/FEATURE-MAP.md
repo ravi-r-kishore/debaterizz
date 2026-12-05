@@ -22,14 +22,14 @@ Every folder in `src/features/`, what it does, where it shows up, and which data
 | Folder | What it does | Routes | Database (main calls) | Migrations |
 |---|---|---|---|---|
 | `dashboard` | Student home (next debate, XP, things to do) and the mentor home | `/me` | `debates` | |
-| `topics` | Topic list and page, propose a motion, topic votes and polls | `/topics`, `/topics/:id`, `/topics/propose` | `list_topics`, `topic_points`, `cast_topic_poll`, `topic_vote_counts` | 27, 33 |
+| `topics` | Topic list and page, propose a motion, topic votes and polls | `/topics`, `/topics/:id`, `/topics/propose`, `/topics/mine` | `list_topics`, `topic_points`, `cast_topic_poll`, `topic_vote_counts` | 27, 33 |
 | `dossier` | Dossier editor (autosave, evidence, paste), library, reader, My dossiers, submit | `/dossiers`, `/dossiers/:id`, `/dossiers/mine`, `/dossiers/:id/edit` | `dossiers`, `dossier_versions`, `review_queue_position`, `set_faculty_verified` | 28 to 31 |
 | `resources` | Resource library and "share a resource" | `/resources`, `/resources/share` | `list_resources`, `resources` | 32 |
 | `blog` | Public blog list and post, write a post | `/blog`, `/blog/:id`, `/blog/write` | `list_blog_posts`, `get_blog_post` | 34 |
 | `feedback` | A student's own judge feedback (dossier comments come from `review/AuthorFeedback.tsx`, shown in My dossiers) | `/me/feedback` | `scores` | 52 |
 | `engagement` | Badges, leaderboard, streak and exam-week freeze | `/me/badges`, `/leaderboard` | `badge_gallery`, `leaderboard`, `my_streak` | 55, 56, 72 |
 | `photos` | Data side of profile photos (with parent consent). No screen uses it yet | none yet | `set_my_photo`, `get_photo_path` | 41 |
-| `reports` | The report button, and the council and operator report inboxes | `/council/reports`, `/operator/reports` | `submit_report`, `reports_inbox` | 39, 59 |
+| `reports` | The report button, and the council and operator report inboxes | `/council/reports`, `/operator/reports` | `submit_report`, `reports_inbox` (reporter name for the Operator only) | 39, 59, 76 |
 
 ## Debates
 
@@ -48,7 +48,7 @@ Every folder in `src/features/`, what it does, where it shows up, and which data
 
 | Folder | What it does | Routes | Database (main calls) | Migrations |
 |---|---|---|---|---|
-| `parent-dashboard` | Children, consent switches, XP history, export (zip), delete, weekly invite card | `/parent` | `parent_children`, `parent_export_child`, `parent_delete_child` | 58 |
+| `parent-dashboard` | Children, consent switches, XP history, export (zip), delete, weekly invite card | `/parent` | `parent_children`, `parent_export_child`, `parent_delete_child`, `weekly_invite_on` | 58, 75 |
 | `consent` | Data side of consent | used by `/parent` | `save_consent`, `revoke_consent` | 20, 36 |
 | `parent-actions` | Rename a child, reset a child's password | used by `/parent` | `set_child_display_name`, `reset-child-password` function | 21 |
 | `mentor-apply` | Adult mentor application | `/mentor/apply` | `apply_mentor` | 24 |

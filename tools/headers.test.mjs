@@ -12,7 +12,7 @@ import {
 } from './headers-lib.mjs';
 
 const GOOD_CSP =
-  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+  "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
 const GOOD_FILE = `/*
   Content-Security-Policy: ${GOOD_CSP}
   Referrer-Policy: strict-origin-when-cross-origin
@@ -36,6 +36,12 @@ describe('content security policy', () => {
     expect(checkCsp(GOOD_CSP.replace("default-src 'self'", 'default-src *')).join()).toMatch(/default-src/);
     expect(checkCsp(GOOD_CSP + '; connect-src http://example.com').join()).toMatch(/http/);
     expect(checkCsp(GOOD_CSP.replace("script-src 'self'", "script-src 'self' https://cdn.example.com")).join()).toMatch(/script-src/);
+  });
+  it('allows the Cloudflare Turnstile host for script, frame and connect, and nothing else', () => {
+    const host = 'https://challenges.cloudflare.com';
+    expect(checkCsp(GOOD_CSP)).toEqual([]);
+    expect(checkCsp(GOOD_CSP.replace(`frame-src ${host}`, 'frame-src https://evil.example.com')).join()).toMatch(/frame-src/);
+    expect(checkCsp(GOOD_CSP.replace(`script-src 'self' ${host}`, `script-src 'self' ${host}.evil.com`)).join()).toMatch(/script-src/);
   });
   it('requires object-src none', () => {
     expect(checkCsp(GOOD_CSP.replace("; object-src 'none'", '')).join()).toMatch(/object-src/);

@@ -6,6 +6,9 @@ import { getSupabase } from '../../lib/supabase';
 import { ErrorState } from '../shell/States';
 import { DossierEditor, type DossierDraft } from './DossierEditor';
 import { MyDossiersList } from './MyDossiersList';
+import { StartDossier } from './StartDossier';
+import { createDraft } from './drafts';
+import { loadMotionOptions } from './library';
 import { AuthorFeedback } from '../review/AuthorFeedback';
 import { loadMyFeedback, undoCouncilEdit } from '../review/extras';
 import { SaveNote } from './SaveNote';
@@ -29,9 +32,11 @@ export function MyDossiersPage() {
     queryFn: async () => listMyDossiers(await currentUserId()),
     retry: false,
   });
+  const motions = useQuery({ queryKey: ['dossier-motions'], queryFn: loadMotionOptions, retry: false });
+  const [starting, setStarting] = useState(false);
   if (q.isError) return <ErrorState onRetry={() => void q.refetch()} />;
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <h1>{s.myTitle}</h1>
       <MyDossiersList
         items={q.data ?? []}
@@ -43,6 +48,25 @@ export function MyDossiersPage() {
           })();
         }}
       />
+      {q.data && motions.data ? (
+        <StartDossier
+          motions={motions.data}
+          mine={q.data}
+          busy={starting}
+          onStart={(motionId) => {
+            setStarting(true);
+            void (async () => {
+              try {
+                const draft = await createDraft(motionId, await currentUserId());
+                await qc.invalidateQueries({ queryKey: ['my-dossiers'] });
+                nav(`/dossiers/${draft.id}/edit`);
+              } catch {
+                setStarting(false);
+              }
+            })();
+          }}
+        />
+      ) : null}
     </div>
   );
 }

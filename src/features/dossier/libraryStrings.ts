@@ -2,6 +2,7 @@
 // Change wording here, never inside a component.
 export const libraryStrings = {
   title: 'Dossiers',
+  mine: 'My dossiers',
   filtersLabel: 'Filter dossiers',
   motion: 'Motion',
   anyMotion: 'Any motion',

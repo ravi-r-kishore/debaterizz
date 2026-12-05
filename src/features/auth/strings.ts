@@ -16,6 +16,7 @@ export const authStrings = {
   parentHelp: 'Parents log in with the email address they signed up with.',
   adultHelp: 'Mentors and council members log in with their email address.',
   captchaNeeded: 'Please finish the check below, then try again.',
+  captchaWait: 'Please wait 15 minutes and try again.',
   usernameInvalid: 'Usernames are 3 to 20 letters, numbers or underscores.',
   passwordRequired: 'Please enter your password.',
   emailInvalid: 'Please enter a valid email address.',

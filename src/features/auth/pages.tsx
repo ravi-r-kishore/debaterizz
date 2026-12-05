@@ -8,6 +8,7 @@ import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Art } from '../../components/art/Art';
 import { Field } from './Field';
+import { TurnstileBox } from './TurnstileBox';
 import {
   adultLogin,
   requestPasswordReset,
@@ -82,6 +83,9 @@ export function LoginPage() {
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [captcha, setCaptcha] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string>();
+  const [captchaReset, setCaptchaReset] = useState(0);
+  const siteKey = (import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined) || undefined;
 
   function onTabKey(e: KeyboardEvent, i: number) {
     const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -108,7 +112,7 @@ export function LoginPage() {
     try {
       const r =
         tab === 'student'
-          ? await studentLogin(db, { username, password })
+          ? await studentLogin(db, { username, password, captchaToken })
           : await adultLogin(db, { email, password });
       if (r.ok) {
         const { role } = await loadViewer(db);
@@ -117,6 +121,9 @@ export function LoginPage() {
       }
       setFormError(r.error ?? s.loginFailed);
       setCaptcha(r.captchaRequired === true);
+      // A Turnstile token works once: drop it and ask for a fresh one.
+      setCaptchaToken(undefined);
+      setCaptchaReset((n) => n + 1);
     } catch {
       setFormError(s.loginFailed);
     } finally {
@@ -199,7 +206,20 @@ export function LoginPage() {
               error={errors.password}
               autoComplete="current-password"
             />
-            {captcha ? <p role="status">{s.captchaNeeded}</p> : null}
+            {captcha && tab === 'student' ? (
+              siteKey ? (
+                <div className="space-y-2">
+                  <p role="status">{s.captchaNeeded}</p>
+                  <TurnstileBox
+                    siteKey={siteKey}
+                    onToken={setCaptchaToken}
+                    resetKey={captchaReset}
+                  />
+                </div>
+              ) : (
+                <p role="status">{s.captchaWait}</p>
+              )
+            ) : null}
             {formError ? (
               <p role="alert" className="text-danger">
                 {formError}
