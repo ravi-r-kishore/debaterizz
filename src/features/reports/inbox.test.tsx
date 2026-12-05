@@ -93,4 +93,14 @@ describe('T-141 reports inbox', () => {
     await screen.findByText('Item r1');
     expect(document.body.textContent).not.toMatch(/@|email|ip address/i);
   });
+  it('says hours under two days, then days, and "Sent … ago" once a report is acted on', async () => {
+    expect(s.waiting(5)).toBe('Waiting 5 hours');
+    expect(s.waiting(53)).toBe('Waiting 2 days');
+    render(<ReportsInbox db={fakeDb([row('a1', 53, 'actioned'), row('o1', 3)])} canAct />);
+    await screen.findByText('Item a1');
+    expect(screen.getByText(s.sent(53))).toBeTruthy();
+    expect(s.sent(53)).toBe('Sent 2 days ago');
+    expect(screen.getByText(s.waiting(3))).toBeTruthy();
+    expect(document.body.textContent).not.toContain('Waiting 2 days');
+  });
 });

@@ -143,7 +143,7 @@ export function ReportsInbox({ db, canAct, showReporter = false }: { db?: Db; ca
               </p>
               <p className="text-lg">{r.item_text}</p>
               <p className="text-sm text-muted">
-                <span>{s.waiting(r.age_hours)}</span>
+                <span>{isOpen(r) ? s.waiting(r.age_hours) : s.sent(r.age_hours)}</span>
                 {showReporter && r.reporter_name ? ` · ${s.reportedBy(r.reporter_name)}` : ''}
                 {r.note_count > 0 ? ` · ${s.notes(r.note_count)}` : ''}
               </p>
