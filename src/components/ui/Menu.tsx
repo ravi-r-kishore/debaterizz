@@ -1,3 +1,4 @@
+// Design kit: dropdown menu built on Radix (keyboard and screen reader friendly).
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { ChevronDown } from 'lucide-react';
 

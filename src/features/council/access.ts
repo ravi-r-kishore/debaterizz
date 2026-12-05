@@ -1,3 +1,5 @@
+// Whether this council member may view or act: authenticator app done, and the four first-login steps
+// (conduct, handbook, quiz, pledge). Read from the council_access server function.
 import { getSupabase } from '../../lib/supabase';
 
 export type OnboardingStep = 'conduct' | 'handbook' | 'quiz' | 'pledge';

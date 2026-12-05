@@ -1,3 +1,4 @@
+// View: the Operator and Deputy seats, and the banner shown until a Deputy exists.
 import { useState } from 'react';
 import { Button, Card } from '../../components/ui';
 import type { SeatName, SeatRow } from './api';

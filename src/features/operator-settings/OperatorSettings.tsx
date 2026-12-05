@@ -1,3 +1,4 @@
+// View: every setting with its allowed range, and word filter and blocked domain removals.
 import { useState } from 'react';
 import { Button, Card } from '../../components/ui';
 import type { FilterRow, SettingRow } from './api';

@@ -1,3 +1,4 @@
+// Design kit: the Proposition or Opposition badge. Shape and word, not colour alone.
 import { Circle, Square } from 'lucide-react';
 import { uiStrings as s } from './strings';
 

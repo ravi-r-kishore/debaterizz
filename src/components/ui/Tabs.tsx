@@ -1,3 +1,4 @@
+// Design kit: tabs built on Radix.
 import * as RadixTabs from '@radix-ui/react-tabs';
 import type { ReactNode } from 'react';
 

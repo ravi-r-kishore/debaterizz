@@ -1,3 +1,4 @@
+// View: parents' data requests (access, correction, withdrawal, erasure) with their 30-day due dates.
 import { useState } from 'react';
 import { Button, Card, Field } from '../../components/ui';
 import type { RequestRow } from './api';

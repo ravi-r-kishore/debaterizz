@@ -39,4 +39,15 @@ describe('Dashboard', () => {
     expect(screen.getByText(/start your streak/)).toBeTruthy();
     expect(container.textContent).not.toMatch(/unread|lost your streak/i);
   });
+  it('UX review: the next debate time is in IST and labelled, like the Debates page', () => {
+    wrap(<Dashboard nextDebate={{ id: 'd1', startsAt: '2026-12-10T14:47:00Z', motion: 'THW test' }} xp={0} streakWeeks={0} />);
+    const time = document.querySelector('time')!;
+    expect(time.textContent).toMatch(/8:17\s?pm IST$/i);
+  });
+  it('UX review: parents see their children link, not XP, streak or badges', () => {
+    wrap(<Dashboard nextDebate={null} xp={0} streakWeeks={0} isParent />);
+    expect(screen.getByRole('link', { name: /children/ })).toBeTruthy();
+    expect(screen.queryByText('XP')).toBeNull();
+    expect(screen.queryByText('Badges to earn')).toBeNull();
+  });
 });

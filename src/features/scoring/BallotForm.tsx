@@ -1,3 +1,4 @@
+// View: the judge's ballot (style, content, strategy per speaker, written feedback, winning side).
 import { useState } from 'react';
 import { Button, Card } from '../../components/ui';
 import { scoringStrings as s, type Ballot, type ScoreResult, type Side } from './scoring';

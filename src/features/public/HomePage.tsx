@@ -1,3 +1,4 @@
+// Page: / for visitors. Part of the first load; every other page loads on demand.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Card } from '../../components/ui/Card';

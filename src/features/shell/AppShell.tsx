@@ -86,7 +86,11 @@ export function AppShell({
                 >
                   {s.finishSignup}
                 </Link>
-                <Button variant="secondary" onClick={account.onLogOut} className="px-4">
+                <Button
+                  variant="secondary"
+                  onClick={account.onLogOut}
+                  className="hidden px-4 sm:inline-flex"
+                >
                   {s.logOut}
                 </Button>
               </div>
@@ -104,9 +108,11 @@ export function AppShell({
                 ) : (
                   <>
                     {account?.name ? (
-                      <span className="hidden font-semibold sm:inline">{account.name}</span>
+                      <span className="hidden max-w-40 truncate font-semibold xl:inline">
+                        {account.name}
+                      </span>
                     ) : null}
-                    <span className="rounded-full bg-surface-2 px-2 py-1 text-sm">
+                    <span className="hidden whitespace-nowrap rounded-full bg-surface-2 px-2 py-1 text-sm sm:inline">
                       {s.roles[viewer]}
                     </span>
                   </>
@@ -116,7 +122,11 @@ export function AppShell({
                     {admin.label}
                   </NavLink>
                 ) : null}
-                <Button variant="secondary" onClick={account?.onLogOut} className="px-4">
+                <Button
+                  variant="secondary"
+                  onClick={account?.onLogOut}
+                  className="hidden px-4 sm:inline-flex"
+                >
                   {s.logOut}
                 </Button>
               </div>
@@ -144,6 +154,19 @@ export function AppShell({
                 {i.label}
               </NavLink>
             ))}
+            {account && (viewer !== 'visitor' || account.pendingEmail) ? (
+              // Phones: the role badge and Log out live here so Open menu is never pushed off screen.
+              <div className="mt-2 flex items-center justify-between gap-2 border-t border-border pt-3 sm:hidden">
+                <span className="min-w-0 truncate text-sm text-muted">
+                  {viewer === 'visitor'
+                    ? account.pendingEmail
+                    : [sameAsRole ? null : account.name, s.roles[viewer]].filter(Boolean).join(' · ')}
+                </span>
+                <Button variant="secondary" onClick={account.onLogOut} className="shrink-0 px-4">
+                  {s.logOut}
+                </Button>
+              </div>
+            ) : null}
           </nav>
         ) : null}
       </header>

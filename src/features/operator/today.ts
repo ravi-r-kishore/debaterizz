@@ -1,3 +1,4 @@
+// Data side of the Operator's Today screen: card counts, ages and free-plan health gauges.
 import { getSupabase } from '../../lib/supabase';
 import { operatorStrings as t } from './strings';
 

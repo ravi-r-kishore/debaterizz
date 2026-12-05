@@ -1,3 +1,4 @@
+// View: the council's form to schedule a debate.
 import { useState } from 'react';
 import { checkForm, type DebateForm } from './schedule';
 import { strings as s } from './strings';

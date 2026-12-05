@@ -1,3 +1,4 @@
+// Pages: /blog, /blog/:id and /blog/write. They load data and hand it to BlogViews.
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ErrorState } from '../shell/States';

@@ -1,3 +1,4 @@
+// Data side of mentor approvals: the council recommends, the Operator decides.
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export type PendingMentor = {

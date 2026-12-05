@@ -1,3 +1,4 @@
+// The small storage notice. We use essential storage only, so it informs and does not ask.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { noticeStrings as s } from './strings';

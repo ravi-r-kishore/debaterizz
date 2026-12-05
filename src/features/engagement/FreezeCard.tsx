@@ -1,3 +1,4 @@
+// View: the exam-week streak freeze card.
 import { useState } from 'react';
 import { Snowflake } from 'lucide-react';
 import { Button, Card } from '../../components/ui';

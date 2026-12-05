@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 export const inviteStrings = {
   title: 'Use an invite code',
   intro: 'Got a code from the DebateRizz council? Enter it here.',

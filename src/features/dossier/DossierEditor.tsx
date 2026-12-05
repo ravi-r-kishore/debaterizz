@@ -1,3 +1,4 @@
+// View: the dossier editor with its sections, evidence and helpers. Saving is handled by useAutosave.
 import { useState } from 'react';
 import { RichTextBox } from './RichTextBox';
 import { EvidenceBuilder } from './EvidenceBuilder';

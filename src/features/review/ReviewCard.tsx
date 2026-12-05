@@ -35,7 +35,7 @@ export function ReviewCard({ type, title, sentLabel, preview, isOwnItem = false,
   };
 
   const off = busy || isOwnItem;
-  const big = 'min-h-12 flex-1 rounded-full px-4 font-semibold disabled:opacity-50';
+  const big = 'min-h-12 flex-1 rounded-full px-4 font-semibold disabled:cursor-not-allowed disabled:opacity-40';
   return (
     <article aria-label={title} className="space-y-3 rounded-card border border-border bg-surface p-4 shadow-card">
       <header>
@@ -93,7 +93,7 @@ export function ReviewCard({ type, title, sentLabel, preview, isOwnItem = false,
         >
           {s.requestChanges}
         </button>
-        <button type="button" disabled={off} onClick={() => decide('reject')} className={`${big} border border-border`}>
+        <button type="button" disabled={off} onClick={() => decide('reject')} className={`${big} border border-danger text-brand-text`}>
           {s.reject}
         </button>
       </div>

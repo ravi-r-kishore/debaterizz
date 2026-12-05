@@ -1,3 +1,4 @@
+// Shows the ballot to judges and the rating form to other people on the roster.
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getSupabase } from '../../lib/supabase';
 import type { RosterEntry } from '../debates/list';

@@ -90,3 +90,8 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 
 ## From T-181 (student login captcha)
 - Put the Turnstile site key in the Cloudflare Pages build settings as `VITE_TURNSTILE_SITE_KEY`, then redeploy. Without it, a student who is asked for a check sees "Please wait 15 minutes and try again." instead of a box.
+
+## From T-184 (UX review fixes)
+- Push migrations 75 (`weekly_invite_on`, the parent weekly-invite state) and 76 (reports inbox: reporter name for the Operator only, open reports first) to dev with `supabase db push`. Until 76 is live, the council's inbox still receives the reporter name from the server (the UI hides it). Until 75 is live, the weekly invite card assumes it is on.
+- Run `npm run db:test` with Docker: the pgTAP checks for 75 and 76 were written without Docker and have not run.
+

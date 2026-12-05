@@ -1,3 +1,4 @@
+// View: the mentor's home on /me.
 import { Link } from 'react-router-dom';
 import { Card } from '../../components/ui';
 import { mentorStrings as s } from './mentorStrings';

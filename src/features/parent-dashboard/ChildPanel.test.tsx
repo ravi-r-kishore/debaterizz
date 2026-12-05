@@ -46,4 +46,37 @@ describe('T-138 parent area', () => {
     fireEvent.click(screen.getByRole('button', { name: s.deleteConfirmButton }));
     expect(onDelete).toHaveBeenCalledWith('c1', 'DELETE');
   });
+  it('UX review: a child waiting for consent shows a status and a Give consent button', () => {
+    const onGiveConsent = vi.fn();
+    render(
+      <ChildPanel
+        child={{ ...child, status: 'pending' }}
+        onToggle={() => {}}
+        onExport={() => {}}
+        onDelete={() => {}}
+        onGiveConsent={onGiveConsent}
+      />,
+    );
+    expect(screen.getByText(s.pendingTitle)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: s.giveConsent }));
+    expect(onGiveConsent).toHaveBeenCalledWith('c1');
+  });
+  it('UX review: an active child shows no consent banner', () => {
+    render(<ChildPanel child={child} onToggle={() => {}} onExport={() => {}} onDelete={() => {}} onGiveConsent={() => {}} />);
+    expect(screen.queryByText(s.pendingTitle)).toBeNull();
+    expect(screen.queryByRole('button', { name: s.giveConsent })).toBeNull();
+  });
+  it('UX review: the switch has a track that turns red when on', () => {
+    const { rerender } = render(<ConsentSwitch label="Chat" help="Help text here" checked={false} onChange={() => {}} />);
+    const track = () => document.querySelector('[data-switch-track]')!;
+    expect(track().className).not.toContain('bg-brand');
+    rerender(<ConsentSwitch label="Chat" help="Help text here" checked onChange={() => {}} />);
+    expect(track().className).toContain('bg-brand');
+  });
+  it('UX review: delete is a danger outline, not the filled primary', () => {
+    render(<ChildPanel child={child} onToggle={() => {}} onExport={() => {}} onDelete={() => {}} />);
+    const del = screen.getByRole('button', { name: s.deleteButton });
+    expect(del.className).toContain('border-danger');
+    expect(del.className).not.toContain('bg-brand');
+  });
 });

@@ -1,3 +1,4 @@
+// Page: /operator/hidden. Items the council hid, pending takedowns, and reports older than 48 hours.
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getSupabase } from '../../lib/supabase';
 import { cancelTakedown, confirmTakedown, hiddenReview, listHidden, listOver48, listTakedowns } from './api';

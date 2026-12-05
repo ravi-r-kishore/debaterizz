@@ -42,3 +42,13 @@
 - **CONFIRM**: a PRD item still waiting for an owner or lawyer decision. In code it is a **setting** with a default.
 - **H-1 to H-15 (and later)**: human steps in `HUMAN-TODO.md` that an AI tool cannot do.
 - **Keep-alive**: a weekly ping that stops the free Supabase project from pausing.
+- **Migration**: one numbered SQL file in `supabase/migrations/` that changes the database. They run in order and are never edited once merged.
+- **Policy**: one RLS rule on a table, for example "you can read your own rows".
+- **Security definer function**: a database function that runs with its owner's rights, so it can make a change the caller could not make directly. It must check the caller itself. Called from the browser with `rpc(...)`.
+- **RPC**: "remote procedure call". In this project, calling a database function from the browser: `getSupabase().rpc('name', {...})`.
+- **auth.uid()**: the id of the signed-in person, read from their login token inside the database. It cannot be faked by the browser.
+- **aal2**: "authenticator assurance level 2". The person typed a code from an authenticator app in this session. Council and operator tools need it.
+- **Anon key / service-role key**: the anon key is public and goes in the browser; RLS limits it. The service-role key skips RLS and lives only in Edge Function secrets.
+- **Realtime channel**: a live connection that pushes changes to every browser in a debate (timer, chat, poll, POI queue). Only the database sends on our channels.
+- **Review round**: one row in `review_items` each time an item is sent for review. See `docs/guide/REVIEW-STATES.md`.
+- **Seat**: the Operator or Deputy position, recorded in `staff_seats`.

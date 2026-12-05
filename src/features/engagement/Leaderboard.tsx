@@ -1,3 +1,4 @@
+// View: the leaderboard on /leaderboard. Only children whose parent turned it on appear.
 import { Chip } from '../../components/ui';
 import type { BoardRow, Scope } from './api';
 import { engagementStrings as s } from './strings';

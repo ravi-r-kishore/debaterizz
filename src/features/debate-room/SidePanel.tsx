@@ -1,3 +1,4 @@
+// View: the debate room's side panel with Chat, Links and Poll tabs.
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { roomStrings as s } from './strings';
 

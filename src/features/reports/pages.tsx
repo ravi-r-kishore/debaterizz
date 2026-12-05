@@ -8,5 +8,5 @@ export function CouncilReportsPage() {
 
 /** /operator/reports: behind the admin guard (authenticator app); the server checks the Operator role. */
 export function OperatorReportsPage() {
-  return <ReportsInbox canAct />;
+  return <ReportsInbox canAct showReporter />;
 }

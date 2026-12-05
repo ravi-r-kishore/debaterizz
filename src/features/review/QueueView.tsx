@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Markdown } from '../public/markdown';
+import { StatusChip } from '../../components/ui';
 import { ReviewCard } from './ReviewCard';
 import { ExtrasPanel, type ReviewComment } from './ExtrasPanel';
 import { ageChip, ageLabel, stepIndex, type Preview, type QueueRow } from './queue';
@@ -65,7 +66,8 @@ export function QueueView(p: QueueViewProps) {
         if (next) cur.onSelect(next.id);
       } else if (key === 'a' && idx >= 0) {
         const row = cur.rows[idx]!;
-        if (!row.isOwn && !row.claimedByOther && !cur.readOnly) void cur.onDecide(row.id, 'approve', '');
+        if (!row.isOwn && !row.claimedByOther && !cur.readOnly)
+          void cur.onDecide(row.id, 'approve', '');
       } else if (key === 'r' && idx >= 0) {
         e.preventDefault();
         document.querySelector<HTMLInputElement>('[data-reason-input]')?.focus();
@@ -81,13 +83,22 @@ export function QueueView(p: QueueViewProps) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1>{q.title}</h1>
-        <button type="button" onClick={() => setHelpOpen(true)} className="min-h-11 rounded-full border border-border px-4">
+        <button
+          type="button"
+          onClick={() => setHelpOpen(true)}
+          className="min-h-11 rounded-full border border-border px-4"
+        >
           {q.helpButton}
         </button>
       </div>
 
       {helpOpen ? (
-        <div role="dialog" aria-modal="true" aria-label={q.helpTitle} className="rounded-card border border-border bg-surface p-4 shadow-modal">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={q.helpTitle}
+          className="rounded-card border border-border bg-surface p-4 shadow-modal"
+        >
           <h2>{q.helpTitle}</h2>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
             {q.helpRows.map(([k, text]) => (
@@ -97,7 +108,12 @@ export function QueueView(p: QueueViewProps) {
               </div>
             ))}
           </dl>
-          <button type="button" ref={closeRef} onClick={() => setHelpOpen(false)} className="mt-3 min-h-11 rounded-full border border-border px-4">
+          <button
+            type="button"
+            ref={closeRef}
+            onClick={() => setHelpOpen(false)}
+            className="mt-3 min-h-11 rounded-full border border-border px-4"
+          >
             {q.helpClose}
           </button>
         </div>
@@ -108,7 +124,9 @@ export function QueueView(p: QueueViewProps) {
           <span className="block font-semibold">{q.typeLabel}</span>
           <select
             value={p.type ?? ''}
-            onChange={(e) => p.onFilter((e.target.value || null) as ReviewItemType | null, p.search)}
+            onChange={(e) =>
+              p.onFilter((e.target.value || null) as ReviewItemType | null, p.search)
+            }
             className="min-h-11 rounded-input border border-border bg-surface px-3"
           >
             <option value="">{q.allTypes}</option>
@@ -131,17 +149,6 @@ export function QueueView(p: QueueViewProps) {
         </label>
       </div>
 
-      {p.message ? (
-        <p role="status" className="rounded-input border border-border bg-surface-2 p-3">
-          {p.message}
-          {p.undoItem ? (
-            <button type="button" onClick={() => void p.onUndo(p.undoItem!)} className="ml-3 min-h-11 font-semibold underline">
-              {q.undo}
-            </button>
-          ) : null}
-        </p>
-      ) : null}
-
       <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <section aria-label={q.listLabel}>
           <p className="text-sm text-muted">{q.oldestFirst}</p>
@@ -159,12 +166,20 @@ export function QueueView(p: QueueViewProps) {
                       r.id === p.selectedId ? 'border-brand' : 'border-border'
                     } bg-surface`}
                   >
-                    <span className="block text-sm font-semibold text-muted">{rs.typeLabels[r.type]}</span>
+                    <span className="block text-sm font-semibold text-muted">
+                      {rs.typeLabels[r.type]}
+                    </span>
                     <span className="block font-semibold">{r.title}</span>
-                    <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-sm ${chipClass[ageChip(r.ageHours)]}`}>
+                    <span
+                      className={`mt-1 inline-block rounded-full px-2 py-0.5 text-sm ${chipClass[ageChip(r.ageHours)]}`}
+                    >
                       {q.ageLabelFor(ageLabel(r.ageHours))}
                     </span>
-                    {r.claimedByOther ? <span className="ml-2 text-sm">{q.claimedByOther}</span> : null}
+                    <span className="mt-1 flex flex-wrap gap-2">
+                      {r.claimedByMe ? <StatusChip status="pending" label={q.chipMine} /> : null}
+                      {r.claimedByOther ? <StatusChip status="hidden" label={q.chipOther} /> : null}
+                      {r.escalated ? <StatusChip status="changes" label={q.chipEscalated} /> : null}
+                    </span>
                   </button>
                 </li>
               ))}
@@ -180,12 +195,18 @@ export function QueueView(p: QueueViewProps) {
               {selected.claimedByMe ? (
                 <p role="note">
                   {q.claimed}{' '}
-                  <button type="button" onClick={() => p.onRelease(selected.id)} className="min-h-11 underline">
+                  <button
+                    type="button"
+                    onClick={() => p.onRelease(selected.id)}
+                    className="min-h-11 underline"
+                  >
                     {q.release}
                   </button>
                 </p>
               ) : selected.claimedByOther ? (
                 <p role="note">{q.claimedByOther}</p>
+              ) : selected.escalated ? (
+                <p role="note">{q.escalatedNote}</p>
               ) : selected.isOwn || p.readOnly ? null : (
                 <button
                   type="button"
@@ -199,7 +220,9 @@ export function QueueView(p: QueueViewProps) {
                 key={selected.id}
                 type={selected.type}
                 title={selected.title}
-                sentLabel={rs.waitingSince(q.ageLabelFor(ageLabel(selected.ageHours)).toLowerCase())}
+                sentLabel={rs.waitingSince(
+                  q.ageLabelFor(ageLabel(selected.ageHours)).toLowerCase(),
+                )}
                 isOwnItem={selected.isOwn || selected.claimedByOther || p.readOnly === true}
                 cannedReasons={q.canned}
                 preview={<PreviewBody preview={p.preview} />}
@@ -234,6 +257,24 @@ export function QueueView(p: QueueViewProps) {
           )}
         </section>
       </div>
+      {p.message ? (
+        // A toast that stays in view near the decision buttons, wherever the page is scrolled (UX review).
+        <p
+          role="status"
+          className="fixed inset-x-4 bottom-24 z-30 mx-auto flex max-w-md items-center justify-between gap-3 rounded-input border border-brand bg-surface-2 p-3 shadow-modal lg:bottom-6"
+        >
+          {p.message}
+          {p.undoItem ? (
+            <button
+              type="button"
+              onClick={() => void p.onUndo(p.undoItem!)}
+              className="min-h-11 shrink-0 font-semibold underline"
+            >
+              {q.undo}
+            </button>
+          ) : null}
+        </p>
+      ) : null}
     </div>
   );
 }

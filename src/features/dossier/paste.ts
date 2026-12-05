@@ -1,3 +1,4 @@
+// Turns pasted HTML into clean Markdown and guesses which section each part belongs to.
 import { isBlockedHost, hostOf } from './evidence';
 import { domToMd } from './richtext';
 import type { SectionKey } from './model';

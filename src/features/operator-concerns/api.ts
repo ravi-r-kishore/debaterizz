@@ -1,3 +1,4 @@
+// Data side of serious concerns and the contact sheet. Operator and Deputy only.
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export interface Escalation {

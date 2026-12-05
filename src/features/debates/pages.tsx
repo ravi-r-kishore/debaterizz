@@ -1,3 +1,4 @@
+// Pages: /debates and /debates/:id. The debate page also hosts the live room, scoring and results.
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useParams, useSearchParams } from 'react-router-dom';

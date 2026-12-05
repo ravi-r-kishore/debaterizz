@@ -1,3 +1,4 @@
+// View: a speaker's own judge feedback on /me/feedback.
 import { feedbackStrings as s } from './strings';
 
 export type FeedbackItem = {

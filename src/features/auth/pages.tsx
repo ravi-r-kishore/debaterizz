@@ -185,7 +185,7 @@ export function LoginPage() {
               </>
             ) : (
               <>
-                <p className="text-muted">{s.adultHelp}</p>
+                <p className="text-muted">{tab === 'parent' ? s.parentHelp : s.adultHelp}</p>
                 <Field
                   id="email"
                   label={s.email}
@@ -230,12 +230,15 @@ export function LoginPage() {
             </Button>
           </form>
         </div>
-        {tab === 'student' ? <p className="text-muted">{s.studentForgot}</p> : null}
-        <p>
-          <Link to="/forgot-password" className={linkClass}>
-            {s.forgot}
-          </Link>
-        </p>
+        {tab === 'student' ? (
+          <p className="text-muted">{s.studentForgot}</p>
+        ) : (
+          <p>
+            <Link to="/forgot-password" className={linkClass}>
+              {s.forgot}
+            </Link>
+          </p>
+        )}
         <p>
           <Link to="/signup" className={linkClass}>
             {s.noAccount}

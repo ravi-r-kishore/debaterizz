@@ -115,6 +115,21 @@ describe('app shell', () => {
     expect(group.textContent).toContain('Asha');
     expect(group.textContent).toContain('Operator');
   });
+  it('UX review: on phones the role chip and Log out move into the menu so Open menu fits', () => {
+    const onLogOut = vi.fn();
+    renderAt('/nope', 'operator', { name: 'Asha', onLogOut });
+    const group = screen.getByRole('group', { name: 'Your account' });
+    const headerLogOut = within(group).getByRole('button', { name: 'Log out' });
+    expect(headerLogOut.className).toMatch(/(^| )hidden( |$)/);
+    expect(headerLogOut.className).toContain('sm:inline-flex');
+    const chip = within(group).getByText('Operator');
+    expect(chip.className).toContain('hidden');
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    const menu = document.getElementById('slide-menu')!;
+    expect(menu.textContent).toContain('Asha · Operator');
+    fireEvent.click(within(menu).getByRole('button', { name: 'Log out' }));
+    expect(onLogOut).toHaveBeenCalledTimes(1);
+  });
   it('Log out calls the handler', () => {
     const onLogOut = vi.fn();
     renderAt('/nope', 'student', { name: 'Ravi', onLogOut });

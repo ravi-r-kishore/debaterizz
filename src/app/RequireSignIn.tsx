@@ -1,3 +1,5 @@
+// Route guard for every signed-in page. Waits until the session is known, then shows visitors a
+// "Log in to see this" prompt with ?next= so they come back after logging in.
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import type { ShellRole } from '../features/shell/nav';
 import { signInStrings as s } from './signInStrings';

@@ -1,3 +1,5 @@
+// Rules for evidence links: https only, no password in the link, not on a blocked domain. The
+// database checks the same rules again; this copy only gives a quick friendly message.
 import { isHttpsUrl } from './richtext';
 
 /**

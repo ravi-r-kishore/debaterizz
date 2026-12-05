@@ -19,7 +19,7 @@ function everyInputHasVisibleLabel(root: HTMLElement) {
 }
 
 describe('login page visual pass', () => {
-  for (const tab of ['Student', 'Parent', 'Mentor or council']) {
+  for (const tab of ['Parent', 'Mentor or council']) {
     it(`${tab} tab: labelled fields and a Forgot password link`, () => {
       const { container } = wrap(<LoginPage />);
       fireEvent.click(screen.getByRole('tab', { name: tab }));
@@ -28,6 +28,19 @@ describe('login page visual pass', () => {
       expect(link.getAttribute('href')).toBe('/forgot-password');
     });
   }
+
+  it('Student tab: labelled fields and no email reset link (a parent resets it)', () => {
+    const { container } = wrap(<LoginPage />);
+    everyInputHasVisibleLabel(container);
+    expect(screen.queryByRole('link', { name: s.forgot })).toBeNull();
+  });
+
+  it('the parent tab has its own help line', () => {
+    wrap(<LoginPage />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Parent' }));
+    expect(screen.getByText(s.parentHelp)).toBeTruthy();
+    expect(screen.queryByText(s.adultHelp)).toBeNull();
+  });
 
   it('the student tab says a parent resets the password', () => {
     wrap(<LoginPage />);

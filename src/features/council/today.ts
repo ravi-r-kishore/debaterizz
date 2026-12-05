@@ -1,3 +1,4 @@
+// Data side of the council Today and Decisions screens.
 import { getSupabase } from '../../lib/supabase';
 import type { ReviewItemType } from '../review/review';
 

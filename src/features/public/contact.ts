@@ -1,3 +1,4 @@
+// Data side of the public contact form. The database rate-limits it.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { publicStrings } from './strings';
 

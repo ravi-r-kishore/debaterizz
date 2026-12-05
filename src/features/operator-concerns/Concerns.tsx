@@ -1,3 +1,4 @@
+// View: serious concerns (escalations, incident records) and the emergency contact sheet.
 import { useState } from 'react';
 import { Button, Card, Field } from '../../components/ui';
 import type { Contact, Escalation, Incident } from './api';

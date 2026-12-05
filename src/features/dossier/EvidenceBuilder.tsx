@@ -1,3 +1,4 @@
+// View: the evidence list inside a dossier section.
 import { useState } from 'react';
 import {
   EVIDENCE_TYPES,

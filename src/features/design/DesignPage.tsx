@@ -1,3 +1,4 @@
+// Dev-only page showing every design token and kit part. Not included in production builds.
 import { useState } from 'react';
 import {
   Button,

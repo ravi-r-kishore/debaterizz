@@ -1,3 +1,4 @@
+// Data side of the debates list and roster: filters in the URL, paging, and the list_debates call.
 import { getSupabase } from '../../lib/supabase';
 import type { Side } from './roster';
 

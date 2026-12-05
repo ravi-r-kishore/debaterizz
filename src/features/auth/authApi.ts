@@ -1,3 +1,5 @@
+// Data side of the login and sign-up forms: field checks, student login through the child-login Edge
+// Function, and email or Google login for adults. Turns every failure into a plain message.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { authStrings as s } from './strings';
 

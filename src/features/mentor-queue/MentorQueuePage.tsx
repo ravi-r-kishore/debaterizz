@@ -1,3 +1,4 @@
+// Page: /operator/mentors.
 import { useQuery } from '@tanstack/react-query';
 import { getSupabase } from '../../lib/supabase';
 import { decideMentor, listPending, recommendMentor } from './api';

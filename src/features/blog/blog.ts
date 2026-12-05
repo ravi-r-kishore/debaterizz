@@ -1,3 +1,5 @@
+// Data and limits for the blog. Visitors read approved posts through server functions that return no
+// author; writing a post sends it to the review queue.
 import { getSupabase } from '../../lib/supabase';
 import { submitForReview } from '../review/review';
 

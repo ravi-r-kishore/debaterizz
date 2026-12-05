@@ -1,3 +1,4 @@
+// View: print and report tools under a published dossier.
 import { useState } from 'react';
 import { linksIn } from './library';
 import { libraryStrings as s } from './libraryStrings';

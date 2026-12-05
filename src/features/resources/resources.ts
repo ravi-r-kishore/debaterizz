@@ -1,3 +1,4 @@
+// Data side of the resource library: filters in the URL, paging, and sharing a resource.
 import { getSupabase } from '../../lib/supabase';
 import { submitForReview } from '../review/review';
 

@@ -1,3 +1,4 @@
+// A tiny Markdown reader for our own legal pages. Never passes HTML through.
 import type { ReactNode } from 'react';
 
 /** A stable anchor id for a heading: lower case words joined by hyphens. */

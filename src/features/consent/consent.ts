@@ -1,3 +1,5 @@
+// Data side of parent consent: the purposes, the safe default (everything optional off), and calls to
+// save_consent and revoke_consent. The full flow is in docs/guide/CONSENT-FLOW.md.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { strings } from './strings';
 

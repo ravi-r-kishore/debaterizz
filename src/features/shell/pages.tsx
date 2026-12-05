@@ -1,3 +1,4 @@
+// Simple pages: a plain app-name page, "coming soon" and "not found".
 import { EmptyState, HomeLink } from './States';
 import { shellStrings as s } from './strings';
 import { strings } from '../../app/strings';

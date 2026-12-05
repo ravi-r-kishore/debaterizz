@@ -1,3 +1,4 @@
+// The council's roster block on the debate page: loads applicants and hands them to RosterManager.
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getSupabase } from '../../lib/supabase';

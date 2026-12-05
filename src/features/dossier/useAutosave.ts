@@ -1,3 +1,5 @@
+// Hooks the autosaver (autosave.ts) to a dossier draft, so a student never loses work: it saves while
+// they type, retries when the connection comes back, and keeps a browser backup it can offer back.
 import { useEffect, useMemo, useState } from 'react';
 import { Autosaver, readBackup, type DraftPayload, type SaveStatus } from './autosave';
 import { saveDraft } from './drafts';

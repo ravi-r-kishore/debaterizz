@@ -71,4 +71,17 @@ describe('Hidden', () => {
     render(<Hidden {...actions({ hidden: [], takedowns: [], over48: [] })} />);
     expect(screen.getAllByText(s.none).length).toBe(3);
   });
+  it('UX review: a capitalised type, "1 day ago", and the title above the metadata', () => {
+    render(
+      <Hidden
+        {...actions({
+          hidden: [{ id: 4, action: 'hide', item_type: 'motion', item_text: 'THW ban homework', reason: 'rude', council_name: 'Sam', created_at: '2026-12-01', days_waiting: 1 }],
+        })}
+      />,
+    );
+    const title = screen.getByText('THW ban homework');
+    const meta = screen.getByText(/Motion · Hidden by Sam · 1 day ago/);
+    expect(title.compareDocumentPosition(meta) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/1 days/);
+  });
 });

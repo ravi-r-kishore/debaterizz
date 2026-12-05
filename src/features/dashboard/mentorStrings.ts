@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 export const mentorStrings = {
   title: 'Mentor home',
   debates: 'Debates you are on the roster for',

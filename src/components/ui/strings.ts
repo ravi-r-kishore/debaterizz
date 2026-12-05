@@ -13,5 +13,8 @@ export const uiStrings = {
     pending: 'Pending',
     approved: 'Approved',
     rejected: 'Rejected',
+    draft: 'Draft',
+    changes: 'Changes requested',
+    hidden: 'Hidden',
   },
 } as const;

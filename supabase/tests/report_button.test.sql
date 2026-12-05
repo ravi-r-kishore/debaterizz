@@ -111,6 +111,7 @@ select is((select reviewed_outcome from public.report_actions where action = 'au
 -- operator reads the inbox and notes; a student still cannot
 select tests.as_user('61');
 select ok((select count(*)::int from public.reports_inbox(null)) >= 2, 'the operator can read the inbox');
+select ok((select bool_and(reporter_name is not null) from public.reports_inbox(null)), 'UX review: the operator sees who reported');
 select tests.as_user('32');
 select throws_ok($$select * from public.reports_inbox(null)$$, '42501', null, 'a student cannot read the inbox');
 

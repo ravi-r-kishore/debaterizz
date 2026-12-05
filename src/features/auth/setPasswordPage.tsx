@@ -1,3 +1,4 @@
+// Page: /set-password, reached from an invite or password-reset email link.
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { SupabaseClient } from '@supabase/supabase-js';

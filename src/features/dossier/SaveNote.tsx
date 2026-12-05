@@ -1,3 +1,4 @@
+// View: the small "Saved" status note under the editor.
 import type { SaveStatus } from './autosave';
 import { saveStrings as t } from './saveStrings';
 

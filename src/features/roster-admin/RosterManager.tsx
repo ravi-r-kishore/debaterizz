@@ -1,3 +1,4 @@
+// View: assign applicants to speaker, moderator and judge seats.
 import { useState } from 'react';
 import type { RosterEntry } from '../debates/list';
 import type { RosterRole, Side } from '../debates/roster';

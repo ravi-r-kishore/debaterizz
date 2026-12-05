@@ -1,3 +1,4 @@
+// Loads a debate's published result for the debate page.
 import { useQuery } from '@tanstack/react-query';
 import { getSupabase } from '../../lib/supabase';
 import { ResultsView, type PublishedResult } from './ResultsView';

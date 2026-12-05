@@ -1,3 +1,4 @@
+// View: the dossier library (/dossiers) with its filters.
 import { Link } from 'react-router-dom';
 import { LIBRARY_PAGE_SIZE, type LibraryFilters, type LibraryItem } from './library';
 import { libraryStrings as s } from './libraryStrings';

@@ -1,5 +1,6 @@
 export const dashboardStrings = {
   parentLink: 'Go to your children’s page',
+  parentIntro: 'Consent, privacy switches and points history for each child are on your children’s page.',
   title: 'Your dashboard',
   nextDebate: 'Next debate',
   noDebate: 'No debate is scheduled yet. Check back soon.',

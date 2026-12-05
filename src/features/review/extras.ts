@@ -1,3 +1,4 @@
+// Data side of the review extras. See docs/guide/REVIEW-STATES.md.
 import { getSupabase } from '../../lib/supabase';
 import type { AuthorNote } from './AuthorFeedback';
 import type { ReviewComment } from './ExtrasPanel';

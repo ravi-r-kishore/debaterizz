@@ -1,3 +1,5 @@
+// Every user-visible word for this feature, kept in one place so the app can be translated later.
+// Change wording here, never inside a component.
 export const settingsStrings = {
   title: 'Settings and filter lists',
   intro: 'Every change needs a reason and is kept in a history the council can read. Values must stay inside the allowed range.',

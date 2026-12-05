@@ -13,7 +13,8 @@ export const authStrings = {
   studentHelp:
     'Students use the username and password their parent set up. If you forgot, ask your parent.',
   studentForgot: 'Forgot your password? Ask your parent. A parent resets it for you.',
-  adultHelp: 'Parents, mentors and council members log in with their email address.',
+  parentHelp: 'Parents log in with the email address they signed up with.',
+  adultHelp: 'Mentors and council members log in with their email address.',
   captchaNeeded: 'Please finish the check below, then try again.',
   captchaWait: 'Please wait 15 minutes and try again.',
   usernameInvalid: 'Usernames are 3 to 20 letters, numbers or underscores.',

@@ -1,3 +1,4 @@
+// View: points of information and the open-floor queue in the debate room.
 import type { PoiItem } from '../timer/poi';
 import { roomStrings as s } from './strings';
 
