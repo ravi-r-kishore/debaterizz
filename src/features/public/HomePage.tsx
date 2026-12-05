@@ -27,12 +27,14 @@ function RotatingWord() {
   );
 }
 
+// Doors keep their natural width and wrap to a new line as a whole, so a door never squeezes
+// into a tall narrow pill (UX review 2026-12-05). On phones they stack full width.
 const doorClass =
-  'flex min-h-12 items-center justify-center rounded-full border px-6 py-3 text-center font-semibold';
+  'flex min-h-12 items-center justify-center rounded-full border px-6 py-3 text-center font-semibold sm:flex-auto';
 
 function Doors({ label }: { label: string }) {
   return (
-    <nav aria-label={label} className="flex flex-col gap-3 pt-2 sm:flex-row">
+    <nav aria-label={label} className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
       <Link
         to="/signup?as=parent"
         className={`${doorClass} border-transparent bg-brand text-on-brand shadow-glow`}
@@ -55,8 +57,13 @@ export function PublicHomePage() {
   const hd = artFiles['hero-desktop'];
   return (
     <div className="space-y-16">
-      <header className="relative overflow-hidden rounded-panel bg-bg">
-        <picture>
+      {/* Text and art sit side by side on wider screens (art on the right), and the art sits above
+          the text on phones, so the words never lie on top of the picture. */}
+      <header
+        data-testid="hero"
+        className="overflow-hidden rounded-panel border border-border bg-bg md:grid md:grid-cols-2 md:items-stretch"
+      >
+        <picture className="block md:order-last">
           <source media="(min-width: 768px)" srcSet={hd.src} width={hd.width} height={hd.height} />
           <img
             src={hm.src}
@@ -65,10 +72,10 @@ export function PublicHomePage() {
             alt=""
             loading="eager"
             fetchPriority="high"
-            className="block w-full object-cover md:absolute md:inset-0 md:h-full md:object-[80%_center]"
+            className="block w-full object-cover md:h-full md:min-h-[24rem] md:object-[80%_center]"
           />
         </picture>
-        <div className="relative space-y-3 p-6 sm:p-10 md:max-w-[45%] md:py-16">
+        <div className="space-y-3 p-6 sm:p-10 md:self-center md:py-14">
           <Eyebrow>{s.home.eyebrow}</Eyebrow>
           <h1>{s.home.heading}</h1>
           <p className="text-lg">{s.home.sub}</p>
@@ -135,9 +142,15 @@ export function PublicHomePage() {
         </ul>
       </section>
       <Totals />
-      <section data-testid="closing-band" className="relative overflow-hidden rounded-panel bg-bg">
-        <Art name="cta-band" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="relative space-y-3 p-6 sm:p-10 md:max-w-[50%]">
+      <section
+        data-testid="closing-band"
+        className="overflow-hidden rounded-panel border border-border bg-bg md:grid md:grid-cols-2 md:items-stretch"
+      >
+        <Art
+          name="cta-band"
+          className="block aspect-[2/1] w-full object-cover md:order-last md:aspect-auto md:h-full md:object-[80%_center]"
+        />
+        <div className="space-y-3 p-6 sm:p-10 md:self-center">
           <h2>{s.home.closingTitle}</h2>
           <Doors label={s.home.closingLabel} />
         </div>

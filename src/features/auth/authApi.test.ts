@@ -81,3 +81,20 @@ describe('adultLogin', () => {
     expect(r).toEqual({ ok: false, error: expect.stringMatching(/did not work/) });
   });
 });
+
+import { loginKind, validateLogin } from './authApi';
+
+describe('one login box (Ravi, 2026-12-05)', () => {
+  it('an @ means an email account; anything else is a student username', () => {
+    expect(loginKind('parent@example.invalid')).toBe('email');
+    expect(loginKind('  Test_Junior ')).toBe('student');
+    expect(loginKind('')).toBe('student');
+  });
+  it('checks the field the way its kind needs', () => {
+    expect(validateLogin({ id: 'ab', password: 'x' }).id).toBeTruthy();
+    expect(validateLogin({ id: 'test_junior', password: 'x' })).toEqual({});
+    expect(validateLogin({ id: 'nobody@', password: 'x' }).id).toBeTruthy();
+    expect(validateLogin({ id: 'p@example.invalid', password: '' }).password).toBeTruthy();
+    expect(validateLogin({ id: 'p@example.invalid', password: 'x' })).toEqual({});
+  });
+});

@@ -82,7 +82,7 @@ The Operator or Deputy sees new families in the pending families queue (`pending
 - no family can be approved until a Deputy exists (migration 23).
 
 ### 6. The child signs in
-The child uses the Student tab on `/login`. The browser calls the `child-login` Edge Function (`src/features/auth/authApi.ts` to `supabase/functions/_shared/childLogin.ts`). It:
+The child types their username into the one "Username or email" box on `/login` (no `@`, so `loginKind` in `authApi.ts` treats it as a student). The browser calls the `child-login` Edge Function (`src/features/auth/authApi.ts` to `supabase/functions/_shared/childLogin.ts`). It:
 - counts failures **per typed username**, real or not, so an attacker cannot tell which usernames exist;
 - after 3 failures asks for a captcha (Cloudflare Turnstile); after 6, locks for 15 minutes;
 - gives the same "Wrong username or password" for an unknown user and a wrong password;

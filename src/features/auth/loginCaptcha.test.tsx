@@ -41,7 +41,7 @@ afterEach(() => {
 });
 
 function submit() {
-  fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'sample_kid' } });
+  fireEvent.change(screen.getByLabelText('Username or email'), { target: { value: 'sample_kid' } });
   fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'wrong-pass' } });
   fireEvent.click(screen.getByRole('button', { name: 'Log in' }));
 }

@@ -137,4 +137,17 @@ describe('home page (PRD 12.6)', () => {
     expect(src).not.toMatch(/https?:\/\//);
     expect(src).not.toMatch(/bg-clip-text|backdrop-blur|text-transparent/);
   });
+  it('keeps hero and closing-band text off the art, and lets the doors wrap instead of squeezing', () => {
+    renderHome();
+    for (const id of ['hero', 'closing-band']) {
+      const box = screen.getByTestId(id);
+      expect(box.className).toContain('md:grid-cols-2');
+      for (const img of box.querySelectorAll('img')) {
+        expect(img.className).not.toMatch(/(^| )(md:)?absolute( |$)/);
+      }
+    }
+    for (const nav of screen.getAllByRole('navigation')) {
+      expect(nav.className).toContain('sm:flex-wrap');
+    }
+  });
 });
