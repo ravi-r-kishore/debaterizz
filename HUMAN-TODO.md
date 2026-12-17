@@ -109,3 +109,4 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
   8. In Cloudflare Pages build variables, add `VITE_MICROSOFT_SIGNIN_ENABLED=true`, then redeploy. The button stays hidden until this is set.
   9. In Supabase, go to **Authentication > URL Configuration > Redirect URLs** and make sure `https://debaterizz.pages.dev/signup?as=parent` is allowed. Adding `https://debaterizz.pages.dev/**` covers it, and Google now returns to the same address.
   10. Test it: open `/signup?as=parent` and click Continue with Microsoft with an Outlook.com test account. You should come back to the parent form showing "Signed in as …".
+- Push migration 78 (`twelve_badges`) as well. It retires Weekly Champion, adds the 12 badges and back-fills them from existing debates, dossiers, motions, ratings and XP. Then run `npm run db:test`: `badges.test.sql` was rewritten, and `nightly_job.test.sql` and `parent_dashboard.test.sql` were updated.

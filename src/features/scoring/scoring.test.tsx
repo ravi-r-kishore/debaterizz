@@ -75,3 +75,19 @@ describe('RatingForm', () => {
     expect(screen.getAllByRole('button', { name: 'Send rating' })).toHaveLength(1);
   });
 });
+
+describe('BallotForm speech marks (badges, 2026-12-17)', () => {
+  const speakers = [{ user_id: 's1', display_name: 'Speaker One', side: 'prop' as const, position: 1 }];
+  it('saves the reply and standout ticks for a speaker', async () => {
+    const onMark = vi.fn().mockResolvedValue('ok');
+    render(<BallotForm speakers={speakers} locked={false} existing={null} onScore={vi.fn()} onPick={vi.fn()} onMark={onMark} />);
+    fireEvent.click(screen.getByLabelText(/Gave the reply speech/));
+    await waitFor(() => expect(onMark).toHaveBeenCalledWith('s1', true, false));
+    fireEvent.click(screen.getByLabelText(/Standout speech/));
+    await waitFor(() => expect(onMark).toHaveBeenLastCalledWith('s1', true, true));
+  });
+  it('locks the ticks once the result is published', () => {
+    render(<BallotForm speakers={speakers} locked existing={null} onScore={vi.fn()} onPick={vi.fn()} onMark={vi.fn()} />);
+    expect((screen.getByLabelText(/Gave the reply speech/) as HTMLInputElement).disabled).toBe(true);
+  });
+});

@@ -106,3 +106,4 @@ Claude Code adds one line per security-critical file: `path: what to check`. An 
 - `supabase/migrations/20260101000075_weekly_invite_state.sql`: `weekly_invite_on()` reads only the caller's own row and returns null for non-parents.
 - `supabase/migrations/20260101000077_open_registration.sql`: two-argument `register_parent` (no invite code). Check that it still refuses anon and non-parent roles, creates the parent as pending, stores the declaration, and cannot be called twice. Also check the Grade 5 to 12 check on `profiles.grade`.
 - `src/features/auth/pages.tsx` (sign-up split): check that the student path collects nothing from the child, and that the Microsoft (Azure) OAuth return lands on the parent form.
+- `supabase/migrations/20260101000078_twelve_badges.sql`: `speech_marks` has no direct writes; `judge_mark_speech` allows only this debate's judges, only before publishing, only for speakers. `give_badge` awards students only. The back-fill block runs once.

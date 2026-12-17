@@ -26,6 +26,10 @@ export const scoringStrings = {
   locked: 'The result is published, so your ballot is locked.',
   notEnoughRaters: 'Averages show after 3 people have rated.',
   rated: 'Thank you, your rating was sent.',
+  marksLegend: 'Badges for this speaker',
+  gaveReply: 'Gave the reply speech (Reply Ready badge)',
+  standout: "Standout speech (Mentor's Nod badge)",
+  marksHelp: 'Badges are given when the result is published.',
   results: {
     ok: 'Saved.',
     not_allowed: 'This is not available for your account.',
@@ -49,6 +53,12 @@ export async function submitScore(db: Db, debate: string, speaker: string, style
   return error ? mapError(error.code) : 'ok';
 }
 
+/** A judge's marks for one speaker. The badges follow when the result is published (migration 78). */
+export async function markSpeech(db: Db, debate: string, speaker: string, gaveReply: boolean, standout: boolean): Promise<ScoreResult> {
+  const { error } = await db.rpc('judge_mark_speech', { p_debate: debate, p_speaker: speaker, p_gave_reply: gaveReply, p_standout: standout });
+  return error ? mapError(error.code) : 'ok';
+}
+
 export async function pickWinner(db: Db, debate: string, side: Side): Promise<ScoreResult> {
   const { error } = await db.rpc('judge_pick_winner', { p_debate: debate, p_side: side });
   return error ? mapError(error.code) : 'ok';
@@ -63,6 +73,7 @@ export interface Ballot {
   locked: boolean;
   winner: Side | null;
   scores: { speaker_id: string; style: number; content: number; strategy: number; feedback: string }[];
+  marks?: { speaker_id: string; gave_reply: boolean; standout: boolean }[];
 }
 
 export interface RatingSummaryRow {

@@ -16,3 +16,5 @@ export { Tabs } from './Tabs';
 // Toast and EmptyState already live in the shell; the kit re-exports them so there is one import.
 export { EmptyState } from '../../features/shell/States';
 export { ToastProvider, useToast } from '../../features/shell/Toast';
+export { InfoTip } from './InfoTip';
+export { RolePill } from './RolePill';

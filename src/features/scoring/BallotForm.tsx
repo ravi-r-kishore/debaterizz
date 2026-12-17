@@ -1,5 +1,5 @@
 // View: the judge's ballot (style, content, strategy per speaker, written feedback, winning side).
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Button, Card } from '../../components/ui';
 import { scoringStrings as s, type Ballot, type ScoreResult, type Side } from './scoring';
 import { Rating } from './Stars';
@@ -11,9 +11,39 @@ interface Props {
   existing: Ballot | null;
   onScore: (speaker: string, style: number, content: number, strategy: number, feedback: string) => Promise<ScoreResult>;
   onPick: (side: Side) => Promise<ScoreResult>;
+  onMark?: (speaker: string, gaveReply: boolean, standout: boolean) => Promise<ScoreResult>;
 }
 
-function SpeakerBallot({ sp, existing, locked, onScore }: { sp: Speaker; existing?: Ballot['scores'][number]; locked: boolean; onScore: Props['onScore'] }) {
+type Mark = NonNullable<Ballot['marks']>[number];
+
+/** Two ticks per speaker that turn into badges when the result is published. Saved on change. */
+function SpeechMarks({ sp, existing, locked, onMark }: { sp: Speaker; existing?: Mark; locked: boolean; onMark: NonNullable<Props['onMark']> }) {
+  const [reply, setReply] = useState(existing?.gave_reply ?? false);
+  const [standout, setStandout] = useState(existing?.standout ?? false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const save = async (r: boolean, st: boolean) => {
+    setReply(r);
+    setStandout(st);
+    setMsg(s.results[await onMark(sp.user_id, r, st)]);
+  };
+  return (
+    <fieldset className="mt-2 space-y-1" disabled={locked}>
+      <legend className="text-sm font-medium">{s.marksLegend}</legend>
+      <label className="flex min-h-11 items-center gap-2">
+        <input type="checkbox" className="size-5" disabled={locked} checked={reply} onChange={(e) => void save(e.target.checked, standout)} />
+        {s.gaveReply}
+      </label>
+      <label className="flex min-h-11 items-center gap-2">
+        <input type="checkbox" className="size-5" disabled={locked} checked={standout} onChange={(e) => void save(reply, e.target.checked)} />
+        {s.standout}
+      </label>
+      <p className="text-sm text-muted">{s.marksHelp}</p>
+      {msg && <p role="status" className="text-sm">{msg}</p>}
+    </fieldset>
+  );
+}
+
+function SpeakerBallot({ sp, existing, locked, onScore, children }: { sp: Speaker; existing?: Ballot['scores'][number]; locked: boolean; onScore: Props['onScore']; children?: ReactNode }) {
   const [style, setStyle] = useState(existing?.style ?? 3);
   const [content, setContent] = useState(existing?.content ?? 3);
   const [strategy, setStrategy] = useState(existing?.strategy ?? 3);
@@ -37,11 +67,12 @@ function SpeakerBallot({ sp, existing, locked, onScore }: { sp: Speaker; existin
       <textarea id={id} className="w-full rounded-md border border-border p-2" rows={3} maxLength={2000} value={fb} onChange={(e) => setFb(e.target.value)} disabled={locked} />
       {!locked && <Button onClick={() => void save()}>{s.saveScores}</Button>}
       {msg && <p role="status" className="text-sm">{msg}</p>}
+      {children}
     </Card>
   );
 }
 
-export function BallotForm({ speakers, locked, existing, onScore, onPick }: Props) {
+export function BallotForm({ speakers, locked, existing, onScore, onPick, onMark }: Props) {
   const [winner, setWinner] = useState<Side | null>(existing?.winner ?? null);
   const [msg, setMsg] = useState<string | null>(null);
   return (
@@ -49,7 +80,11 @@ export function BallotForm({ speakers, locked, existing, onScore, onPick }: Prop
       <h2 id="ballot-h" className="text-xl font-semibold">{s.ballotTitle}</h2>
       {locked && <p role="status">{s.locked}</p>}
       {speakers.map((sp) => (
-        <SpeakerBallot key={sp.user_id} sp={sp} locked={locked} onScore={onScore} existing={existing?.scores.find((x) => x.speaker_id === sp.user_id)} />
+        <SpeakerBallot key={sp.user_id} sp={sp} locked={locked} onScore={onScore} existing={existing?.scores.find((x) => x.speaker_id === sp.user_id)}>
+          {onMark ? (
+            <SpeechMarks sp={sp} locked={locked} onMark={onMark} existing={existing?.marks?.find((x) => x.speaker_id === sp.user_id)} />
+          ) : null}
+        </SpeakerBallot>
       ))}
       <fieldset className="space-y-2" disabled={locked}>
         <legend className="font-medium">{s.winnerLegend}</legend>

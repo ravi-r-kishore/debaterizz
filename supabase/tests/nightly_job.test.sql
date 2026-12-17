@@ -46,7 +46,7 @@ delete from public.xp_events;
 select is((select count(*)::int from public.user_badges), 0, 'setup: no badges');
 
 select is((public.nightly_run(now()) ->> 'results_checked')::int, 1, 'job checks the one published result');
-select is((select count(*)::int from public.user_badges where badge_id = 'weekly-champion' and user_id = tests.u('31')), 1, 'missed Weekly Champion is awarded');
+select is((select count(*)::int from public.user_badges where badge_id = 'first-mic' and user_id = tests.u('31')), 1, 'missed First Mic is awarded');
 select ok((select count(*)::int from public.xp_events) >= 2, 'missed XP is awarded');
 select is((select weeks from public.streak_snapshots where user_id = tests.u('31')), 1, 'streak snapshot written for an active student');
 select is((select count(*)::int from public.streak_snapshots where user_id = tests.u('41')), 0, 'no snapshot for a mentor');

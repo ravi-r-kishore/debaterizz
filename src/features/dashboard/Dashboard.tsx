@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight, Flame, Star } from 'lucide-react';
-import { Card } from '../../components/ui';
+import { Card, InfoTip, RolePill } from '../../components/ui';
+import { Art } from '../../components/art/Art';
 import type { BadgeRow } from '../engagement/api';
 import { BadgeList } from '../engagement/BadgeList';
 import { engagementStrings as es } from '../engagement/strings';
@@ -41,7 +42,13 @@ export function Dashboard({
 }: DashboardProps) {
   return (
     <div className="space-y-6">
-      <h1>{s.title}</h1>
+      {isParent ? null : (
+        <Art name="dashboard-header" className="aspect-[3/1] w-full rounded-panel object-cover object-right sm:aspect-[21/7]" />
+      )}
+      <div className="flex flex-wrap items-center gap-3">
+        <h1>{s.title}</h1>
+        {isParent ? null : <RolePill>{s.role}</RolePill>}
+      </div>
       {isParent && waitingForConsent.length > 0 ? (
         <Card role="status" className="space-y-2 border-brand">
           <p className="font-semibold">{s.waitingForConsent(waitingForConsent.join(', '))}</p>
@@ -68,21 +75,30 @@ export function Dashboard({
       <Card role="region" aria-labelledby="next-debate" className="space-y-2">
         <h2 id="next-debate">{s.nextDebate}</h2>
         {nextDebate ? (
-          <div className="space-y-2">
-            <p className="text-lg font-bold">{nextDebate.motion ?? s.motionTbc}</p>
-            <p className="text-muted">
-              <time dateTime={nextDebate.startsAt}>
-                {/* Same IST time and label as the Debates pages, whatever the device's time zone (UX review). */}
-                {formatIst(nextDebate.startsAt)}
-              </time>
-            </p>
-            <Link
-              to={`/debates/${nextDebate.id}`}
-              className="inline-flex min-h-11 items-center rounded-full bg-brand px-6 font-semibold text-on-brand"
-            >
-              {s.seeDebate}
-            </Link>
-          </div>
+          // Stacked: motion, then time, then the button, each on its own line (Kashvi, 2026-12-17).
+          <dl className="flex flex-col gap-3">
+            <div>
+              <dt className="text-sm font-semibold uppercase tracking-[1px] text-ink-muted">{s.motionLabel}</dt>
+              <dd className="text-lg font-bold">{nextDebate.motion ?? s.motionTbc}</dd>
+            </div>
+            <div>
+              <dt className="text-sm font-semibold uppercase tracking-[1px] text-ink-muted">{s.whenLabel}</dt>
+              <dd>
+                <time dateTime={nextDebate.startsAt}>
+                  {/* Same IST time and label as the Debates pages, whatever the device's time zone (UX review). */}
+                  {formatIst(nextDebate.startsAt)}
+                </time>
+              </dd>
+            </div>
+            <div>
+              <Link
+                to={`/debates/${nextDebate.id}`}
+                className="inline-flex min-h-11 items-center rounded-full bg-brand px-6 font-semibold text-on-brand"
+              >
+                {s.seeDebate}
+              </Link>
+            </div>
+          </dl>
         ) : (
           <div className="space-y-2">
             <p className="text-muted">{s.noDebate}</p>
@@ -101,16 +117,18 @@ export function Dashboard({
             <h2 id="progress">{s.progress}</h2>
             <dl className="flex flex-wrap gap-8">
               <div>
-                <dt className="flex items-center gap-2 text-muted">
-                  <Star aria-hidden="true" size={20} className="text-brand" />
+                <dt className="flex items-center gap-1 text-muted">
+                  <Star aria-hidden="true" size={20} className="text-accent-gold" />
                   {s.xp}
+                  <InfoTip label={s.xpInfoLabel}>{s.xpInfo}</InfoTip>
                 </dt>
                 <dd className="text-2xl font-bold">{xp}</dd>
               </div>
               <div>
-                <dt className="flex items-center gap-2 text-muted">
-                  <Flame aria-hidden="true" size={20} className="text-brand" />
+                <dt className="flex items-center gap-1 text-muted">
+                  <Flame aria-hidden="true" size={20} className="text-brand-text" />
                   {s.streak}
+                  <InfoTip label={s.streakInfoLabel}>{s.streakInfo}</InfoTip>
                 </dt>
                 <dd>{streakWeeks > 0 ? s.streakWeeks(streakWeeks) : s.streakNone}</dd>
               </div>
@@ -119,13 +137,11 @@ export function Dashboard({
           </Card>
           {onFreeze ? <FreezeCard onFreeze={onFreeze} /> : null}
           <Card role="region" aria-labelledby="badges" className="space-y-2">
-            <p id="badges" className="text-xl font-bold">
-              {s.badges}
-            </p>
+            <h2 id="badges">{s.badges}</h2>
             {badges.length === 0 ? (
               <p className="text-muted">{es.badges.none}</p>
             ) : (
-              <BadgeList badges={badges} headingLevel="h3" />
+              <BadgeList badges={badges} layout="row" />
             )}
           </Card>
           <Card role="region" aria-labelledby="todo" className="space-y-2">

@@ -51,7 +51,7 @@ describe('api', () => {
 
 describe('BadgeGallery', () => {
   const rows = [
-    { id: 'a', name: 'Weekly Champion', description: 'Top team.', earned: true },
+    { id: 'a', name: 'First Mic', description: 'First speech.', earned: true },
     { id: 'b', name: 'Audience Favourite', description: 'Best speaker.', earned: false },
   ];
   it('shows earned and locked badges with words, not only looks', () => {

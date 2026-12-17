@@ -31,12 +31,12 @@ describe('T-136 dashboard', () => {
   });
   it('has a badges card that lists the real badges, each named in words (T-183)', () => {
     const badges = [
-      { id: 'weekly-champion', name: 'Weekly Champion', description: 'Top team.', earned: false },
-      { id: 'audience-favourite', name: 'Audience Favourite', description: 'Best speaker.', earned: true },
+      { id: 'first-mic', name: 'First Mic', description: 'First speech.', earned: false },
+      { id: 'audience-favourite', name: 'Crowd Pick', description: 'Best speaker.', earned: true },
     ];
     const { container } = wrap(<Dashboard nextDebate={null} xp={0} streakWeeks={0} badges={badges} />);
-    const region = screen.getByRole('region', { name: 'Your badges' });
-    for (const name of ['Weekly Champion', 'Audience Favourite']) expect(within(region).getByText(name)).toBeTruthy();
+    const region = screen.getByRole('region', { name: 'My badges' });
+    for (const name of ['First Mic', 'Crowd Pick']) expect(within(region).getByText(name)).toBeTruthy();
     expect(container.querySelector('ul.list-disc')).toBeNull();
   });
   it('empty state has a next action', () => {

@@ -4,7 +4,7 @@ import { getSupabase } from '../../lib/supabase';
 import type { RosterEntry } from '../debates/list';
 import { BallotForm } from './BallotForm';
 import { RatingForm } from './RatingForm';
-import { loadBallot, loadRatingSummary, pickWinner, submitRating, submitScore } from './scoring';
+import { loadBallot, loadRatingSummary, markSpeech, pickWinner, submitRating, submitScore } from './scoring';
 
 /** Ballot for judges, rating for everyone else on the roster. The server decides who may do what. */
 export function ScoringPanel({ debateId, roster, myId }: { debateId: string; roster: RosterEntry[]; myId: string | null }) {
@@ -24,6 +24,7 @@ export function ScoringPanel({ debateId, roster, myId }: { debateId: string; ros
         existing={ballot.data}
         onScore={(sp, a, b, c, fb) => submitScore(getSupabase(), debateId, sp, a, b, c, fb)}
         onPick={(side) => pickWinner(getSupabase(), debateId, side)}
+        onMark={(sp, reply, standout) => markSpeech(getSupabase(), debateId, sp, reply, standout)}
       />
     );
   }
