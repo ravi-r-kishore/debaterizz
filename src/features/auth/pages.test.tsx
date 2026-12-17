@@ -5,8 +5,8 @@ import { LoginPage, SignupPage } from './pages';
 
 afterEach(cleanup);
 
-function renderPage(el: JSX.Element) {
-  return render(<MemoryRouter>{el}</MemoryRouter>);
+function renderPage(el: JSX.Element, url = '/') {
+  return render(<MemoryRouter initialEntries={[url]}>{el}</MemoryRouter>);
 }
 
 describe('login page', () => {
@@ -40,9 +40,22 @@ describe('login page', () => {
 });
 
 describe('signup page', () => {
-  it('flags the invite code, name and declaration before sending anything', () => {
-    renderPage(<SignupPage />);
+  it('flags the name and declaration before sending anything, and asks for no invite code', () => {
+    renderPage(<SignupPage />, '/signup?as=parent');
     fireEvent.click(screen.getByRole('button', { name: 'Register' }));
-    expect(screen.getAllByRole('alert')).toHaveLength(3);
+    expect(screen.getAllByRole('alert')).toHaveLength(2);
+    expect(screen.queryByLabelText(/invite/i)).toBeNull();
+  });
+  it('asks students and parents to choose first, each with its own page', () => {
+    renderPage(<SignupPage />, '/signup');
+    const links = screen.getAllByTestId('signup-choice').map((a) => a.getAttribute('href'));
+    expect(links).toEqual(['/signup?as=student', '/signup?as=parent']);
+    expect(screen.queryByRole('button', { name: 'Register' })).toBeNull();
+  });
+  it('the student page explains that a parent sets it up, with a link for the parent', () => {
+    renderPage(<SignupPage />, '/signup?as=student');
+    expect(screen.getByRole('heading', { level: 1, name: 'Joining as a student' })).toBeTruthy();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.getByRole('link', { name: /I'm the parent/ }).getAttribute('href')).toBe('/signup?as=parent');
   });
 });

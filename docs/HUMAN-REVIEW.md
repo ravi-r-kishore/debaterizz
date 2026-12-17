@@ -104,3 +104,5 @@ Claude Code adds one line per security-critical file: `path: what to check`. An 
 - supabase/migrations/20260101000074_test_mfa_bypass.sql and src/features/admin-access/mfa.ts: check the bypass applies only to @example.invalid accounts and only when the setting is true; real admins always need aal2.
 - `supabase/migrations/20260101000076_reports_inbox_privacy.sql`: council (students) must get `reporter_name` null; only `is_operator_mfa()` sees it. Order puts open/in_review first.
 - `supabase/migrations/20260101000075_weekly_invite_state.sql`: `weekly_invite_on()` reads only the caller's own row and returns null for non-parents.
+- `supabase/migrations/20260101000077_open_registration.sql`: two-argument `register_parent` (no invite code). Check that it still refuses anon and non-parent roles, creates the parent as pending, stores the declaration, and cannot be called twice. Also check the Grade 5 to 12 check on `profiles.grade`.
+- `src/features/auth/pages.tsx` (sign-up split): check that the student path collects nothing from the child, and that the Microsoft (Azure) OAuth return lands on the parent form.

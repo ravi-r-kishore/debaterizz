@@ -32,7 +32,7 @@ describe('Google user with no profile yet (T-176)', () => {
     const group = await screen.findByRole('group', { name: 'Your account' });
     expect(within(group).getByText('g@example.test')).toBeTruthy();
     const finish = within(group).getByRole('link', { name: 'Finish sign-up' });
-    expect(finish.getAttribute('href')).toBe('/signup');
+    expect(finish.getAttribute('href')).toBe('/signup?as=parent');
     expect(within(group).getByRole('button', { name: 'Log out' })).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Log in' })).toBeNull();
   });

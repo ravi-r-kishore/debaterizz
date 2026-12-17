@@ -20,11 +20,11 @@ describe('validators', () => {
     expect(validateEmailLogin({ email: 'a@b.co', password: 'x' })).toEqual({});
     expect(validateEmailLogin({ email: 'nope', password: '' }).email).toBeDefined();
   });
-  it('signup needs ten-character code, name and declaration', () => {
-    expect(validateSignup({ code: 'ABCDEFGH12', name: 'Mira', declared: true })).toEqual({});
+  it('signup needs a name and the declaration, and no invite code', () => {
+    expect(validateSignup({ name: 'Mira', declared: true })).toEqual({});
     expect(
-      Object.keys(validateSignup({ code: 'short', name: '', declared: false })).sort(),
-    ).toEqual(['code', 'declared', 'name']);
+      Object.keys(validateSignup({ name: '', declared: false })).sort(),
+    ).toEqual(['declared', 'name']);
   });
 });
 

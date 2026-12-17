@@ -22,7 +22,7 @@ export function RequireSignIn({
   const { pathname, search } = useLocation();
   if (!ready) return <p role="status">{s.loading}</p>;
   if (viewer !== 'visitor') return <Outlet />;
-  if (pending) return <Navigate to="/signup" replace />;
+  if (pending) return <Navigate to="/signup?as=parent" replace />;
   return (
     <section className="mx-auto max-w-xl space-y-3 rounded-panel border border-border bg-surface p-6 text-center">
       <h1>{s.title}</h1>

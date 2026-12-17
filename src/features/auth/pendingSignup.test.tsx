@@ -20,28 +20,24 @@ afterEach(() => {
 const at = (el: JSX.Element, url = '/signup') =>
   render(<MemoryRouter initialEntries={[url]}>{el}</MemoryRouter>);
 
-describe('signup after a Google return (T-176)', () => {
+describe('signup after a Google or Microsoft return (T-176)', () => {
   it('says who is signed in and what is left to do', async () => {
     viewerMock.pending = 'g@example.test';
     at(<SignupPage />);
     const status = await screen.findByRole('status');
-    expect(status.textContent).toBe(
-      'Signed in with Google as g@example.test. Enter your invite code and your name to finish.',
-    );
-    expect(
-      (screen.getByRole('button', { name: 'Signed in with Google' }) as HTMLButtonElement).disabled,
-    ).toBe(true);
+    expect(status.textContent).toBe('Signed in as g@example.test. Enter your name and tick the box to finish.');
+    expect(screen.queryByRole('button', { name: 'Continue with Google' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Log out' })).toBeTruthy();
   });
   it('shows nothing extra for a plain visitor', async () => {
-    at(<SignupPage />);
+    at(<SignupPage />, '/signup?as=parent');
     expect(await screen.findByRole('button', { name: 'Continue with Google' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Log out' })).toBeNull();
   });
   it('shows a clear message when the OAuth return carries an error (query)', async () => {
     at(<SignupPage />, '/signup?error=access_denied&error_description=User+cancelled');
     const alert = await screen.findByRole('alert');
-    expect(alert.textContent).toContain('Google sign-in did not finish');
+    expect(alert.textContent).toContain('Sign-in did not finish');
     expect(alert.textContent).toContain('User cancelled');
   });
   it('shows the same message for an error in the URL hash', async () => {
@@ -55,6 +51,6 @@ describe('signup after a Google return (T-176)', () => {
     viewerMock.pending = 'g@example.test';
     at(<LoginPage />, '/login');
     expect((await screen.findByRole('status')).textContent).toContain('g@example.test');
-    expect(screen.getByRole('link', { name: 'Finish sign-up' }).getAttribute('href')).toBe('/signup');
+    expect(screen.getByRole('link', { name: 'Finish sign-up' }).getAttribute('href')).toBe('/signup?as=parent');
   });
 });

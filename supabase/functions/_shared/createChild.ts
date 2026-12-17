@@ -37,7 +37,7 @@ export function childEmail(username: string): string {
   return `${username}@${CHILD_EMAIL_DOMAIN}`;
 }
 
-/** Grades 6 to 8 are junior, 9 to 12 are senior (PRD age bands). */
+/** Grades 5 to 8 are junior, 9 to 12 are senior (Grade 5 added 2026-12-17). */
 export function bandForGrade(grade: number): 'junior' | 'senior' {
   return grade <= 8 ? 'junior' : 'senior';
 }
@@ -52,7 +52,7 @@ export function parseInput(raw: unknown): CreateChildInput | null {
   const grade = r.grade;
   if (displayName.length < 1 || displayName.length > 40) return null;
   if (school.length > 80) return null;
-  if (typeof grade !== 'number' || !Number.isInteger(grade) || grade < 6 || grade > 12) return null;
+  if (typeof grade !== 'number' || !Number.isInteger(grade) || grade < 5 || grade > 12) return null;
   if (!/^[a-z0-9_]{3,20}$/.test(username)) return null;
   if (password.length < 8 || password.length > 72) return null;
   return { displayName, grade, school, username, password };

@@ -14,7 +14,7 @@ Stored in `profiles.role` (enum `user_role`, migration 10):
 
 | Role | Who | Notes in code |
 |---|---|---|
-| `student` | A child, Grades 6 to 12 | No email. Signs in with a username through `child-login`. `profiles.band` is `junior` (6 to 8) or `senior` (9 to 12) |
+| `student` | A child, Grades 5 to 12 | No email. Signs in with a username through `child-login`. `profiles.band` is `junior` (5 to 8) or `senior` (9 to 12) |
 | `parent` | Holds the email, gives consent | Linked to each child by a row in `families` |
 | `mentor` | A vetted adult volunteer | Sees only debates they are rostered on (`is_rostered`) |
 | `council` | A student editor | Content powers only. Needs the parent's `council` consent purpose and an authenticator app |

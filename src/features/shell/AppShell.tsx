@@ -81,7 +81,7 @@ export function AppShell({
                   {account.pendingEmail}
                 </span>
                 <Link
-                  to="/signup"
+                  to="/signup?as=parent"
                   className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-brand px-3 text-sm font-semibold text-on-brand sm:px-4 sm:text-base"
                 >
                   {s.finishSignup}

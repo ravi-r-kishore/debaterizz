@@ -35,7 +35,7 @@ erDiagram
 |---|---|---|
 | `user_role` | student, parent, mentor, council, operator | `profiles.role` |
 | `profile_status` | pending, active, suspended | `profiles.status` |
-| `age_band` | junior (Grades 6 to 8), senior (9 to 12) | `profiles.band`, metrics |
+| `age_band` | junior (Grades 5 to 8), senior (9 to 12) | `profiles.band`, metrics |
 | `content_status` | draft, submitted, in_review, approved, rejected, hidden | motions, dossiers, resources, blog posts |
 | `debate_status` | scheduled, open, live, finished, cancelled | `debates.status` |
 | `debate_side` | prop, opp | rosters, polls, scores, topic points |

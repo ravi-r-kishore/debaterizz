@@ -11,16 +11,26 @@ export function emailSignupEnabled(raw: Record<string, unknown>): boolean {
   return raw.VITE_EMAIL_SIGNUP_ENABLED === 'true';
 }
 
-/** Calls the register_parent database function. The server checks the code and stores the declaration time. */
+/**
+ * "Continue with Microsoft" (Outlook, Hotmail, school Microsoft 365) shows only once a human has
+ * switched on Supabase's Azure provider and set VITE_MICROSOFT_SIGNIN_ENABLED=true (HUMAN-TODO H-16).
+ */
+export function microsoftSigninEnabled(raw: Record<string, unknown>): boolean {
+  return raw.VITE_MICROSOFT_SIGNIN_ENABLED === 'true';
+}
+
+/**
+ * Calls register_parent(name, declaration). Registration is open (2026-12-17): no invite code.
+ * The server stores the declaration time; the parent stays pending until the Operator checks the family.
+ */
 export async function registerParent(
   db: Pick<SupabaseClient, 'rpc'>,
-  input: { displayName: string; declared: boolean; code: string },
+  input: { displayName: string; declared: boolean },
 ): Promise<RegisterResult> {
   if (!input.declared) return 'declaration_required';
   const { data, error } = await db.rpc('register_parent', {
     p_display_name: input.displayName,
     p_declaration_version: strings.declarationVersion,
-    p_code: input.code,
   });
   if (error || typeof data !== 'string' || !known.has(data)) return 'error';
   return data as RegisterResult;
