@@ -11,6 +11,8 @@ export default {
         'brand-text': c('brand-text'),
         'accent-red': c('accent-red'),
         'accent-gold': c('accent-gold'),
+        'gold-soft': c('gold-soft'),
+        'gold-line': c('gold-line'),
         'on-prop': c('on-prop'),
         'on-opp': c('on-opp'),
         'on-xp': c('on-xp'),

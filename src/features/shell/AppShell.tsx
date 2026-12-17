@@ -2,7 +2,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { ErrorBoundary } from './ErrorBoundary';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { adminLink, menuItems, tabItems, topBarItems, type ShellRole } from './nav';
-import { Button } from '../../components/ui';
+import { Button, RolePill } from '../../components/ui';
 import { shellStrings as s } from './strings';
 import { ToastProvider } from './Toast';
 import { Logo } from '../../components/brand/Logo';
@@ -120,9 +120,7 @@ export function AppShell({
                         {account.name}
                       </span>
                     ) : null}
-                    <span className="hidden whitespace-nowrap rounded-full bg-surface-2 px-2 py-1 text-sm sm:inline">
-                      {s.roles[viewer]}
-                    </span>
+                    <RolePill className="hidden sm:inline-flex">{s.roles[viewer]}</RolePill>
                   </>
                 )}
                 {admin ? (

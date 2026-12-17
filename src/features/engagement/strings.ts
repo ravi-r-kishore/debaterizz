@@ -3,11 +3,17 @@
 export const engagementStrings = {
   loadError: 'We could not load this just now. Please try again in a moment.',
   badges: {
-    title: 'Your badges',
-    intro: 'Badges come from debating. Locked ones are waiting for you.',
+    title: 'My badges',
+    intro: 'Badges are milestones you unlock once. Tap a badge to see it up close and how to earn it.',
     earned: 'Earned',
     locked: 'Not yet',
     none: 'No badges to show yet. Join a debate to get started.',
+    howTitle: 'How to earn it',
+    earnedNote: 'You earned this badge. Nice work!',
+    lockedNote: 'Not unlocked yet. You can do it.',
+    open: (name: string) => `${name}, see it up close`,
+    rowLabel: 'Badges, scroll sideways for more',
+    howAll: 'How XP and badges work',
   },
   board: {
     title: 'Leaderboard',

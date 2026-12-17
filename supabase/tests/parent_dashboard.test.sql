@@ -58,7 +58,7 @@ insert into public.chat_messages (debate_id, user_id, text) values
 insert into public.dossiers (id, motion_id, body_md, status, author_id) values
   (tests.u('d1'), tests.u('a1'), 'Zed draft notes', 'draft', tests.u('21'));
 insert into public.xp_events (user_id, kind, points) values (tests.u('21'), 'speak', 20), (tests.u('21'), 'watch', 5), (tests.u('31'), 'speak', 20);
-insert into public.user_badges (user_id, badge_id) values (tests.u('21'), 'weekly-champion');
+insert into public.user_badges (user_id, badge_id) values (tests.u('21'), 'first-mic');
 insert into public.topic_votes (motion_id, user_id) values (tests.u('a1'), tests.u('21'));
 insert into public.invites (code, issued_by, used_by, used_at) values ('FAKE-CODE-1', tests.u('41'), tests.u('21'), now());
 

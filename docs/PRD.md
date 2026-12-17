@@ -288,7 +288,7 @@ Debate tips and news explainers written by the council and approved. No student 
 | Feature | Rule |
 |---|---|
 | **XP** | Points for signing up to debate, speaking, judging feedback received, watching, proposing an approved motion or dossier. Values are set by the council in a settings table. |
-| **Badges** | Gallery with earned and locked badges. Weekly Champion badge for the best-scoring team. Audience Favourite badge. Tournament Champion in Phase 3. |
+| **Badges** | Gallery with earned and locked badges. Amended 2026-12-17 (DECISIONS R9): 12 badges that need no win (see `badgeCatalog.ts`); Weekly Champion retired. Tournament Champion in Phase 3. |
 | **Weekly streak** | Counts weeks with at least one debate activity. The flame icon stays. **CONFIRM**: no loss messaging, and a one-tap "exam week" freeze, so it doesn't pressure kids. |
 | **Leaderboards** | Tabs: Global and This week (Phase 1), School (Phase 2). Rows show display name, XP and badges. No photos. **CONFIRM**: a parent can opt a child out. |
 | **Social** | No following, no followers, no private messages, no unread alerts. |

@@ -1,6 +1,6 @@
 // View: the exam-week streak freeze card.
 import { useState } from 'react';
-import { Snowflake } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { Button, Card } from '../../components/ui';
 import { engagementStrings as s } from './strings';
 
@@ -14,7 +14,7 @@ export function FreezeCard({ onFreeze }: { onFreeze: () => Promise<boolean> }) {
   return (
     <Card role="region" aria-labelledby="freeze-title" className="space-y-2">
       <h2 id="freeze-title" className="flex items-center gap-2">
-        <Snowflake aria-hidden="true" size={20} className="text-brand" />
+        <BookOpen aria-hidden="true" size={20} className="text-accent-gold" />
         {s.freeze.title}
       </h2>
       <p className="text-muted">{s.freeze.text}</p>

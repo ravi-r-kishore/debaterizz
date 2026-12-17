@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { Dashboard } from './Dashboard';
 
@@ -21,17 +21,34 @@ describe('Dashboard', () => {
     );
     const headings = screen.getAllByRole('heading').map((h) => h.textContent);
     expect(headings).toEqual([
-      'Your dashboard',
+      'Dashboard',
       'Next debate',
-      'Your progress',
-      'Things for you to do',
+      'My progress',
+      'My badges',
+      'Things you can do next',
     ]);
+    expect(screen.getByText('Student')).toBeTruthy();
     expect(screen.getByText('This house would ban homework')).toBeTruthy();
     expect(screen.getByText('120')).toBeTruthy();
     expect(screen.getByText('2 weeks')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'See details' }).getAttribute('href')).toBe(
       '/debates/d1',
     );
+  });
+  it('explains XP and the weekly streak from the (i) buttons', () => {
+    wrap(<Dashboard nextDebate={null} xp={0} streakWeeks={0} />);
+    fireEvent.click(screen.getByRole('button', { name: 'How to earn XP' }));
+    expect(screen.getByRole('tooltip').textContent).toMatch(/speak \(\+20\)/);
+    fireEvent.click(screen.getByRole('button', { name: 'How to earn XP' }));
+    fireEvent.focus(screen.getByRole('button', { name: 'How the weekly streak works' }));
+    expect(screen.getByRole('tooltip').textContent).toMatch(/every week/);
+  });
+  it('shows See all badges and Leaderboard as outlined buttons', () => {
+    wrap(<Dashboard nextDebate={null} xp={0} streakWeeks={0} />);
+    for (const name of ['See all badges', 'Leaderboard']) {
+      expect(screen.getByRole('link', { name }).className).toContain('rounded-full');
+      expect(screen.getByRole('link', { name }).className).toContain('border-border');
+    }
   });
   it('is kind when there is nothing yet, and has no unread badges', () => {
     const { container } = wrap(<Dashboard nextDebate={null} xp={0} streakWeeks={0} />);
