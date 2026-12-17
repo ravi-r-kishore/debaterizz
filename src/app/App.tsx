@@ -30,6 +30,7 @@ const AccountsPage =lazyPage(() => import('../features/operator-accounts/Account
 const DataRequestsPage =lazyPage(() => import('../features/operator-requests/DataRequestsPage'), 'DataRequestsPage');
 const BadgesPage =lazyPage(() => import('../features/engagement/pages'), 'BadgesPage');
 const LeaderboardPage = lazyPage(() => import('../features/engagement/pages'), 'LeaderboardPage');
+const AddChildPage = lazyPage(() => import('../features/add-child/AddChildPage'), 'AddChildPage');
 const ParentPage =lazyPage(() => import('../features/parent-dashboard/ParentPage'), 'ParentPage');
 const InviteCodePage = lazyPage(() => import('../features/invite-code/InviteCodePage'), 'InviteCodePage');
 const MentorQueuePage = lazyPage(() => import('../features/mentor-queue/MentorQueuePage'), 'MentorQueuePage');
@@ -150,6 +151,7 @@ export function AppRoutes({
             element={<RequireRole viewer={viewer} allow={['parent']} message={roleStrings.parent} />}
           >
             <Route path="parent" element={<ParentPage />} />
+            <Route path="parent/add-child" element={<AddChildPage />} />
           </Route>
           <Route path="invite" element={<InviteCodePage />} />
           <Route path="mentor/apply" element={<MentorApplyPage />} />

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getSupabase } from '../../lib/supabase';
 import { Card, EmptyState } from '../../components/ui';
@@ -87,7 +88,17 @@ export function ParentPage({ db, download = saveZip }: { db?: Db; download?: (zi
   if (rows === null) return <p role="status">Loading…</p>;
   return (
     <div className="mx-auto max-w-reading space-y-6">
-      <h1>{s.title}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1>{s.title}</h1>
+        <Link
+          to="/parent/add-child"
+          className={`inline-flex min-h-11 items-center rounded-full px-6 font-semibold ${
+            rows.length === 0 ? 'bg-brand text-on-brand shadow-glow' : 'border border-border hover:bg-surface-raised'
+          }`}
+        >
+          {s.addChild}
+        </Link>
+      </div>
       {note ? (
         <p role="status" className="rounded-input border border-border bg-surface-2 p-3">
           {note}

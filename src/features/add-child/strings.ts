@@ -1,0 +1,41 @@
+// Every user-visible word for the "Add your child" screen, kept in one place for translation.
+export const addChildStrings = {
+  title: 'Add your child',
+  intro:
+    'Set up your child’s login together. They log in with a username and password, never an email address. You can add up to 6 children.',
+  name: 'Your child’s first name or nickname',
+  nameHint: 'Shown to other students. A first name or nickname is enough.',
+  grade: 'Grade',
+  gradeChoose: 'Choose a grade',
+  gradeOption: (g: number) => `Grade ${g}`,
+  school: 'School (optional)',
+  schoolHint: 'Shown as "unverified". Leave it empty if you prefer.',
+  username: 'Username for logging in',
+  usernameHint: '3 to 20 letters, numbers or underscores. Avoid their full name.',
+  password: 'Password',
+  passwordHint: 'At least 8 characters. Your child will use this to log in.',
+  submit: 'Add child',
+  submitting: 'Adding…',
+  errors: {
+    name: 'Please enter a name of 1 to 40 characters.',
+    grade: 'Please choose a grade from 5 to 12.',
+    school: 'Please keep the school name under 80 characters.',
+    username: 'Usernames are 3 to 20 letters, numbers or underscores.',
+    password: 'Please use 8 to 72 characters.',
+  },
+  results: {
+    taken: 'That username is taken. Please try another.',
+    limit: 'You have reached the limit of 6 children on one account.',
+    not_parent: 'Please finish registering as a parent first.',
+    error: 'Something went wrong. Please try again.',
+  },
+  doneTitle: (name: string) => `${name} is added`,
+  doneSteps: [
+    'Give consent on your children’s page. This turns on their account.',
+    'The council checks your family. Usually within a few days.',
+    'Then your child logs in with their username and password.',
+  ],
+  giveConsent: 'Go to my children’s page',
+  addAnother: 'Add another child',
+  back: 'Back to my children',
+} as const;

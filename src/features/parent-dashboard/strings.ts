@@ -5,7 +5,8 @@ export const parentStrings = {
   pendingBody:
     'Your child cannot log in yet. Give consent to turn on their account. Chat, photo and leaderboard stay off until you turn them on below.',
   giveConsent: 'Give consent',
-  noChildren: 'No children are linked to your account yet.',
+  noChildren: 'No children are linked to your account yet. Add your child to get started.',
+  addChild: 'Add a child',
   switches: {
     photo: 'Show a profile photo after the council has checked it.',
     chat: 'Allow chat messages during debates. The council can mute or remove them.',

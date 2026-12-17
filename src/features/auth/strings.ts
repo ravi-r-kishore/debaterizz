@@ -21,6 +21,16 @@ export const authStrings = {
   signupTitle: 'Create a parent account',
   signupIntro:
     'Anyone can join. You create the family account, then add your child. Your child never needs an email address.',
+  finishTitle: 'Finish your parent account',
+  finishIntro: 'Almost there. Tell us your name and confirm you are the parent or guardian.',
+  registeredTitle: 'You’re registered ✓',
+  registeredBody: 'Next, add your child. It takes about a minute.',
+  registeredSteps: [
+    'Add your child and choose their username and password together.',
+    'Give consent for your child on your children’s page.',
+    'The council checks your family, then your child can log in.',
+  ],
+  addChildNow: 'Add your child',
   chooseTitle: 'Join DebateRizz',
   chooseIntro: 'Free debating practice for Grades 5 to 12. Who is signing up?',
   chooseStudent: "I'm a student",

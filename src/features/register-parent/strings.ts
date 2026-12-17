@@ -5,7 +5,7 @@ export const strings = {
   intro: 'A parent or guardian registers first, then adds their child. Your child never needs an email address.',
   nameLabel: 'Your name',
   // DRAFT wording only. The final declaration is legal text and waits for HUMAN-TODO H-8.
-  declarationDraftNote: 'Draft wording: not final legal text.',
+  declarationDraftNote: 'draft wording',
   declaration: 'I am an adult and the parent or guardian of the child I will add.',
   declarationVersion: 'draft-0',
   submit: 'Register',

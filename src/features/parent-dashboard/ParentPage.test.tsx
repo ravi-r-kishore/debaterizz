@@ -1,3 +1,4 @@
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ParentPage } from './ParentPage';
@@ -32,7 +33,7 @@ function fakeDb(rows: unknown[] = [row('c1', 'Fake One')]) {
 describe('T-140 parent page', () => {
   it('shows only the children the server returns, and asks for nothing else', async () => {
     const db = fakeDb([row('c1', 'Fake One'), row('c2', 'Fake Two')]);
-    render(<ParentPage db={db} download={() => {}} />);
+    render(<MemoryRouter><ParentPage db={db} download={() => {}} /></MemoryRouter>);
     await screen.findByRole('heading', { name: 'Fake One' });
     expect(screen.getByRole('heading', { name: 'Fake Two' })).toBeTruthy();
     const called = new Set(db.rpc.mock.calls.map((c) => c[0]));
@@ -40,7 +41,7 @@ describe('T-140 parent page', () => {
     expect([...called].every((n) => ['parent_children', 'parent_child_xp', 'weekly_invite_on'].includes(n as string))).toBe(true);
   });
   it('shows points history only, with no activity trail', async () => {
-    render(<ParentPage db={fakeDb()} download={() => {}} />);
+    render(<MemoryRouter><ParentPage db={fakeDb()} download={() => {}} /></MemoryRouter>);
     await screen.findByText(s.xpTitle);
     expect(screen.getByText(s.xpNote)).toBeTruthy();
     const items = screen.getAllByRole('listitem');
@@ -50,7 +51,7 @@ describe('T-140 parent page', () => {
   });
   it('a switch saves the full scope and keeps the other choices', async () => {
     const db = fakeDb();
-    render(<ParentPage db={db} download={() => {}} />);
+    render(<MemoryRouter><ParentPage db={db} download={() => {}} /></MemoryRouter>);
     fireEvent.click(await screen.findByRole('switch', { name: 'Chat' }));
     await waitFor(() => expect(db.rpc).toHaveBeenCalledWith('save_consent', expect.anything()));
     const args = db.rpc.mock.calls.find((c) => c[0] === 'save_consent')![1] as { p_scope: Record<string, boolean> };
@@ -60,14 +61,14 @@ describe('T-140 parent page', () => {
   });
   it('export builds the zip and hands it to the download', async () => {
     const download = vi.fn();
-    render(<ParentPage db={fakeDb()} download={download} />);
+    render(<MemoryRouter><ParentPage db={fakeDb()} download={download} /></MemoryRouter>);
     fireEvent.click(await screen.findByRole('button', { name: s.exportButton }));
     await waitFor(() => expect(download).toHaveBeenCalled());
     expect(download.mock.calls[0]![0]).toBeInstanceOf(Uint8Array);
   });
   it('delete only runs after the confirm step with the word DELETE', async () => {
     const db = fakeDb();
-    render(<ParentPage db={db} download={() => {}} />);
+    render(<MemoryRouter><ParentPage db={db} download={() => {}} /></MemoryRouter>);
     fireEvent.click(await screen.findByRole('button', { name: s.deleteButton }));
     expect(db.rpc.mock.calls.some((c) => c[0] === 'parent_delete_child')).toBe(false);
     fireEvent.change(screen.getByLabelText(s.deleteTypeLabel), { target: { value: 'DELETE' } });

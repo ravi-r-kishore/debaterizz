@@ -80,12 +80,15 @@ export function AppShell({
                 <span className="hidden max-w-48 truncate font-semibold sm:inline">
                   {account.pendingEmail}
                 </span>
+                {/* Not on the sign-up page itself: the form there is the way to finish. */}
+                {pathname === '/signup' ? null : (
                 <Link
                   to="/signup?as=parent"
                   className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-brand px-3 text-sm font-semibold text-on-brand sm:px-4 sm:text-base"
                 >
                   {s.finishSignup}
                 </Link>
+                )}
                 <Button
                   variant="secondary"
                   onClick={account.onLogOut}

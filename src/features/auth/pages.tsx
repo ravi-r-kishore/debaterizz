@@ -51,21 +51,27 @@ function oauthErrorFromUrl(search: string): string | null {
 }
 
 function PendingNotice({ email }: { email: string }) {
+  return <p role="status">{s.pendingStatus(email)}</p>;
+}
+
+/** After registering: one clear success card with the next step, instead of the spent form. */
+function RegisteredCard() {
   return (
-    <div className="space-y-2">
-      <p role="status">{s.pendingStatus(email)}</p>
-      <Button
-        type="button"
-        variant="secondary"
-        onClick={() =>
-          void getSupabase()
-            .auth.signOut()
-            .finally(() => window.location.assign('/'))
-        }
+    <Card role="status" className="space-y-4 p-6">
+      <h1 className="text-3xl">{s.registeredTitle}</h1>
+      <p>{s.registeredBody}</p>
+      <ol className="list-decimal space-y-1 pl-6 text-muted">
+        {s.registeredSteps.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ol>
+      <Link
+        to="/parent/add-child"
+        className="inline-flex min-h-12 items-center rounded-full bg-brand px-6 font-semibold text-on-brand shadow-glow"
       >
-        {s.logOut}
-      </Button>
-    </div>
+        {s.addChildNow}
+      </Link>
+    </Card>
   );
 }
 
@@ -355,18 +361,31 @@ function ParentSignup({ pendingEmail }: { pendingEmail?: string }) {
     setMessage(null);
     if (Object.keys(found).length) return;
     setBusy(true);
-    const result = await registerParent(getSupabase(), { displayName: name.trim(), declared });
+    const db = getSupabase();
+    const result = await registerParent(db, { displayName: name.trim(), declared });
     setBusy(false);
-    setMessage(registerStrings.results[result]);
-    setDone(result === 'ok' || result === 'already_registered');
+    const ok = result === 'ok' || result === 'already_registered';
+    setMessage(ok ? null : registerStrings.results[result]);
+    setDone(ok);
+    // The header still thinks sign-up is unfinished; a session refresh makes it load the new profile.
+    if (ok) void db.auth.refreshSession().catch(() => undefined);
+  }
+
+  if (done) {
+    return (
+      <div className="grid items-start gap-8 md:grid-cols-[3fr_2fr]">
+        <RegisteredCard />
+        <Art name="signup-parent" className="hidden h-auto w-full max-w-sm justify-self-center rounded-panel md:block" />
+      </div>
+    );
   }
 
   return (
     <div className="space-y-6">
       <div className="grid items-start gap-8 md:grid-cols-[3fr_2fr]">
         <div className="space-y-4">
-          <h1>{s.signupTitle}</h1>
-          <p className="text-muted">{s.signupIntro}</p>
+          <h1>{pendingEmail ? s.finishTitle : s.signupTitle}</h1>
+          <p className="text-muted">{pendingEmail ? s.finishIntro : s.signupIntro}</p>
           {returnError ? (
             <p role="alert" className="text-danger">
               {returnError}
@@ -397,7 +416,6 @@ function ParentSignup({ pendingEmail }: { pendingEmail?: string }) {
               autoComplete="name"
             />
             <div className="space-y-1">
-              <p className="text-muted">{registerStrings.declarationDraftNote}</p>
               <label className="flex items-start gap-2">
                 <input
                   type="checkbox"
@@ -407,7 +425,11 @@ function ParentSignup({ pendingEmail }: { pendingEmail?: string }) {
                   aria-describedby={errors.declared ? 'declared-error' : undefined}
                   onChange={(e) => setDeclared(e.target.checked)}
                 />
-                {registerStrings.declaration}
+                <span>
+                  {registerStrings.declaration}{' '}
+                  {/* Legal wording stays marked as a draft until HUMAN-TODO H-8 (CLAUDE.md rule 8). */}
+                  <span className="text-sm text-muted">({registerStrings.declarationDraftNote})</span>
+                </span>
               </label>
               {errors.declared ? (
                 <p id="declared-error" role="alert" className="text-danger">
@@ -416,11 +438,11 @@ function ParentSignup({ pendingEmail }: { pendingEmail?: string }) {
               ) : null}
             </div>
             {message ? (
-              <p role={done ? 'status' : 'alert'} className={done ? undefined : 'text-danger'}>
+              <p role="alert" className="text-danger">
                 {message}
               </p>
             ) : null}
-            <Button type="submit" loading={busy} disabled={done}>
+            <Button type="submit" loading={busy}>
               {busy ? s.registering : registerStrings.submit}
             </Button>
           </form>
