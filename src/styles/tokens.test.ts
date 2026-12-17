@@ -66,7 +66,7 @@ describe('shape, type and focus rules', () => {
     expect(base).toMatch(/:focus-visible\s*\{[^}]*outline: 2px solid var\(--focus-ring\)[^}]*outline-offset: 2px/);
   });
   it('the one glow recipe exists as a token', () => {
-    expect(css).toMatch(/--glow:\s*0 0 28px color-mix\(in srgb, var\(--brand\) 45%, transparent\)/);
+    expect(css).toMatch(/--glow:\s*0 0 16px color-mix\(in srgb, var\(--brand\) 25%, transparent\)/);
   });
   it('Inter is the only text family, weights 400 to 700 only', () => {
     const fonts = readFileSync('src/styles/fonts.css', 'utf8');

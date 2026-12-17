@@ -12,6 +12,14 @@ export interface NavItem {
 /** Links for the top bar and slide-out menu. Debates and Topics need an account, so visitors do not see them. */
 export function menuItems(role: ShellRole): NavItem[] {
   const items: NavItem[] = [{ to: '/', label: s.nav.home }];
+  // Visitors get more than one tab (Kashvi, 2026-12-17): the public pages that explain the portal.
+  if (role === 'visitor') {
+    items.push(
+      { to: '/about', label: s.nav.about },
+      { to: '/how-it-works', label: s.nav.howItWorks },
+      { to: '/badges-and-xp', label: s.nav.badgesXp },
+    );
+  }
   if (role !== 'visitor') {
     items.push({ to: '/debates', label: s.nav.debates }, { to: '/topics', label: s.nav.topics });
     items.push({ to: '/dossiers', label: s.nav.dossiers });

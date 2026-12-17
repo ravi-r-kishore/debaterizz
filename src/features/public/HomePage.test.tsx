@@ -50,27 +50,25 @@ describe('home page (PRD 12.6)', () => {
     expect(screen.getByText(s.home.sub)).toBeTruthy();
   });
 
-  it('has three doors that go to the right routes', () => {
+  it('has two doors: create an account and log in', () => {
     renderHome();
     const doors = within(screen.getByRole('navigation', { name: s.home.doorsLabel }));
-    expect(
-      doors.getByRole('link', { name: new RegExp(s.home.doorParent) }).getAttribute('href'),
-    ).toBe('/signup?as=parent');
-    expect(
-      doors.getByRole('link', { name: new RegExp(s.home.doorInvite) }).getAttribute('href'),
-    ).toBe('/signup?as=invite');
-    expect(
-      doors.getByRole('link', { name: new RegExp(s.home.doorLogin) }).getAttribute('href'),
-    ).toBe('/login');
-    expect(doors.getAllByRole('link')).toHaveLength(3);
+    expect(doors.getByRole('link', { name: s.home.doorJoin }).getAttribute('href')).toBe('/signup');
+    expect(doors.getByRole('link', { name: s.home.doorLogin }).getAttribute('href')).toBe('/login');
+    expect(doors.getAllByRole('link')).toHaveLength(2);
   });
 
   it('shows how it works in 3 cards and who it is for', () => {
     renderHome();
     expect(screen.getAllByTestId('how-card')).toHaveLength(3);
     expect(screen.getByRole('heading', { name: s.home.forTitle })).toBeTruthy();
-    expect(screen.getByText(s.home.forStudents.title)).toBeTruthy();
-    expect(screen.getByText(s.home.forMentors.title)).toBeTruthy();
+    for (const c of s.home.forCards) expect(screen.getByText(c.title)).toBeTruthy();
+    expect(screen.getByText(/want to practise debating/)).toBeTruthy();
+  });
+
+  it('has no upcoming-debates block for visitors (details need a login anyway)', () => {
+    renderHome();
+    expect(screen.queryByText(/Upcoming debates/i)).toBeNull();
   });
 
   it('keeps the rotating word on the first word under reduced motion', () => {
@@ -109,26 +107,36 @@ describe('home page (PRD 12.6)', () => {
     }
     const eager = imgs.filter((i) => i.getAttribute('loading') !== 'lazy');
     expect(eager.length).toBeGreaterThan(0);
-    for (const img of eager) expect(img.getAttribute('src')).toMatch(/hero-/);
+    for (const img of eager) expect(img.getAttribute('src')).toMatch(/home-hero/);
     expect(imgs.filter((i) => i.getAttribute('src')?.includes('step-'))).toHaveLength(3);
   });
 
-  it('shows the eyebrow, the safety strip and the XP badges', () => {
+  it('shows the eyebrow, safety as cards, and XP and badges explained apart', () => {
     renderHome();
     expect(screen.getByText(s.home.eyebrow)).toBeTruthy();
+    expect(s.home.eyebrow).toMatch(/Grades 5 to 12/);
     expect(screen.getByRole('heading', { name: s.home.safetyTitle })).toBeTruthy();
+    expect(screen.getAllByTestId('safety-card')).toHaveLength(4);
     expect(screen.getByRole('heading', { name: s.home.xpTitle })).toBeTruthy();
-    expect(screen.getAllByTestId('badge-card')).toHaveLength(3);
+    expect(screen.getByRole('heading', { name: s.home.xpPoints })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: s.home.badgesAre })).toBeTruthy();
+    expect(screen.getAllByTestId('badge-card').length).toBeGreaterThanOrEqual(6);
+    expect(screen.getByRole('link', { name: s.home.xpLink }).getAttribute('href')).toBe('/badges-and-xp');
   });
 
-  it('repeats the three doors in the closing band without new routes', () => {
+  it('puts the totals right after the hero and the come-and band after that', async () => {
+    const { container } = renderHome();
+    await screen.findByText('42');
+    const order = Array.from(container.firstElementChild!.children).map(
+      (el) => el.getAttribute('data-testid') ?? el.getAttribute('aria-label'),
+    );
+    expect(order.slice(0, 3)).toEqual(['hero', s.home.totalsLabel, 'come-band']);
+  });
+
+  it('repeats the two doors in the closing band without new routes', () => {
     renderHome();
     const band = within(screen.getByTestId('closing-band'));
-    expect(band.getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual([
-      '/signup?as=parent',
-      '/signup?as=invite',
-      '/login',
-    ]);
+    expect(band.getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/signup', '/login']);
   });
 
   it('makes no external request and uses no gradient text', () => {
@@ -139,7 +147,7 @@ describe('home page (PRD 12.6)', () => {
   });
   it('keeps hero and closing-band text off the art, and lets the doors wrap instead of squeezing', () => {
     renderHome();
-    for (const id of ['hero', 'closing-band']) {
+    for (const id of ['hero']) {
       const box = screen.getByTestId(id);
       expect(box.className).toContain('md:grid-cols-2');
       for (const img of box.querySelectorAll('img')) {

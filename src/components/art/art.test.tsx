@@ -28,7 +28,7 @@ function imageSize(path: string): [number, number] {
 
 describe('image map', () => {
   it('maps every file in the inventory', () => {
-    expect(artNames.length).toBe(17);
+    expect(artNames.length).toBe(37);
   });
   it.each(artNames)('%s exists, has the stated size and is within its byte limit', (name) => {
     const a = artFiles[name];
@@ -55,9 +55,9 @@ describe('Art', () => {
   it('only a priority image is eager, with high fetch priority', () => {
     const { container } = render(
       <>
-        <Art name="hero-desktop" priority />
+        <Art name="home-hero" priority />
         <Art name="motion-zoos" />
-        <Art name="cta-band" />
+        <Art name="home-closing" />
       </>,
     );
     const imgs = [...container.querySelectorAll('img')];
@@ -89,7 +89,7 @@ describe('motionCover', () => {
   ])('%s gets %s', (category, cover) => expect(motionCover(category)).toBe(cover));
   it.each([null, undefined, '', 'Sport', 'zzz'])('unknown category %s gets the default cover', (c) => {
     expect(motionCover(c)).toBe(DEFAULT_COVER);
-    expect(DEFAULT_COVER).toBe('hero-desktop');
+    expect(DEFAULT_COVER).toBe('home-hero');
   });
 });
 
@@ -97,7 +97,7 @@ describe('CoverBanner', () => {
   it('keeps the whole picture on wider screens and crops only a little on phones', () => {
     const { container } = render(<CoverBanner category="Economics & Business" />);
     const img = container.querySelector('img')!;
-    expect(img.getAttribute('src')).toBe('/images/hero-desktop.webp');
+    expect(img.getAttribute('src')).toBe('/images/home-hero.webp');
     expect(img.className).toContain('aspect-[2/1]');
     expect(img.className).toContain('md:object-contain');
     expect(img.className).not.toMatch(/(^| )h-(24|32)( |$)/);

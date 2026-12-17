@@ -17,6 +17,7 @@ const DashboardPage = lazyPage(
   () => import('../features/dashboard/DashboardPage'),
   'DashboardPage',
 );
+const BadgesXpPage = lazyPage(() => import('../features/engagement/BadgesXpPage'), 'BadgesXpPage');
 const ConcernsPage = lazyPage(() => import('../features/operator-concerns/ConcernsPage'), 'ConcernsPage');
 const HiddenPage = lazyPage(() => import('../features/operator-hidden/HiddenPage'), 'HiddenPage');
 const OperatorSettingsPage = lazyPage(
@@ -131,6 +132,7 @@ export function AppRoutes({
           <Route index element={<PublicHomePage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="how-it-works" element={<HowItWorksPage />} />
+          <Route path="badges-and-xp" element={<BadgesXpPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="help" element={<HelpPage />} />
           <Route path="terms" element={<TermsPage />} />

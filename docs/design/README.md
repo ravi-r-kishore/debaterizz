@@ -11,14 +11,14 @@ Design source (private, owner only):
 
 | Topic | Decision |
 |---|---|
-| Audience | Teens 13 to 17, Gen Alpha. The app still serves Grades 6 to 12. |
+| Audience | Teens 13 to 17, Gen Alpha. The app serves Grades 5 to 12 (widened 2026-12-17). |
 | Look | Follow neon.com: pure black page, one big light-bar motif, pill buttons, small uppercase eyebrow above headlines, muted grey body text. |
 | Theme | **Dark only.** No light theme and no theme toggle. Remove the toggle and the light token set. |
 | Colours | Neon red and neon gold only. No blue, no green, no purple. |
 | Sides | Proposition = gold, Opposition = red. Each also carries its word and its shape (square for Prop, circle for Opp). The old Prop blue, Opp orange and XP amber are gone. |
 | XP, success | Gold. Danger and Opposition: red. |
 | Glow | Soft glow only, as in the Screens canvas. Do not make it stronger. |
-| Art | Stylised glossy 3D-toy renders on near-black, rim-lit in red and gold, with a vertical light-bar equaliser motif. Made by Kashvi with Nano Banana 2. No people, no faces, no text in images. |
+| Art | Stylised glossy 3D-toy renders on near-black, rim-lit in red and gold. Made with Nano Banana from the prompts in the 2026-12-17 redesign; one picture per page so pages do not repeat. Since 2026-12-17 the art may show stylised teen and adult characters (no real people). No text in images. |
 | Relaxed from the old PRD | Glow, gradient backgrounds and illustrative images are allowed. No stock photos, still. Alt text for decorative art is `alt=""`. A dark overlay behind text on images is not required. |
 | Kept from the old PRD | Solid cards, 3 surface steps, one sans font family for text, breakpoints 640, 768, 1024, 1280, cap on type size, no text under 12 px, no gradient text. |
 
@@ -45,16 +45,18 @@ Authority for names and use notes is `tokens.json`. Contrast was measured (WCAG 
 Type: Inter for everything (weights 400, 500, 600, 700). Eyebrows use JetBrains Mono 500 uppercase with 1 px tracking, **if** it fits the font budget (self-host, Latin subset, under 25 KB); otherwise Inter uppercase with the same tracking. Scale: display 56/58 (500, -2.2 px), 40/44, h1 32/38, h2 24/30 (600), stat 32/34 (700), body 16/24, label 15/20 (600), caption 13/18. Hero headline 60/62 on desktop, 38/40 on phones.
 Spacing 4, 8, 12, 16, 24, 32, 48, 64. Radii 8, 14, 22, pill.
 
-Glow recipe (one only): `box-shadow: 0 0 28px color-mix(in srgb, var(--brand) 45%, transparent)` on the primary button, plus a 10 px red glow on the live dot and the eyebrow square.
+Glow recipe (softened 2026-12-17 after Kashvi's review said the neon "hurts my eyes"): `box-shadow: 0 0 16px color-mix(in srgb, var(--brand) 25%, transparent)` on the primary button, a 6 px red glow at 70% on the live dot and the eyebrow square, and `--glow-text` (24 px, 40%) only on the big rotating word in the home "Come and..." band. Keep red fills to one primary action per screen; secondary actions are black with a grey outline and white text.
 
 ## 3. Image inventory
 
-All files are in `docs/design/assets/`. Copy to `public/images/` in the rebuild. WebP, each under 150 KB, with explicit `width` and `height` on every `<img>`.
+The first set is in `docs/design/assets/`; the 2026-12-17 art lives only in `public/images/` (sources: the project's redesign-images folder). WebP, each under 150 KB, with explicit `width` and `height` on every `<img>`.
 
 | File | Size px | Used on |
 |---|---|---|
-| `hero-desktop.webp` | 2000 x 849 | Home hero, from 768 px up. `object-fit: cover`, `object-position: 80% center`. Headline sits on the left 40%. |
-| `hero-mobile.webp` | 1000 x 747 | Home hero on phones (banner that fades into the headline). Also the Login art panel. |
+| `home-hero.webp` | 1600 x 900 | Home hero from 768 px up (spotlit gold mic, `object-position: 68% center`). Also the default motion cover. |
+| `home-hero-mobile.webp` | 1000 x 750 | Home hero on phones (the same mic, cropped 4:3). |
+| `hero-mobile.webp` | 1000 x 747 | Old hero. Kept only until the new login art lands. |
+| `come-band.webp` | 2000 x 857 | Background of the home "Come and..." band (three debaters on the right, 60% opacity). |
 | `motion-social-media.webp` | 760 x 510 | Motion cover for "social media". Also the header image on the debate room and topic pages for that motion. |
 | `motion-homework.webp` | 760 x 510 | Motion cover, homework. |
 | `motion-zoos.webp` | 760 x 510 | Motion cover, zoos. |
@@ -62,8 +64,14 @@ All files are in `docs/design/assets/`. Copy to `public/images/` in the rebuild.
 | `motion-exams.webp` | 760 x 510 | Motion cover, exams. |
 | `motion-ai-school.webp` | 760 x 510 | Motion cover, AI in schoolwork. |
 | `step-pick.webp`, `step-prep.webp`, `step-level.webp` | 512 x 512 | Home "How it works", steps 01 to 03. |
-| `badge-first-speech.webp`, `badge-rebuttal.webp`, `badge-streak.webp` | 512 x 512 | XP section on Home and the Dashboard badge card. |
-| `cta-band.webp` | 1600 x 679 | Home closing card, "Ready to pick a side?". |
+| `who-student.webp`, `who-parent.webp`, `who-mentor.webp` | 512 x 512 | Home "Who it is for" cards. |
+| `safe-shield.webp` | 512 x 512 | Home "Safe by design" heading. |
+| `home-closing.webp` | 800 x 800 | Home closing card, beside the text. |
+| `signup-student.webp`, `signup-parent.webp` | 800 x 1000 | Sign-up: student path and parent path. |
+| `login-desk.webp` | 800 x 1000 | Login art panel. |
+| `dashboard-header.webp` | 2000 x 857 | Dashboard header strip. |
+| `empty-folder.webp` | 512 x 512 | Empty states (mic mascot in a folder). |
+| `badge-<id>.webp` (12) | 384 x 384 | One per badge in `src/features/engagement/badgeCatalog.ts`. Shown in a circle; locked badges use a CSS greyscale filter, not separate art. |
 | `share.webp` | 1600 x 893 | Spare 16:9 art. |
 | `share-og.jpg` | 1200 x 630 | `og:image` and `twitter:image`. JPEG on purpose, because link previews in chat apps often skip WebP. Keep under 300 KB. |
 
@@ -72,7 +80,7 @@ Rules:
 - Decorative art uses `alt=""`. Debate cards keep the motion title as the link text.
 - Hero image: `fetchpriority="high"`, not lazy. All other images `loading="lazy"` and `decoding="async"`.
 - Motion covers show at 16:10 on cards (`object-fit: cover`, `object-position: center 45%`) and 3:2 on page headers.
-- Real user-submitted motions will not have their own art. Use the closest of the six covers by category, and `hero-mobile.webp` cropped as the default. Keep the choice in a small map, not in the database, for now (see section 6).
+- Real user-submitted motions will not have their own art. Use the closest of the six covers by category, and `home-hero.webp` as the default. Keep the choice in a small map, not in the database, for now (see section 6).
 
 ## 4. Screens (Claude Design canvas)
 

@@ -95,12 +95,20 @@ export function AppShell({
                 </Button>
               </div>
             ) : viewer === 'visitor' ? (
-              <Link
-                to="/login"
-                className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-brand px-3 text-sm font-semibold sm:px-4 sm:text-base text-on-brand"
-              >
-                {s.logIn}
-              </Link>
+              <div className="flex items-center gap-2">
+                <Link
+                  to="/login"
+                  className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-border px-3 text-sm font-semibold hover:bg-surface-raised sm:px-4 sm:text-base"
+                >
+                  {s.logIn}
+                </Link>
+                <Link
+                  to="/signup"
+                  className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-brand px-4 font-semibold text-on-brand sm:inline-flex"
+                >
+                  {s.join}
+                </Link>
+              </div>
             ) : (
               <div aria-label={s.accountLabel} role="group" className="flex items-center gap-2">
                 {sameAsRole ? (

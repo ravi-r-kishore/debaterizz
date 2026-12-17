@@ -7,6 +7,7 @@ export const shellStrings = {
   openMenu: 'Open menu',
   closeMenu: 'Close menu',
   logIn: 'Log in',
+  join: 'Join',
   footerLabel: 'Footer',
   loadingPage: 'Loading the page…',
   footerNote: 'A free, student-run debating portal.',
@@ -37,6 +38,9 @@ export const shellStrings = {
   comingSoonBody: 'This part of DebateRizz is still being built.',
   nav: {
     home: 'Home',
+    about: 'About',
+    howItWorks: 'How it works',
+    badgesXp: 'Badges and XP',
     debates: 'Debates',
     topics: 'Topics',
     dossiers: 'Dossiers',
