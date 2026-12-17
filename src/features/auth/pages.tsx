@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { loadViewer, postLoginPath } from '../session/viewer';
 import { getSupabase } from '../../lib/supabase';
-import { registerParent, emailSignupEnabled } from '../register-parent/registerParent';
+import { registerParent, emailSignupEnabled, microsoftSigninEnabled } from '../register-parent/registerParent';
 import { strings as registerStrings } from '../register-parent/strings';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
@@ -122,7 +122,7 @@ export function LoginPage() {
         {pendingEmail ? (
           <div className="space-y-2">
             <p role="status">{s.pendingStatus(pendingEmail)}</p>
-            <Link to="/signup" className={linkClass}>
+            <Link to="/signup?as=parent" className={linkClass}>
               {s.finishSignup}
             </Link>
           </div>
@@ -165,19 +165,24 @@ export function LoginPage() {
             {busy ? s.submitting : s.submit}
           </Button>
         </form>
-        <p>
-          <Link to="/forgot-password" className={linkClass}>
-            {s.forgot}
-          </Link>
-        </p>
-        <p className="text-sm text-muted">{s.studentForgot}</p>
-        <p>
-          <Link to="/signup" className={linkClass}>
-            {s.noAccount}
-          </Link>
-        </p>
+        {/* "New here?" sits above the password help, as a real button (Kashvi, 2026-12-17). */}
+        <Link
+          to="/signup"
+          className="inline-flex min-h-11 items-center rounded-full border border-border px-6 font-semibold hover:bg-surface-raised"
+        >
+          {s.noAccount}
+        </Link>
+        <div className="space-y-1 border-t border-line pt-4">
+          <p className="font-semibold">{s.forgotGroup}</p>
+          <p>
+            <Link to="/forgot-password" className={linkClass}>
+              {s.forgot}
+            </Link>
+          </p>
+          <p className="text-sm text-muted">{s.studentForgot}</p>
+        </div>
       </div>
-      <Art name="hero-mobile" className="hidden h-auto w-full rounded-panel md:block" />
+      <Art name="login-desk" className="hidden h-auto w-full max-w-md justify-self-center rounded-panel md:block" />
     </div>
   );
 }
@@ -228,115 +233,208 @@ export function ForgotPasswordPage() {
   );
 }
 
+/** /signup: choose student or parent first, so each gets its own page (Kashvi, 2026-12-17). */
 export function SignupPage() {
-  const [code, setCode] = useState('');
+  const [params] = useSearchParams();
+  const pendingEmail = usePendingEmail();
+  const { search } = useLocation();
+  const as = params.get('as');
+  // Someone back from Google or Microsoft who has not registered yet is always on the parent form.
+  if (pendingEmail || as === 'parent' || oauthErrorFromUrl(search)) {
+    return <ParentSignup pendingEmail={pendingEmail} />;
+  }
+  if (as === 'student') return <StudentSignup />;
+  return <ChooseSignup />;
+}
+
+const choiceClass =
+  'flex h-full flex-col gap-3 rounded-panel border border-border bg-surface p-4 text-text hover:bg-surface-raised';
+
+function ChooseSignup() {
+  return (
+    <div className="space-y-6">
+      <div className="space-y-2">
+        <h1>{s.chooseTitle}</h1>
+        <p className="text-muted">{s.chooseIntro}</p>
+      </div>
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {[
+          { to: '/signup?as=student', art: 'signup-student' as const, title: s.chooseStudent, text: s.chooseStudentText },
+          { to: '/signup?as=parent', art: 'signup-parent' as const, title: s.chooseParent, text: s.chooseParentText },
+        ].map((c) => (
+          <li key={c.to}>
+            <Link to={c.to} className={choiceClass} data-testid="signup-choice">
+              <Art name={c.art} className="aspect-[4/3] w-full rounded-card object-cover" />
+              <span className="text-xl font-bold">{c.title}</span>
+              <span className="text-muted">{c.text}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <Link to="/login" className={linkClass}>
+          {s.haveAccount}
+        </Link>
+      </p>
+    </div>
+  );
+}
+
+function StudentSignup() {
+  const [copied, setCopied] = useState(false);
+  const parentLink = `${window.location.origin}/signup?as=parent`;
+  return (
+    <div className="grid items-center gap-8 md:grid-cols-2">
+      <div className="space-y-4">
+        <h1>{s.studentTitle}</h1>
+        <p className="text-muted">{s.studentIntro}</p>
+        <ol className="list-decimal space-y-2 pl-6">
+          {s.studentSteps.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ol>
+        <div className="flex flex-wrap gap-3">
+          <Button
+            type="button"
+            onClick={() =>
+              void navigator.clipboard
+                ?.writeText(parentLink)
+                .then(() => setCopied(true))
+                .catch(() => undefined)
+            }
+          >
+            {s.copyParentLink}
+          </Button>
+          <Link
+            to="/signup?as=parent"
+            className="inline-flex min-h-11 items-center rounded-full border border-border px-6 font-semibold hover:bg-surface-raised"
+          >
+            {s.iAmParent}
+          </Link>
+        </div>
+        {copied ? <p role="status">{s.copiedParentLink}</p> : null}
+        <p>
+          <Link to="/signup" className={linkClass}>
+            {s.backToChoice}
+          </Link>
+        </p>
+      </div>
+      <Art name="signup-student" className="hidden h-auto w-full max-w-md justify-self-center rounded-panel md:block" />
+    </div>
+  );
+}
+
+function ParentSignup({ pendingEmail }: { pendingEmail?: string }) {
   const [name, setName] = useState('');
   const [declared, setDeclared] = useState(false);
-  const [errors, setErrors] = useState<FieldErrors<'code' | 'name' | 'declared'>>({});
+  const [errors, setErrors] = useState<FieldErrors<'name' | 'declared'>>({});
   const [message, setMessage] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
-  const emailOn = emailSignupEnabled(import.meta.env as Record<string, unknown>);
-  const pendingEmail = usePendingEmail();
+  const env = import.meta.env as Record<string, unknown>;
+  const emailOn = emailSignupEnabled(env);
+  const microsoftOn = microsoftSigninEnabled(env);
   const { search } = useLocation();
   const returnError = oauthErrorFromUrl(search);
 
-  async function google() {
+  async function oauth(provider: 'google' | 'azure') {
     await getSupabase().auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: `${window.location.origin}/signup` },
+      provider,
+      options: {
+        redirectTo: `${window.location.origin}/signup?as=parent`,
+        // Azure needs the email scope to return the address (Supabase docs, Azure provider).
+        ...(provider === 'azure' ? { scopes: 'email' } : {}),
+      },
     });
   }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    const found = validateSignup({ code, name, declared });
+    const found = validateSignup({ name, declared });
     setErrors(found);
     setMessage(null);
     if (Object.keys(found).length) return;
     setBusy(true);
-    const result = await registerParent(getSupabase(), {
-      displayName: name.trim(),
-      declared,
-      code: code.trim(),
-    });
+    const result = await registerParent(getSupabase(), { displayName: name.trim(), declared });
     setBusy(false);
     setMessage(registerStrings.results[result]);
     setDone(result === 'ok' || result === 'already_registered');
   }
 
   return (
-    <div className="space-y-4">
-      <h1>{s.signupTitle}</h1>
-      <p className="text-muted">{s.signupIntro}</p>
-      {returnError ? (
-        <p role="alert" className="text-danger">
-          {returnError}
-        </p>
-      ) : null}
-      {pendingEmail ? <PendingNotice email={pendingEmail} /> : null}
-      <div className="flex flex-wrap gap-3">
-        <Button
-          type="button"
-          variant="secondary"
-          disabled={!!pendingEmail}
-          onClick={() => void google()}
-        >
-          {pendingEmail ? s.signedInGoogle : s.continueGoogle}
-        </Button>
-        {!emailOn ? <p className="text-muted">{registerStrings.emailDisabled}</p> : null}
-      </div>
-      <form onSubmit={onSubmit} noValidate className="space-y-4">
-        <Field
-          id="code"
-          label={registerStrings.inviteLabel}
-          hint={registerStrings.inviteHelp}
-          value={code}
-          onChange={setCode}
-          error={errors.code}
-          autoComplete="off"
-        />
-        <Field
-          id="name"
-          label={registerStrings.nameLabel}
-          value={name}
-          onChange={setName}
-          error={errors.name}
-          autoComplete="name"
-        />
-        <div className="space-y-1">
-          <p className="text-muted">{registerStrings.declarationDraftNote}</p>
-          <label className="flex items-start gap-2">
-            <input
-              type="checkbox"
-              className="mt-1 size-5"
-              checked={declared}
-              aria-invalid={errors.declared ? true : undefined}
-              aria-describedby={errors.declared ? 'declared-error' : undefined}
-              onChange={(e) => setDeclared(e.target.checked)}
-            />
-            {registerStrings.declaration}
-          </label>
-          {errors.declared ? (
-            <p id="declared-error" role="alert" className="text-danger">
-              {errors.declared}
+    <div className="space-y-6">
+      <div className="grid items-start gap-8 md:grid-cols-[3fr_2fr]">
+        <div className="space-y-4">
+          <h1>{s.signupTitle}</h1>
+          <p className="text-muted">{s.signupIntro}</p>
+          {returnError ? (
+            <p role="alert" className="text-danger">
+              {returnError}
             </p>
           ) : null}
-        </div>
-        {message ? (
-          <p role={done ? 'status' : 'alert'} className={done ? undefined : 'text-danger'}>
-            {message}
+          {pendingEmail ? (
+            <PendingNotice email={pendingEmail} />
+          ) : (
+            <div className="flex flex-wrap gap-3">
+              <Button type="button" variant="secondary" onClick={() => void oauth('google')}>
+                {s.continueGoogle}
+              </Button>
+              {microsoftOn ? (
+                <Button type="button" variant="secondary" onClick={() => void oauth('azure')}>
+                  {s.continueMicrosoft}
+                </Button>
+              ) : null}
+              {!emailOn ? <p className="text-muted">{registerStrings.emailDisabled}</p> : null}
+            </div>
+          )}
+          <form onSubmit={onSubmit} noValidate className="space-y-4">
+            <Field
+              id="name"
+              label={registerStrings.nameLabel}
+              value={name}
+              onChange={setName}
+              error={errors.name}
+              autoComplete="name"
+            />
+            <div className="space-y-1">
+              <p className="text-muted">{registerStrings.declarationDraftNote}</p>
+              <label className="flex items-start gap-2">
+                <input
+                  type="checkbox"
+                  className="mt-1 size-5"
+                  checked={declared}
+                  aria-invalid={errors.declared ? true : undefined}
+                  aria-describedby={errors.declared ? 'declared-error' : undefined}
+                  onChange={(e) => setDeclared(e.target.checked)}
+                />
+                {registerStrings.declaration}
+              </label>
+              {errors.declared ? (
+                <p id="declared-error" role="alert" className="text-danger">
+                  {errors.declared}
+                </p>
+              ) : null}
+            </div>
+            {message ? (
+              <p role={done ? 'status' : 'alert'} className={done ? undefined : 'text-danger'}>
+                {message}
+              </p>
+            ) : null}
+            <Button type="submit" loading={busy} disabled={done}>
+              {busy ? s.registering : registerStrings.submit}
+            </Button>
+          </form>
+          <p className="flex flex-wrap gap-x-6">
+            <Link to="/login" className={linkClass}>
+              {s.loginTitle}
+            </Link>
+            <Link to="/signup" className={linkClass}>
+              {s.backToChoice}
+            </Link>
           </p>
-        ) : null}
-        <Button type="submit" loading={busy} disabled={done}>
-          {busy ? s.registering : registerStrings.submit}
-        </Button>
-      </form>
-      <p>
-        <Link to="/login" className={linkClass}>
-          {s.loginTitle}
-        </Link>
-      </p>
+        </div>
+        <Art name="signup-parent" className="hidden h-auto w-full max-w-sm justify-self-center rounded-panel md:block" />
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         {[
           { title: s.collectTitle, items: s.collect },

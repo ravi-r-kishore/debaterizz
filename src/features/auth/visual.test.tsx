@@ -6,7 +6,8 @@ import { authStrings as s } from './strings';
 
 afterEach(cleanup);
 
-const wrap = (el: JSX.Element) => render(<MemoryRouter>{el}</MemoryRouter>);
+const wrap = (el: JSX.Element, url = '/signup?as=parent') =>
+  render(<MemoryRouter initialEntries={[url]}>{el}</MemoryRouter>);
 
 function everyInputHasVisibleLabel(root: HTMLElement) {
   const inputs = root.querySelectorAll('input:not([type=hidden])');
@@ -25,6 +26,15 @@ describe('login page visual pass', () => {
     expect(screen.queryByRole('tab')).toBeNull();
     expect(screen.getByLabelText(s.loginId)).toBeTruthy();
     expect(screen.getByRole('link', { name: s.forgot }).getAttribute('href')).toBe('/forgot-password');
+  });
+
+  it('puts "New here?" above the password help, as a button-shaped link', () => {
+    wrap(<LoginPage />, '/login');
+    const signup = screen.getByRole('link', { name: s.noAccount });
+    const forgot = screen.getByRole('link', { name: s.forgot });
+    expect(signup.getAttribute('href')).toBe('/signup');
+    expect(signup.className).toContain('rounded-full');
+    expect(signup.compareDocumentPosition(forgot) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('says who uses which, and that a parent resets a student password', () => {
@@ -76,6 +86,8 @@ describe('T-164 restyle', () => {
     expect(screen.getByRole('heading', { name: s.collectTitle })).toBeTruthy();
     expect(screen.getByRole('heading', { name: s.neverTitle })).toBeTruthy();
     expect(screen.getAllByTestId('promise-item')).toHaveLength(s.collect.length + s.never.length);
+    // Kashvi 2026-12-17: no photo/chat/leaderboard line (none of those are public to promise about).
+    expect(s.never.join(' ')).not.toMatch(/photo|chat|leaderboard/i);
   });
 
   it('sign-up keeps its h1 and the login link', () => {

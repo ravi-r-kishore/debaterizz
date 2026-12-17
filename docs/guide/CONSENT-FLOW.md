@@ -1,4 +1,4 @@
-# Consent flow: from invite to a child signing in
+# Consent flow: from sign-up to a child signing in
 
 Everyone who uses DebateRizz as a student is under 18. India's DPDP Act 2023 says a child's personal data needs a parent's verifiable consent. This page follows a family through the code, step by step. The rules come from `docs/PRD.md` section 4 and `docs/OPERATOR-CONSOLE.md` (O-30). The legal wording is still a draft until a human completes HUMAN-TODO H-8.
 
@@ -14,10 +14,8 @@ sequenceDiagram
     participant O as Operator / Deputy
     participant K as Child (browser)
 
-    C->>DB: issue_invite()  (single-use code, 14 days)
-    C-->>P: gives the code (outside the app)
-    P->>DB: signs in with Google or email
-    P->>DB: register_parent(code, declaration)
+    P->>DB: signs in with Google, Microsoft or email
+    P->>DB: register_parent(name, declaration)  (no invite code)
     Note over DB: parent profile = pending
     P->>EF: create-child (name, grade, school, username, password)
     EF->>DB: create_child_records()  (child profile = pending, no email)
@@ -32,14 +30,13 @@ sequenceDiagram
 
 ## Step by step
 
-### 1. Invite code
-A council member calls `issue_invite()` (migration 16, screen `src/features/invite-code/`). The code is 10 random characters, single use, and lasts 14 days. Wrong guesses are rate-limited per user and across the whole site, and logged in `invite_attempts`, which no browser can read.
+### 1. Open registration (no invite code)
+Since 2026-12-17 anyone can register (Ravi's decision after Kashvi's review). `/signup` first asks "I'm a student" or "I'm a parent or guardian". The student page explains that a parent sets up the account and gives a link to send them; students never sign up on their own, because child accounts have no email. Invite codes still exist (migration 16, `src/features/invite-code/`) and the old three-argument `register_parent` still redeems one, but nothing needs them now. The safety steps that come later have not changed: the parent's declaration, consent for each child, and the Operator's family check.
 
 ### 2. Parent account
-The parent signs in with Google or with email and password (email sign-up stays off until the email sender is set up: `VITE_EMAIL_SIGNUP_ENABLED`). Signing in only creates a Supabase **auth** user. The app notices there is no `profiles` row yet (`pendingEmail` in `useViewer`) and sends them to `/signup`.
+The parent signs in with Google, Microsoft (Outlook, Hotmail or school Microsoft 365; shown only when `VITE_MICROSOFT_SIGNIN_ENABLED=true`, see HUMAN-TODO H-16) or with email and password (email sign-up stays off until the email sender is set up: `VITE_EMAIL_SIGNUP_ENABLED`). Signing in only creates a Supabase **auth** user. The app notices there is no `profiles` row yet (`pendingEmail` in `useViewer`) and sends them to `/signup`.
 
-On `/signup` the parent enters the invite code and their name, and ticks the declaration "I am an adult and the parent or guardian of this child". The browser calls `register_parent(display_name, declaration_version, code)` (migration 17, browser side `src/features/register-parent/registerParent.ts`). It:
-- redeems the invite code,
+On `/signup?as=parent` the parent enters their name and ticks the declaration "I am an adult and the parent or guardian of this child". The browser calls `register_parent(display_name, declaration_version)` (migration 77, browser side `src/features/register-parent/registerParent.ts`). It:
 - creates a `profiles` row with role `parent` and status `pending`,
 - stores the declaration in `parent_declarations` with a server time.
 
@@ -48,7 +45,7 @@ It returns a status word (`ok`, `invalid`, `locked`, `declaration_required` ...)
 The parent's email stays in `auth.users` only. No table that a browser can read holds it.
 
 ### 3. Adding a child
-The parent sends the child's display name, grade (6 to 12), school (free text, shown as "unverified"), a username and a password to the `create-child` Edge Function (`supabase/functions/_shared/createChild.ts`). It:
+The parent sends the child's display name, grade (5 to 12; 5 to 8 is the junior band), school (free text, shown as "unverified"), a username and a password to the `create-child` Edge Function (`supabase/functions/_shared/createChild.ts`). It:
 - takes the parent's id from the verified login token, never from the request body;
 - checks the parent is registered and has fewer than 6 children;
 - creates an auth user with a made-up address `<username>@children.debaterizz.invalid`. The `.invalid` domain can never receive mail, so **no child email exists anywhere**;

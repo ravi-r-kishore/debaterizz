@@ -1,6 +1,6 @@
 # CLAUDE.md: DebateRizz
 
-DebateRizz is a free, student-run WSDC debating portal for school students in Grades 6 to 12 (all under 18). Child safety and Indian privacy law (DPDP Act 2023) come before every other goal. Running cost must stay at zero.
+DebateRizz is a free, student-run WSDC debating portal for school students in Grades 5 to 12 (all under 18). Child safety and Indian privacy law (DPDP Act 2023) come before every other goal. Running cost must stay at zero.
 
 ## Start of every session (do this first, every time)
 1. Run `git status`. If there are uncommitted changes from an interrupted session, read the diff, then either finish that task properly or revert it. Don't leave half-done work.
@@ -60,11 +60,11 @@ _Last updated: 2026-12-17, through the redesign feedback round (home, nav, Badge
 **Live setup (set up by humans)**
 - Site: https://debaterizz.pages.dev (Cloudflare Pages, built from GitHub `main` by Cloudflare; repo `ravi-r-kishore/debaterizz`, public). CI: `.github/workflows/deploy.yml` runs `npm run check`; the optional wrangler deploy step runs only if Cloudflare secrets exist.
 - Dev Supabase project `debaterizz-dev` (ref `fjymrzfvllwiwiqpktsn`, Mumbai). No prod project yet.
-- Dev database: migrations up to 76 applied (72 to 76 pushed by a human on 2026-12-05). The `use-recovery-code` function is not deployed yet: a human runs `supabase functions deploy use-recovery-code`; you must not.
+- Dev database: migrations up to 76 applied; 77 (open registration, Grade 5) is in the repo and waits for a human `db push` (72 to 76 pushed by a human on 2026-12-05). The `use-recovery-code` function is not deployed yet: a human runs `supabase functions deploy use-recovery-code`; you must not.
 - Edge functions in the repo: `child-login`, `create-child`, `reset-child-password`, `nightly-job`, `send-weekly-invite`, `use-recovery-code`. On 2026-12-03 five were deployed to dev (all except `use-recovery-code`).
 - Function secret names set on dev (values are never in the repo): `SITE_URL`, `ALLOWED_ORIGIN`, `TURNSTILE_SECRET_KEY`, `SCHEDULER_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`.
 - Pages build variables: `NODE_VERSION`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_TURNSTILE_SITE_KEY`, `VITE_EMAIL_SIGNUP_ENABLED=true`. Local values live in `.env.local` (never read it).
-- Auth on dev: email sign-up on with confirmation, authenticator (TOTP) on, Google sign-in on (Testing mode), Turnstile on.
+- Auth on dev: email sign-up on with confirmation, authenticator (TOTP) on, Google sign-in on (Testing mode), Turnstile on. Microsoft (Azure) sign-in is coded but hidden until a human does HUMAN-TODO H-16 and sets `VITE_MICROSOFT_SIGNIN_ENABLED=true`. Registration is open (no invite code needed); `/signup` asks student or parent first.
 - Admin seats: the Operator and Deputy accounts exist on dev, with authenticators enrolled and recovery codes held on paper by the humans. `tools/bootstrap-admin.mjs` has run and refuses to run again.
 - Email: sender is a Gmail account over SMTP. Gmail-to-Gmail mail lands in spam (spike S1); retest due 2026-12-05.
 - Scheduled jobs (`nightly-job`, `send-weekly-invite`) are scheduled by `.github/workflows/schedule.yml` (daily). It does nothing until a human adds the repo secrets `SCHEDULER_SECRET` and `SUPABASE_FUNCTIONS_URL`.

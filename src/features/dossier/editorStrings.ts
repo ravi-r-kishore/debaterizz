@@ -20,7 +20,7 @@ export const editorStrings = {
   sideOpp: 'Opposition',
   sideBoth: 'Both',
   levelLabel: 'Level',
-  levelJunior: 'Junior (grades 6 to 8)',
+  levelJunior: 'Junior (grades 5 to 8)',
   levelSenior: 'Senior (grades 9 to 12)',
   toolbarLabel: 'Formatting',
   bold: 'Bold',

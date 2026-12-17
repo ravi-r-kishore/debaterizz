@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createChild, childEmail, bandForGrade, type CreateChildDeps } from './createChild';
+import { createChild, childEmail, bandForGrade, parseInput, type CreateChildDeps } from './createChild';
 
 const good = { displayName: 'Test Student 9', grade: 7, school: 'Fake School', username: 'Test_Kid9', password: 'longenough1' };
 
@@ -35,7 +35,7 @@ describe('createChild', () => {
     expect((await createChild(unknown, good)).status).toBe(403);
   });
   it.each([
-    ['grade 5', { grade: 5 }],
+    ['grade 4', { grade: 4 }],
     ['grade 13', { grade: 13 }],
     ['fractional grade', { grade: 7.5 }],
     ['string grade', { grade: '7' }],
@@ -65,7 +65,11 @@ describe('createChild', () => {
     expect((await createChild(d, good)).status).toBe(500);
     expect(d.deleteAuthUser).toHaveBeenCalledWith('child-1');
   });
+  it('accepts Grade 5 (platform is Grades 5 to 12)', () => {
+    expect(parseInput({ ...good, grade: 5 })).not.toBeNull();
+  });
   it('maps grades to bands and never stores a real email', () => {
+    expect(bandForGrade(5)).toBe('junior');
     expect(bandForGrade(8)).toBe('junior');
     expect(bandForGrade(9)).toBe('senior');
     expect(childEmail('kid')).toMatch(/\.invalid$/);

@@ -42,13 +42,9 @@ export function validateLogin(v: { id: string; password: string }): FieldErrors<
   return e;
 }
 
-export function validateSignup(v: {
-  code: string;
-  name: string;
-  declared: boolean;
-}): FieldErrors<'code' | 'name' | 'declared'> {
-  const e: FieldErrors<'code' | 'name' | 'declared'> = {};
-  if (!/^[A-Za-z0-9]{10}$/.test(v.code.trim())) e.code = s.inviteInvalid;
+/** Parent sign-up: a name and the declaration. No invite code since 2026-12-17 (open registration). */
+export function validateSignup(v: { name: string; declared: boolean }): FieldErrors<'name' | 'declared'> {
+  const e: FieldErrors<'name' | 'declared'> = {};
   const name = v.name.trim();
   if (!name || name.length > 40) e.name = s.nameInvalid;
   if (!v.declared) e.declared = s.declarationNeeded;

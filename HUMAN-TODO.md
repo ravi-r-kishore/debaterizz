@@ -94,3 +94,18 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 ## From T-184 (UX review fixes)
 - Done 2026-12-05: migrations 72 to 76 pushed to dev, and `npm run db:test` passes (61 files, 1888 checks).
 
+
+## From the 2026-12-17 redesign feedback (open registration, Grades 5 to 12, Microsoft sign-in)
+- Push migration 77 (`open_registration`): `npx supabase db push --remote`. Then run `npm run db:test` (new file `supabase/tests/open_registration.test.sql`).
+- Redeploy `create-child` to dev so it accepts Grade 5: `npx supabase functions deploy create-child`.
+- H-16, "Continue with Microsoft (Outlook)". This is free, but only a human can do it:
+  1. Go to https://portal.azure.com and sign in with any Microsoft account. Open **Microsoft Entra ID > App registrations > New registration**.
+  2. Name it `DebateRizz`. Under supported account types, pick **Accounts in any organizational directory and personal Microsoft accounts**, so Outlook.com, Hotmail and school Microsoft 365 all work.
+  3. Add a redirect URI of type **Web**: `https://fjymrzfvllwiwiqpktsn.supabase.co/auth/v1/callback`. Click Register.
+  4. Copy the **Application (client) ID** from the overview page.
+  5. Go to **Certificates & secrets > New client secret**. Pick 24 months, and put the expiry date in the calendar. Copy the secret's **Value**, not its Secret ID.
+  6. Recommended: in **Manifest**, back up the JSON first. Then set `optionalClaims` so that `idToken` holds `email` and `xms_edov`, and `accessToken` holds `xms_edov`. Each entry needs `"source": null, "essential": false, "additionalProperties": []`. Save.
+  7. In Supabase, go to **Authentication > Sign In / Providers > Azure**. Turn it on, then paste the client ID and the secret value. Leave the Azure Tenant URL empty, which means `common`. Save.
+  8. In Cloudflare Pages build variables, add `VITE_MICROSOFT_SIGNIN_ENABLED=true`, then redeploy. The button stays hidden until this is set.
+  9. In Supabase, go to **Authentication > URL Configuration > Redirect URLs** and make sure `https://debaterizz.pages.dev/signup?as=parent` is allowed. Adding `https://debaterizz.pages.dev/**` covers it, and Google now returns to the same address.
+  10. Test it: open `/signup?as=parent` and click Continue with Microsoft with an Outlook.com test account. You should come back to the parent form showing "Signed in as …".
