@@ -51,7 +51,7 @@ The parent sends the child's display name, grade (5 to 12; 5 to 8 is the junior 
 - creates an auth user with a made-up address `<username>@children.debaterizz.invalid`. The `.invalid` domain can never receive mail, so **no child email exists anywhere**;
 - calls `create_child_records` (migration 18), which creates the child's profile as `pending` and the `families` row linking parent and child, in one step. If that fails, the auth user is removed again.
 
-The browser screen for adding a child is not built yet (see `PROGRESS.md`). The function and its tests are.
+The browser screen is `/parent/add-child` (`src/features/add-child/`), linked from the parent sign-up success card and from `/parent`. It checks the form, then calls `create-child`; a 409 means the username is taken.
 
 ### 4. Consent
 The parent gives consent per purpose. The purposes and their wording are in `src/features/consent/strings.ts`:

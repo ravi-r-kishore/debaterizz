@@ -27,7 +27,9 @@ describe('signup after a Google or Microsoft return (T-176)', () => {
     const status = await screen.findByRole('status');
     expect(status.textContent).toBe('Signed in as g@example.test. Enter your name and tick the box to finish.');
     expect(screen.queryByRole('button', { name: 'Continue with Google' })).toBeNull();
-    expect(screen.getByRole('button', { name: 'Log out' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Finish your parent account' })).toBeTruthy();
+    // The header already has Log out; the form does not repeat it.
+    expect(screen.queryByRole('button', { name: 'Log out' })).toBeNull();
   });
   it('shows nothing extra for a plain visitor', async () => {
     at(<SignupPage />, '/signup?as=parent');
