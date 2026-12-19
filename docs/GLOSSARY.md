@@ -41,7 +41,7 @@
 - **Guards**: automatic checks in `npm run check` that fail the build on unsafe things.
 - **CONFIRM**: a PRD item still waiting for an owner or lawyer decision. In code it is a **setting** with a default.
 - **H-1 to H-15 (and later)**: human steps in `HUMAN-TODO.md` that an AI tool cannot do.
-- **Keep-alive**: a weekly ping that stops the free Supabase project from pausing.
+- **Keep-alive**: a daily ping that stops the free Supabase project from pausing.
 - **Migration**: one numbered SQL file in `supabase/migrations/` that changes the database. They run in order and are never edited once merged.
 - **Policy**: one RLS rule on a table, for example "you can read your own rows".
 - **Security definer function**: a database function that runs with its owner's rights, so it can make a change the caller could not make directly. It must check the caller itself. Called from the browser with `rpc(...)`.

@@ -24,4 +24,4 @@
 5. Data lost since the last backup is lost. Tell affected families plainly.
 
 ## Keep-alive
-`.github/workflows/keepalive.yml` calls `public_totals` once a week with the public key, so a free project is not paused. Needs repository secrets `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+`.github/workflows/keepalive.yml` calls `public_totals` once a day with the public key, so a free project is not paused (Supabase pauses after 7 quiet days). It uses repository secrets `SUPABASE_URL` and `SUPABASE_ANON_KEY` if set, otherwise the `VITE_SUPABASE_*` variables from `deploy.yml`. A run with neither fails (red) on purpose.
