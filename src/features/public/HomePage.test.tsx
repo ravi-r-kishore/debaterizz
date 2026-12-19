@@ -149,7 +149,7 @@ describe('home page (PRD 12.6)', () => {
     renderHome();
     for (const id of ['hero']) {
       const box = screen.getByTestId(id);
-      expect(box.className).toContain('md:grid-cols-2');
+      expect(box.className).toContain('lg:grid-cols-2');
       for (const img of box.querySelectorAll('img')) {
         expect(img.className).not.toMatch(/(^| )(md:)?absolute( |$)/);
       }

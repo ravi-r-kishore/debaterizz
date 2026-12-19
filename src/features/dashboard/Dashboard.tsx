@@ -43,7 +43,11 @@ export function Dashboard({
   return (
     <div className="space-y-6">
       {isParent ? null : (
-        <Art name="dashboard-header" className="aspect-[3/1] w-full rounded-panel object-cover object-right sm:aspect-[21/7]" />
+        // Phones: a taller 2:1 strip anchored on the trophy group, so it is not a tiny thumbnail (crop QA 2026-12-19).
+        <Art
+          name="dashboard-header"
+          className="aspect-[2/1] w-full rounded-panel object-cover object-[85%_center] sm:aspect-[3/1] sm:object-right"
+        />
       )}
       <div className="flex flex-wrap items-center gap-3">
         <h1>{s.title}</h1>
@@ -78,11 +82,15 @@ export function Dashboard({
           // Stacked: motion, then time, then the button, each on its own line (Kashvi, 2026-12-17).
           <dl className="flex flex-col gap-3">
             <div>
-              <dt className="text-sm font-semibold uppercase tracking-[1px] text-ink-muted">{s.motionLabel}</dt>
+              <dt className="text-sm font-semibold uppercase tracking-[1px] text-ink-muted">
+                {s.motionLabel}
+              </dt>
               <dd className="text-lg font-bold">{nextDebate.motion ?? s.motionTbc}</dd>
             </div>
             <div>
-              <dt className="text-sm font-semibold uppercase tracking-[1px] text-ink-muted">{s.whenLabel}</dt>
+              <dt className="text-sm font-semibold uppercase tracking-[1px] text-ink-muted">
+                {s.whenLabel}
+              </dt>
               <dd>
                 <time dateTime={nextDebate.startsAt}>
                   {/* Same IST time and label as the Debates pages, whatever the device's time zone (UX review). */}

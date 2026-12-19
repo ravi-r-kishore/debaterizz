@@ -2,7 +2,11 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { loadViewer, postLoginPath } from '../session/viewer';
 import { getSupabase } from '../../lib/supabase';
-import { registerParent, emailSignupEnabled, microsoftSigninEnabled } from '../register-parent/registerParent';
+import {
+  registerParent,
+  emailSignupEnabled,
+  microsoftSigninEnabled,
+} from '../register-parent/registerParent';
 import { strings as registerStrings } from '../register-parent/strings';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
@@ -188,7 +192,10 @@ export function LoginPage() {
           <p className="text-sm text-muted">{s.studentForgot}</p>
         </div>
       </div>
-      <Art name="login-desk" className="hidden h-auto w-full max-w-md justify-self-center rounded-panel md:block" />
+      <Art
+        name="login-desk"
+        className="hidden h-auto w-full max-w-md justify-self-center rounded-panel md:block"
+      />
     </div>
   );
 }
@@ -265,12 +272,25 @@ function ChooseSignup() {
       </div>
       <ul className="grid gap-4 sm:grid-cols-2">
         {[
-          { to: '/signup?as=student', art: 'signup-student' as const, title: s.chooseStudent, text: s.chooseStudentText },
-          { to: '/signup?as=parent', art: 'signup-parent' as const, title: s.chooseParent, text: s.chooseParentText },
+          {
+            to: '/signup?as=student',
+            art: 'signup-student' as const,
+            title: s.chooseStudent,
+            text: s.chooseStudentText,
+          },
+          {
+            to: '/signup?as=parent',
+            art: 'signup-parent' as const,
+            title: s.chooseParent,
+            text: s.chooseParentText,
+          },
         ].map((c) => (
           <li key={c.to}>
             <Link to={c.to} className={choiceClass} data-testid="signup-choice">
-              <Art name={c.art} className="aspect-[4/3] w-full rounded-card object-cover" />
+              <Art
+                name={c.art}
+                className="aspect-square w-full rounded-card object-cover object-[center_30%]"
+              />
               <span className="text-xl font-bold">{c.title}</span>
               <span className="text-muted">{c.text}</span>
             </Link>
@@ -325,7 +345,10 @@ function StudentSignup() {
           </Link>
         </p>
       </div>
-      <Art name="signup-student" className="hidden h-auto w-full max-w-md justify-self-center rounded-panel md:block" />
+      <Art
+        name="signup-student"
+        className="hidden h-auto w-full max-w-md justify-self-center rounded-panel md:block"
+      />
     </div>
   );
 }
@@ -375,7 +398,10 @@ function ParentSignup({ pendingEmail }: { pendingEmail?: string }) {
     return (
       <div className="grid items-start gap-8 md:grid-cols-[3fr_2fr]">
         <RegisteredCard />
-        <Art name="signup-parent" className="hidden h-auto w-full max-w-sm justify-self-center rounded-panel md:block" />
+        <Art
+          name="signup-parent"
+          className="hidden h-auto w-full max-w-sm justify-self-center rounded-panel md:block"
+        />
       </div>
     );
   }
@@ -428,7 +454,9 @@ function ParentSignup({ pendingEmail }: { pendingEmail?: string }) {
                 <span>
                   {registerStrings.declaration}{' '}
                   {/* Legal wording stays marked as a draft until HUMAN-TODO H-8 (CLAUDE.md rule 8). */}
-                  <span className="text-sm text-muted">({registerStrings.declarationDraftNote})</span>
+                  <span className="text-sm text-muted">
+                    ({registerStrings.declarationDraftNote})
+                  </span>
                 </span>
               </label>
               {errors.declared ? (
@@ -455,7 +483,10 @@ function ParentSignup({ pendingEmail }: { pendingEmail?: string }) {
             </Link>
           </p>
         </div>
-        <Art name="signup-parent" className="hidden h-auto w-full max-w-sm justify-self-center rounded-panel md:block" />
+        <Art
+          name="signup-parent"
+          className="hidden h-auto w-full max-w-sm justify-self-center rounded-panel md:block"
+        />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         {[
