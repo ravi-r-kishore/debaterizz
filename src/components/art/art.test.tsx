@@ -94,11 +94,11 @@ describe('motionCover', () => {
 });
 
 describe('CoverBanner', () => {
-  it('keeps the whole picture on wider screens and crops only a little on phones', () => {
+  it('keeps the whole picture on phones and on wider screens', () => {
     const { container } = render(<CoverBanner category="Economics & Business" />);
     const img = container.querySelector('img')!;
     expect(img.getAttribute('src')).toBe('/images/home-hero.webp');
-    expect(img.className).toContain('aspect-[2/1]');
+    expect(img.className).toContain('aspect-[3/2]');
     expect(img.className).toContain('md:object-contain');
     expect(img.className).not.toMatch(/(^| )h-(24|32)( |$)/);
   });
