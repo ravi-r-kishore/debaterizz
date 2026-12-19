@@ -35,11 +35,13 @@ describe('T-120 backup encryption', () => {
 
 describe('T-120 keep-alive workflow', () => {
   const y = readFileSync('.github/workflows/keepalive.yml', 'utf8');
-  it('runs weekly and by hand, read-only, secrets by name only', () => {
-    expect(y).toMatch(/cron: '[^']+'/);
+  it('runs daily and by hand, read-only, secrets by name only', () => {
+    expect(y).toMatch(/cron: '\d+ \d+ \* \* \*'/);
     expect(y).toContain('workflow_dispatch');
     expect(y).toContain('contents: read');
     expect(y).toContain('secrets.SUPABASE_URL');
+    expect(y).toContain('vars.VITE_SUPABASE_URL');
+    expect(y).not.toMatch(/^\s+if:/m); // fail loudly, never skip silently
     expect(y).not.toMatch(/eyJ[A-Za-z0-9_-]{20,}/);
   });
   it('does not use the service-role key', () => {

@@ -9,7 +9,7 @@ Everything here is done by a person (Operator or Dev). Automated sessions never 
 2. Settings, Branches: protect `main`, require the `check` workflow to pass.
 3. Settings, Secrets and variables, Actions, add:
    - `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (used by `.github/workflows/deploy.yml`)
-   - `SUPABASE_URL` and `SUPABASE_ANON_KEY` (used by `keepalive.yml`; the public key only)
+   - Optional: `SUPABASE_URL` and `SUPABASE_ANON_KEY` (used by `keepalive.yml`; the public key only). Without them the keep-alive uses the `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` variables that `deploy.yml` uses. Set them when the keep-alive must ping a different project from the live site.
 4. Note: GitHub pauses scheduled workflows after 60 days with no repository activity. Re-enable `keepalive` if that happens.
 
 ## 2. Supabase (H-3)

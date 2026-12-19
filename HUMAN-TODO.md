@@ -72,7 +72,7 @@ Who: **Op** = Adult Operator (a parent), **Dev** = Ravi or another adult enginee
 
 ## From T-120 (backup and keep-alive, needs H-9)
 - Restore test not run here (Docker commands were not allowed in the session). Follow docs/runbooks/restore.md on a fresh local database and note the result in PROGRESS.md before the first real family.
-- Add repository secrets SUPABASE_URL and SUPABASE_ANON_KEY so .github/workflows/keepalive.yml runs; choose and store BACKUP_PASSPHRASE in the password manager; then run the weekly backup and call record_heartbeat for backup and keepalive (the Today screen needs them).
+- keepalive.yml now runs daily using the VITE_SUPABASE_* repository variables (secrets SUPABASE_URL and SUPABASE_ANON_KEY override them); choose and store BACKUP_PASSPHRASE in the password manager; then run the weekly backup and call record_heartbeat for backup and keepalive (the Today screen needs them).
 - Photo files in Storage are not in the backup file; decide how they are saved.
 
 ## From T-163 (JS budget)
